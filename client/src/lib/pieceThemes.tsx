@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import type { CustomPieces, Piece } from "react-chessboard/dist/chessboard/types";
 import type { PieceTheme } from "@/constants/PieceTheme";
-import { assetRoot } from "@/lib/staticSite";
+import { assetRoot } from "@/lib/assets";
 import standardBlackKing from "@assets/img/pieces/standard/black_king.svg";
 import standardWhiteKing from "@assets/img/pieces/standard/white_king.svg";
 

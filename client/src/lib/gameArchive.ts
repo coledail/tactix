@@ -1,75 +1,60 @@
-import { StatusCodes } from "http-status-codes";
+import { ArchiveRecord, parseArchiveRecord } from "shared/lib/archive";
 
-import { AnalyzedGame, SerializedAnalyzedGame } from "shared/types/game/AnalyzedGame";
-import { GameArchive } from "shared/types/game/ArchivedGame";
-import { deserializeNode, serializeNode } from "shared/types/game/position/StateTreeNode";
-import APIResponse from "@/types/APIResponse";
+const dbName = "tactix-archive";
+const storeName = "analyses";
 
-export async function getArchivedGames(): APIResponse<{ games: GameArchive }> {
-    const response = await fetch("/api/analysis/archive");
-
-    if (!response.ok) return {
-        status: response.status as StatusCodes
-    };
-
-    return {
-        status: response.status as StatusCodes,
-        games: await response.json() as GameArchive
-    };
-}
-
-export async function getArchivedGame(
-    gameId: string
-): APIResponse<{ game: AnalyzedGame }> {
-    const response = await fetch(`/api/public/archived-game?id=${gameId}`);
-
-    if (!response.ok) return { status: response.status };
-
-    const serializedGame: SerializedAnalyzedGame = await response.json();
-
-    const game: AnalyzedGame = {
-        ...serializedGame,
-        stateTree: deserializeNode(serializedGame.stateTree)
-    };
-
-    return { status: response.status, game };
-}
-
-export async function archiveGame(
-    game: AnalyzedGame,
-    gameId?: string
-): APIResponse<{ id: string }> {
-    const url = gameId
-        ? `/api/analysis/archive/add?id=${gameId}`
-        : "/api/analysis/archive/add";
-
-    const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            ...game,
-            stateTree: serializeNode(game.stateTree)
-        })
+async function openDatabase(): Promise<IDBDatabase> {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(dbName, 1);
+        request.onupgradeneeded = () => request.result.createObjectStore(storeName, { keyPath: "id" });
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+        request.onblocked = () => reject(new Error("Close other Tactix tabs and retry."));
     });
+}
 
-    if (!response.ok) {
-        return { status: response.status as StatusCodes };
+async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+    const db = await openDatabase();
+    try {
+        return await new Promise<T>((resolve, reject) => {
+            const tx = db.transaction(storeName, mode);
+            const request = action(tx.objectStore(storeName));
+            tx.oncomplete = () => resolve(request.result);
+            tx.onerror = () => reject(tx.error || request.error);
+            tx.onabort = () => reject(tx.error || new Error("Archive operation aborted."));
+        });
+    } finally {
+        db.close();
     }
-
-    return {
-        status: response.status as StatusCodes,
-        id: await response.text()
-    };
 }
 
-export async function deleteArchivedGames(
-    gameIds: string[]
-): APIResponse {
-    const response = await fetch("/api/analysis/archive/delete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(gameIds)
-    });
+export async function listArchivedGames(): Promise<ArchiveRecord[]> {
+    const records = await transaction("readonly", store => store.getAll());
+    return records.sort((a: ArchiveRecord, b: ArchiveRecord) => b.savedAt.localeCompare(a.savedAt));
+}
 
-    return { status: response.status as StatusCodes };
+export async function saveArchivedGame(record: ArchiveRecord) {
+    await transaction("readwrite", store => store.put(record));
+}
+
+export async function deleteArchivedGame(id: string) {
+    await transaction("readwrite", store => store.delete(id));
+}
+
+export async function importArchivedGame(file: File) {
+    const record = parseArchiveRecord(JSON.parse(await file.text()));
+    // Import as a separate copy; never overwrite a local record silently.
+    record.id = crypto.randomUUID();
+    await saveArchivedGame(record);
+    return record;
+}
+
+export function exportArchivedGame(record: ArchiveRecord) {
+    const blob = new Blob([JSON.stringify(record, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "tactix-analysis-" + record.savedAt.slice(0, 10) + "-" + record.id.slice(0, 8) + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

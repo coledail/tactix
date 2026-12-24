@@ -1,0 +1,7 @@
+Stockfish.js 17 Lite, GPLv3. Copyright 2025 Chess.com, LLC.
+Corresponding source and build instructions:
+https://github.com/nmrugg/stockfish.js/tree/v17.1.0
+Verified matching fingerprints:
+JS: ef06615dc8cf5974e9f3e73d1663b9ca87f2bd59b97e661af0b22e80801b6409
+WASM: 8e7d58fd36242f9163fb4881781cbb59b73c2b00067e6f4b02d31a48c58e5fe8
+See LICENSE.txt in the Tactix distribution.

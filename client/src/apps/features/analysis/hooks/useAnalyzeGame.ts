@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 
 import { findNodeRecursively } from "shared/types/game/position/StateTreeNode";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
-import { useAltcha } from "@/apps/features/analysis/hooks/useAltcha";
+import { reviews } from "@analysis/lib/comparisonReview";
 import useReportOptions from "./useReportOptions";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -30,18 +30,13 @@ function useAnalyzeGame(
         state => state.setAnalysisStatus
     );
 
-    const executeCaptcha = useAltcha();
-
     return async () => {
         const analyzeResult = await analyzeStateTree(analysisGame.stateTree, options);
 
         if (useAnalysisGameStore.getState().analysisGame.stateTree !== analysisGame.stateTree)
             return;
 
-        // For any errors, display message or reset CAPTCHA
-        if (analyzeResult.status == StatusCodes.UNAUTHORIZED) {
-            return executeCaptcha();
-        } else if (analyzeResult.status != StatusCodes.OK) {
+        if (analyzeResult.status != StatusCodes.OK) {
             return onAnalysisError?.(
                 t("progressReporter.reportFailed")
             );
@@ -51,6 +46,8 @@ function useAnalyzeGame(
             return setAnalysisStatus(AnalysisStatus.INACTIVE);
         }
 
+        const review = reviews.get(analysisGame.stateTree);
+        if (review) reviews.set(analyzeResult.gameAnalysis.stateTree, review);
         // Update analyzed game with new analysis object
         setAnalysisGame({
             ...analysisGame,

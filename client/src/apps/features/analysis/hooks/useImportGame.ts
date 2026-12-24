@@ -6,13 +6,8 @@ import useGameSelector, { SelectedGame } from "@/hooks/useGameSelector";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import parseStateTree from "shared/lib/stateTree/parse";
-import {
-    getChessComProfileImages,
-    isGameFromChessCom
-} from "@/lib/profileImages";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
-import { staticSite } from "@/lib/staticSite";
 import parsePgn from "@/lib/games/pgn";
 import parseFenString from "@/lib/games/fen";
 
@@ -104,19 +99,11 @@ function useImportGame() {
             stateTree: parseStateTree(importedGame!)
         };
 
+        useAnalysisGameStore.getState().setArchiveId(undefined);
+        useAnalysisGameStore.getState().setAnalysisSettings(undefined);
         setAnalysisGame(analysisGame);
         setCurrentStateTreeNode(analysisGame.stateTree);
         setGameAnalysisOpen(true);
-
-        // Load profile images from Chess.com if it is possible
-        if (!staticSite && isGameFromChessCom(importedGame!)) {
-            getChessComProfileImages(importedGame!).then(images => {
-                analysisGame.players.white.image = images.white;
-                analysisGame.players.black.image = images.black;
-
-                setAnalysisGame(analysisGame);
-            });
-        }
 
         return analysisGame;
     }

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import AnalyzedGame from "shared/types/game/AnalyzedGame";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
+import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
@@ -25,6 +26,7 @@ function useEvaluateGame() {
     } = useAnalysisProgressStore();
 
     async function evaluateGame(analysisGame: AnalyzedGame) {
+        useAnalysisGameStore.getState().setAnalysisSettings(structuredClone(useSettingsStore.getState().settings.analysis));
         setAnalysisError(undefined);
         setAnalysisStatus(AnalysisStatus.EVALUATING);
 
@@ -33,7 +35,6 @@ function useEvaluateGame() {
             engineDepth: settings.depth,
             engineTimeLimit: settings.timeLimitEnabled
                 ? settings.timeLimit : undefined,
-            cloudEngineLines: settings.lines,
             maxEngineCount: 4,
             engineConfig: engine => engine.setLineCount(settings.lines),
             onProgress: progress => {
@@ -44,7 +45,7 @@ function useEvaluateGame() {
 
         evaluator.evaluate()
             .then(() => setAnalysisStatus(
-                AnalysisStatus.AWAITING_CAPTCHA
+                AnalysisStatus.CLASSIFYING
             ))
             .catch(err => {
                 if (err == "abort") return;

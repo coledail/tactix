@@ -1,50 +1,39 @@
 # Tactix
 
-[Standalone build, Tricky move analysis and comparison guide](docs/tactix.md)
+A free client-side chess analysis tool built with React, TypeScript, and Stockfish.
 
-This fork builds on WintrChess. The upstream project information follows.
+## Development
 
-> [!IMPORTANT]
-> Looking for maintainers! Please join [the Discord server](https://discord.com/invite/XxtsAzPyCb) and open a ticket to apply :)
+Requires Node.js 24.
 
-<h1 align="center">
-    <a href="https://wintrchess.com"><img width="175" src="https://github.com/user-attachments/assets/9a33a746-c9cd-43b8-b17b-564f3f6ce4a2" /></a>
-    <br>
-    WintrChess
-</h1>
+```sh
+npm ci
+npm run dev
+```
 
-<p align="center">
-    A website that analyzes Chess games with move classifications, for free.
-</p>
+```sh
+npm test
+npm run build
+```
 
-<p align="center">
-    📌 <a href="https://wintrchess.com/"><b>wintrchess.com</b></a>
-</p>
+Publish the contents of `client/dist/tactix/` to the site's `tactix/` directory.
+Build from a clean, publicly accessible commit and publish that exact version
+so the source link identifies the deployed code.
+The first build retrieves the pinned Stockfish 19 engines; see the engine notices.
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/77d98631-07d4-4ccc-83ef-32f6b3e1d6dd" />
+After analysis, click Save to store the game in the browser archive. Use the archive
+button to reopen, delete, import, or export a complete analysis. JSON backups include
+player names and game data; keep them private as appropriate. Browser-local data
+may be deleted when clearing site data.
 
-> Originally <a href="https://github.com/wintrcat/freechess">Game Report</a>, the platform has been rebuilt with many more features!
+## License and attribution
 
-## 📂 Project
+Tactix is a modified version of [WintrChess](https://github.com/WintrCat/wintrchess)
+(originally [Game Report](https://github.com/wintrcat/freechess)), by WintrCat
+and contributors. Original copyright © wintrchess.com and its contributors.
+Modified by Cole Dail, December 2026.
 
-The WintrChess repository is a monorepo made up of three packages:
-
-#### `client`
-The frontend for the website built with React and TypeScript.
-
-#### `server`
-The backend for the website where the website content is served, and where any API endpoints will live.
-
-#### `shared`
-Libraries, some types and common logic is stored here and can be accessed by both other packages.
-
-## 📚 Documentation
-
-[Hosting WintrChess locally](https://github.com/WintrCat/wintrchess/blob/master/docs/hosting.md)
-
-[Contributing to the project](https://github.com/WintrCat/wintrchess/blob/master/docs/contributing.md)
-
-## ☕ Support
-
-If you like this project or find it useful, consider buying me a little coffee! Everything is appreciated so much 💙
-[https://ko-fi.com/wintrcat](https://ko-fi.com/wintrcat)
+Distributed under the [GNU GPL v3](LICENSE), without warranty. You may
+redistribute and modify the software under the terms of that license.
+See [third-party notices](THIRD_PARTY_NOTICES.md) and
+[developer notes](docs/development.md).

@@ -1,0 +1,15 @@
+.dialog {
+    width: min(680px, 94vw);
+    max-height: 88dvh;
+    overflow: auto;
+    padding: 24px;
+    color: var(--color-text);
+}
+.dialog h2 { margin: 0 42px 8px 0; }
+.dialog p { color: var(--color-text-muted); margin: 8px 0 16px; }
+.import { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.import input { max-width: 100%; }
+.list { display: grid; gap: 12px; margin-top: 16px; }
+.record { background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.meta { font-size: .8rem; color: var(--color-text-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }

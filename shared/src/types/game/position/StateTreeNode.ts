@@ -30,7 +30,7 @@ export type SerializedStateTreeNode = (
  * children to remove their parents, to remove cyclic references.
  * Strips unnecessary engine lines from moves for compression.
  */
-export function serializeNode(rootNode: StateTreeNode) {
+export function serializeNode(rootNode: StateTreeNode, compress = true) {
     function serializePart(
         part: StateTreeNode
     ): SerializedStateTreeNode {
@@ -39,7 +39,7 @@ export function serializeNode(rootNode: StateTreeNode) {
         // Deep copy board state and strip engine lines
         const stateCopy = cloneDeep(part.state);
 
-        stateCopy.engineLines = (
+        if (compress) stateCopy.engineLines = (
             pickEngineLines(
                 stateCopy.fen,
                 stateCopy.engineLines

@@ -1,23 +1,11 @@
-import { useState, useEffect } from "react";
-import { StatusCodes } from "http-status-codes";
 
-import { useAltcha } from "@/apps/features/analysis/hooks/useAltcha";
-import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useReportOptions from "./useReportOptions";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
-import useAnalysisSessionStore from "@analysis/stores/AnalysisSessionStore";
 import { analyzeNode } from "@analysis/lib/reporter";
 
 function useRealtimeAnalyzer() {
-    const executeCaptcha = useAltcha();
-
     const options = useReportOptions();
-
-    const {
-        analysisSessionToken,
-        analysisCaptchaError
-    } = useAnalysisSessionStore();
 
     const {
         currentStateTreeNode,
@@ -28,30 +16,9 @@ function useRealtimeAnalyzer() {
         state => state.setRealtimeClassifyError
     );
 
-    const [
-        classifyStatus,
-        setClassifyStatus
-    ] = useState(AnalysisStatus.INACTIVE);
-
     function cancelAnalyze(errorString?: string) {
-        setClassifyStatus(AnalysisStatus.INACTIVE);
         setRealtimeClassifyError(errorString);
     }
-
-    // Reattempt classification when CAPTCHA token updates
-    useEffect(() => {
-        if (classifyStatus != AnalysisStatus.AWAITING_CAPTCHA) return;
-
-        if (analysisCaptchaError) {
-            return cancelAnalyze(analysisCaptchaError);
-        }
-
-        considerRealtimeAnalyze();
-    }, [
-        classifyStatus,
-        analysisSessionToken,
-        analysisCaptchaError
-    ]);
 
     async function considerRealtimeAnalyze() {
         if (!currentStateTreeNode.parent) return;
@@ -66,14 +33,6 @@ function useRealtimeAnalyzer() {
         }
 
         const analyzeNodeResult = await analyzeNode(currentStateTreeNode, options);
-
-        // If session is invalid, await a new CAPTCHA solve
-        if (analyzeNodeResult.status == StatusCodes.UNAUTHORIZED) {
-            executeCaptcha();
-            setClassifyStatus(AnalysisStatus.AWAITING_CAPTCHA);
-
-            return;
-        }
 
         if (!analyzeNodeResult.node)
             return cancelAnalyze("classifiedMoveCard.unknownError");

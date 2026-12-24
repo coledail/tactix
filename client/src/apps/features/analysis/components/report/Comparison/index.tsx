@@ -10,8 +10,7 @@ import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import * as styles from "./Comparison.module.css";
 
 // Labels survive switching tabs, and are discarded when the game is released.
-type Review = { labels: Record<string, string>; source: string };
-const reviews = new WeakMap<object, Review>();
+import { Review, reviews } from "@analysis/lib/comparisonReview";
 
 function percent(value: number | null) {
     return value == null ? "—" : Math.round(value * 100) + "%";

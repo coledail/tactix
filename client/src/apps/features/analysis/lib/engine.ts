@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 
 import { EngineLine } from "shared/types/game/position/EngineLine";
-import { assetRoot } from "@/lib/staticSite";
+import { assetRoot } from "@/lib/assets";
 import EngineVersion from "shared/constants/EngineVersion";
 import { STARTING_FEN } from "shared/constants/utils";
 
