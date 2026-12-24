@@ -6,7 +6,8 @@
     color: var(--color-text);
 }
 
-.site header, .site footer {
+.header {
+    position: relative;
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -15,22 +16,66 @@
     gap: 8px;
     font-size: 0.85rem;
     color: var(--color-text-muted);
-}
-
-.site header {
     min-height: 5dvh;
     padding-left: 2dvh;
     justify-content: space-between;
     border-bottom: 1px solid var(--color-border);
 }
 
-.site header strong {
+.header strong {
     color: var(--color-accent);
     font: 700 1.35rem "Noto Sans", Arial, sans-serif;
 }
 
-.site header a, .site footer a {
+.header a, .about summary {
     color: var(--color-link-on-background);
+}
+
+.headerActions, .language, .aboutLinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.headerActions {
+    margin-inline-start: auto;
+    justify-content: flex-end;
+    column-gap: 14px;
+}
+
+.language select {
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 4px;
+    padding: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.about summary {
+    cursor: pointer;
+}
+
+.aboutPanel {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: 100%;
+    inset-inline-end: 12px;
+    box-sizing: border-box;
+    width: min(25rem, calc(100% - 24px));
+    padding: 14px;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px var(--color-button-shadow);
+    line-height: 1.5;
+}
+
+.aboutPanel p {
+    margin: 0 0 10px;
 }
 
 @media (max-width: 900px) {
@@ -40,5 +85,3 @@
         padding-bottom: 86px;
     }
 }
-
-.language { background: transparent; color: var(--color-link-on-background); border: 0; cursor: pointer; font: inherit; }

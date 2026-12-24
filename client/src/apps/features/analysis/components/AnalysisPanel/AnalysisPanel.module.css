@@ -89,11 +89,6 @@
         flex: auto;
     }
 
-    .gameSelectionBody {
-        flex: 1 1 0;
-        min-height: 0;
-    }
-
     .traverserContainer {
         padding: 0 10px;
         position: fixed;

@@ -47,7 +47,7 @@ function GameSelection() {
     
     return <div className={styles.wrapper}>
         <GameSelector
-            style={{ flex: "1 1 0", minHeight: 0 }}
+            style={{ flex: "auto" }}
             saveLocalStorage
             onGameSelect={setSelectedGame}
             onGameSourceChange={setGameSource}
