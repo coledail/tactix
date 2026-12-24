@@ -4,15 +4,28 @@
     "back": "返回",
     "settings": "设置",
     "error": "错误",
+    "unknownError": "发生未知错误。",
     "reset": "重置",
     "enabled": "已启用",
     "disabled": "已禁用",
+    "edit": "编辑",
+    "confirm": "确认",
+    "cancel": "取消",
     "footer": {
-        "languagesDialog": {}
+        "languagesDialog": {
+            "select": "选择语言"
+        }
     },
     "confirmDialog": {
         "yes": "是",
         "no": "否"
+    },
+    "shareGame": {
+        "copy": "复制",
+        "copyFEN": "复制 FEN",
+        "copied": "已复制",
+        "copyPGN": "复制 PGN",
+        "failed": "复制失败，请检查剪贴板权限。"
     },
     "gameListing": {
         "gameResults": {
@@ -28,6 +41,39 @@
                 "lose": "落败",
                 "unknown": "未知的"
             }
+        },
+        "timeControl": {
+            "unknown": "未知时限",
+            "Bullet": "超快棋",
+            "Blitz": "闪电棋",
+            "Rapid": "快棋",
+            "Classical": "慢棋",
+            "Correspondence": "通信棋"
         }
+    },
+    "archive": {
+        "title": "存档",
+        "import": "导入分析",
+        "export": "导出分析",
+        "open": "打开分析",
+        "delete": "双击删除",
+        "confirmDelete": "再次点击以删除",
+        "empty": "暂无已保存的分析。",
+        "accessError": "无法访问本地存档。请检查浏览器存储权限。",
+        "importError": "导入失败。请选择有效的 Tactix 分析 JSON 文件。",
+        "deleteError": "无法删除分析。",
+        "plies_one": "{{count}} 步",
+        "plies_other": "{{count}} 步",
+        "accuracy": "准确率 {{white}} / {{black}}"
+    },
+    "previousMonth": "上个月",
+    "nextMonth": "下个月",
+    "site": {
+        "title": "国际象棋分析",
+        "from": "来自 <studio>Cole's Studio</studio>",
+        "about": "关于",
+        "credits": "基于 <project>WintrChess</project> 和 Stockfish。原始版权 © wintrchess.com 及贡献者。Cole Dail 于 2026 年 12 月修改。不提供担保。按 GPLv3 再分发。与 Chess.com 无关联。",
+        "source": "源代码",
+        "notices": "第三方声明"
     }
 }

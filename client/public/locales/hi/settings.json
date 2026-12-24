@@ -1,6 +1,13 @@
 {
     "boardAndPieces": {
         "title": "बोर्ड और टुकड़े",
+        "pieces": "मोहरें",
+        "pieceTheme": "मोहरों की शैली",
+        "pieceThemeUnavailable": "Merida उपलब्ध नहीं है। मानक शैली इस्तेमाल की जा रही है।",
+        "pieceThemes": {
+            "standard": "मानक",
+            "merida": "Merida"
+        },
         "boardColour": "बोर्ड का रंग",
         "lightSquareColour": "हल्का रंग का चौकोर  ",
         "darkSquareColour": "गहरे रंग का चौकोर",
@@ -10,7 +17,8 @@
             "tournament": "प्रतियोगिता",
             "blue": "नीला",
             "ice": "बर्फ",
-            "marshmallow": "मार्शमैलो"
+            "marshmallow": "मार्शमैलो",
+            "pillow": "तकिया"
         }
     }
 }

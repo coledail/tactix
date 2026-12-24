@@ -4,21 +4,76 @@
     "back": "वापस जाएं",
     "settings": "सेटिंग्स",
     "error": "एरर ",
+    "unknownError": "अज्ञात त्रुटि हुई।",
     "reset": "रीसेट करें",
+    "enabled": "चालू",
+    "disabled": "बंद",
+    "edit": "संपादित करें",
+    "confirm": "पुष्टि करें",
+    "cancel": "रद्द करें",
+    "footer": {
+        "languagesDialog": {
+            "select": "भाषा चुनें"
+        }
+    },
+    "confirmDialog": {
+        "yes": "हाँ",
+        "no": "नहीं"
+    },
+    "shareGame": {
+        "copy": "कॉपी करें",
+        "copyFEN": "FEN कॉपी करें",
+        "copied": "कॉपी हो गया",
+        "copyPGN": "PGN कॉपी करें",
+        "failed": "कॉपी नहीं हो सका। क्लिपबोर्ड की अनुमतियाँ जाँचें।"
+    },
     "gameListing": {
         "gameResults": {
             "unopinionated": {
-                "win": "सफेद जीता",
-                "draw": "बाँध",
-                "lose": "काला जीत गया",
-                "unknown": "अनजान"
+                "win": "सफ़ेद की जीत",
+                "draw": "ड्रॉ",
+                "lose": "काले की जीत",
+                "unknown": "अज्ञात"
             },
             "opinionated": {
-                "win": "जीत गया",
-                "draw": "बाँध",
-                "lose": "हार गया",
-                "unknown": "अनजान"
+                "win": "जीत",
+                "draw": "ड्रॉ",
+                "lose": "हार",
+                "unknown": "अज्ञात"
             }
+        },
+        "timeControl": {
+            "unknown": "अज्ञात समय नियंत्रण",
+            "Bullet": "बुलेट",
+            "Blitz": "ब्लिट्ज़",
+            "Rapid": "रैपिड",
+            "Classical": "क्लासिकल",
+            "Correspondence": "पत्राचार"
         }
+    },
+    "archive": {
+        "title": "संग्रह",
+        "import": "विश्लेषण आयात करें",
+        "export": "विश्लेषण निर्यात करें",
+        "open": "विश्लेषण खोलें",
+        "delete": "हटाने के लिए डबल-क्लिक करें",
+        "confirmDelete": "हटाने के लिए फिर क्लिक करें",
+        "empty": "अभी कोई विश्लेषण सहेजा नहीं गया है।",
+        "accessError": "स्थानीय संग्रह नहीं खुल सका। ब्राउज़र की स्टोरेज अनुमतियाँ जाँचें।",
+        "importError": "आयात विफल रहा। Tactix विश्लेषण की मान्य JSON फ़ाइल चुनें।",
+        "deleteError": "विश्लेषण हटाया नहीं जा सका।",
+        "plies_one": "{{count}} अर्धचाल",
+        "plies_other": "{{count}} अर्धचालें",
+        "accuracy": "सटीकता {{white}} / {{black}}"
+    },
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "site": {
+        "title": "शतरंज विश्लेषण",
+        "from": "<studio>Cole's Studio</studio> की पेशकश",
+        "about": "परिचय",
+        "credits": "<project>WintrChess</project> और Stockfish पर आधारित। मूल कॉपीराइट © wintrchess.com और योगदानकर्ता। दिसंबर 2026 में Cole Dail द्वारा संशोधित। कोई वारंटी नहीं। GPLv3 के तहत पुनर्वितरण। Chess.com से कोई संबंध नहीं है।",
+        "source": "स्रोत कोड",
+        "notices": "तृतीय-पक्ष सूचनाएँ"
     }
 }

@@ -5,7 +5,7 @@ interface GameSearchMenuProps {
     username: string;
     gameSource: GameSourceData;
     selectedGame: Game | null;
-    onGameSelect?: (game: Game) => void;
+    onGameSelect?: (game: Game | null) => void;
 }
 
 export default GameSearchMenuProps;

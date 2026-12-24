@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { GameSourceType } from "@/components/chess/GameSelector/GameSource";
 import useGameSelector from "@/hooks/useGameSelector";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import GameSelector from "@/components/chess/GameSelector";
@@ -12,30 +11,25 @@ import AnalyzeButton from "../../AnalyzeButton";
 import * as styles from "./GameSelection.module.css";
 
 function GameSelection() {
-    const { setSelectedGame, selectedGame, savedGameSource } = useGameSelector();
+    const { setSelectedGame, selectedGame } = useGameSelector();
 
     const setEvaluationController = useAnalysisProgressStore(
         state => state.setEvaluationController
     );
 
-    const [ gameSource, setGameSource ] = useState<GameSourceType>(
-        savedGameSource.key
-    );
-    const [ statusMessage, setStatusMessage ] = useState<string>();
     const [ importError, setImportError ] = useState<string>();
 
     const importSelectedGame = useImportGame();
     const evaluateGame = useEvaluateGame();
 
-    const analyzeButtonLabel = selectedGame && typeof selectedGame == "object"
-        ? "analyzeSelectedGameButton"
-        : gameSource == "CHESS_COM" || gameSource == "LICHESS"
-            ? "analyzeLatestGameButton"
-            : "analyzeGameButton";
+    useEffect(() => setImportError(undefined), [selectedGame]);
 
     async function onAnalyzeClick() {
+        if (!selectedGame) return;
+
+        setImportError(undefined);
         try {
-            var importedGame = await importSelectedGame(setStatusMessage);
+            var importedGame = await importSelectedGame();
         } catch (err) {
             return setImportError((err as Error).message);
         }
@@ -50,20 +44,17 @@ function GameSelection() {
             style={{ flex: "auto" }}
             saveLocalStorage
             onGameSelect={setSelectedGame}
-            onGameSourceChange={setGameSource}
+            onSubmit={onAnalyzeClick}
         />
 
         <div className={styles.actionFooter}>
-            {statusMessage && <i className={styles.statusMessage}>
-                {statusMessage}
-            </i>}
-
             {importError && <LogMessage>
                 {importError}
             </LogMessage>}
 
             <AnalyzeButton
-                labelKey={analyzeButtonLabel}
+                labelKey="analyzeGameButton"
+                disabled={!selectedGame}
                 onClick={onAnalyzeClick}
             />
         </div>

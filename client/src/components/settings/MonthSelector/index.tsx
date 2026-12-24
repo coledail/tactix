@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { monthNames } from "shared/lib/utils/date";
+import { useTranslation } from "react-i18next";
 import Button from "../../common/Button";
 
 import MonthSelectorProps from "./MonthSelectorProps";
@@ -14,6 +14,7 @@ function MonthSelector({
     allowFuture, 
     locked
 }: MonthSelectorProps) {
+    const { t, i18n } = useTranslation("common");
     const [ date, setDate ] = useState(() => new Date());
     const year = date.getFullYear();
     const month = date.getMonth();
@@ -30,18 +31,18 @@ function MonthSelector({
             className={styles.selectorButton}
             icon={iconInterfaceBack}
             disabled={locked}
-            tooltipContent="Previous month"
+            tooltipContent={t("previousMonth")}
             iconSize="22px"
             onClick={() => incrementMonth(-1)}
         />
 
-        <span>{monthNames[month]} {year}</span>
+        <span>{date.toLocaleDateString(i18n.resolvedLanguage, { month: "long", year: "numeric" })}</span>
 
         <Button
             className={styles.selectorButton}
             icon={iconInterfaceNext}
             disabled={nextDisabled}
-            tooltipContent="Next month"
+            tooltipContent={t("nextMonth")}
             iconSize="22px"
             onClick={() => incrementMonth(1)}
         />

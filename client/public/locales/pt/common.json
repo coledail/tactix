@@ -4,23 +4,76 @@
     "back": "Voltar",
     "settings": "Configurações",
     "error": "Erro",
+    "unknownError": "Ocorreu um erro desconhecido.",
     "reset": "Restaurar",
     "enabled": "Ativado",
     "disabled": "Desativado",
+    "edit": "Editar",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "footer": {
+        "languagesDialog": {
+            "select": "Escolha um idioma"
+        }
+    },
+    "confirmDialog": {
+        "yes": "Sim",
+        "no": "Não"
+    },
+    "shareGame": {
+        "copy": "Copiar",
+        "copyFEN": "Copiar FEN",
+        "copied": "Copiado",
+        "copyPGN": "Copiar PGN",
+        "failed": "Falha ao copiar. Verifique as permissões da área de transferência."
+    },
     "gameListing": {
         "gameResults": {
             "unopinionated": {
-                "win": "Brancas Vencem",
+                "win": "Vitória das brancas",
                 "draw": "Empate",
-                "lose": "Pretas Vencem",
-                "unknown": "Unknown"
+                "lose": "Vitória das pretas",
+                "unknown": "Desconhecido"
             },
             "opinionated": {
-                "win": "Ganhou",
+                "win": "Vitória",
                 "draw": "Empate",
-                "lose": "Perdido",
+                "lose": "Derrota",
                 "unknown": "Desconhecido"
             }
+        },
+        "timeControl": {
+            "unknown": "Ritmo desconhecido",
+            "Bullet": "Bullet",
+            "Blitz": "Blitz",
+            "Rapid": "Rápido",
+            "Classical": "Clássico",
+            "Correspondence": "Por correspondência"
         }
+    },
+    "archive": {
+        "title": "Arquivo",
+        "import": "Importar análise",
+        "export": "Exportar análise",
+        "open": "Abrir análise",
+        "delete": "Clique duas vezes para excluir",
+        "confirmDelete": "Clique novamente para excluir",
+        "empty": "Nenhuma análise salva ainda.",
+        "accessError": "Não foi possível acessar o arquivo local. Verifique as permissões de armazenamento do navegador.",
+        "importError": "Falha ao importar. Selecione um arquivo JSON válido de análise do Tactix.",
+        "deleteError": "Não foi possível excluir a análise.",
+        "plies_one": "{{count}} meio-lance",
+        "plies_other": "{{count}} meios-lances",
+        "accuracy": "Precisão {{white}} / {{black}}"
+    },
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "site": {
+        "title": "Análise de xadrez",
+        "from": "por <studio>Cole's Studio</studio>",
+        "about": "Sobre",
+        "credits": "Baseado em <project>WintrChess</project> e Stockfish. Direitos autorais originais © wintrchess.com e colaboradores. Modificado por Cole Dail em dezembro de 2026. Sem garantia. Redistribuição sob a GPLv3. Sem vínculo com Chess.com.",
+        "source": "Código-fonte",
+        "notices": "Avisos de terceiros"
     }
 }

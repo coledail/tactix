@@ -94,25 +94,6 @@ textarea.selectorField {
     max-width: 48%;
 }
 
-.selectedGamePreview {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background-color: var(--color-surface-raised);
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-}
-
-.selectedGameDetails {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    color: var(--color-text-muted);
-    font-size: 0.85rem;
-}
-
 @container (max-width: 380px) {
     .searchAction {
         flex-direction: column;

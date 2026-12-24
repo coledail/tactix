@@ -8,6 +8,7 @@ interface GameSelectorProps {
     saveLocalStorage?: boolean;
     onGameSelect?: (game: Game | string | null, source: GameSourceType) => void;
     onGameSourceChange?: (source: GameSourceType) => void;
+    onSubmit?: () => void;
 }
 
 export default GameSelectorProps;

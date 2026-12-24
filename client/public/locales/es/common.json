@@ -4,13 +4,35 @@
     "back": "Volver",
     "settings": "Configuraciones",
     "error": "Error",
+    "unknownError": "Se produjo un error desconocido.",
     "reset": "Restaurar",
+    "enabled": "Activado",
+    "disabled": "Desactivado",
+    "edit": "Editar",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "footer": {
+        "languagesDialog": {
+            "select": "Elige un idioma"
+        }
+    },
+    "confirmDialog": {
+        "yes": "Sí",
+        "no": "No"
+    },
+    "shareGame": {
+        "copy": "Copiar",
+        "copyFEN": "Copiar FEN",
+        "copied": "Copiado",
+        "copyPGN": "Copiar PGN",
+        "failed": "No se pudo copiar. Revisa los permisos del portapapeles."
+    },
     "gameListing": {
         "gameResults": {
             "unopinionated": {
-                "win": "Victoria del Blanco",
+                "win": "Ganan las blancas",
                 "draw": "Tablas",
-                "lose": "Victoria del Negro",
+                "lose": "Ganan las negras",
                 "unknown": "Desconocido"
             },
             "opinionated": {
@@ -19,6 +41,39 @@
                 "lose": "Derrota",
                 "unknown": "Desconocido"
             }
+        },
+        "timeControl": {
+            "unknown": "Ritmo desconocido",
+            "Bullet": "Bala",
+            "Blitz": "Relámpago",
+            "Rapid": "Rápida",
+            "Classical": "Clásica",
+            "Correspondence": "Por correspondencia"
         }
+    },
+    "archive": {
+        "title": "Archivo",
+        "import": "Importar análisis",
+        "export": "Exportar análisis",
+        "open": "Abrir análisis",
+        "delete": "Haz doble clic para eliminar",
+        "confirmDelete": "Vuelve a hacer clic para eliminar",
+        "empty": "Aún no hay análisis guardados.",
+        "accessError": "No se puede acceder al archivo local. Revisa los permisos de almacenamiento del navegador.",
+        "importError": "No se pudo importar el archivo. Elige un archivo JSON de análisis de Tactix válido.",
+        "deleteError": "No se pudo eliminar el análisis.",
+        "plies_one": "{{count}} media jugada",
+        "plies_other": "{{count}} medias jugadas",
+        "accuracy": "Precisión {{white}} / {{black}}"
+    },
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "site": {
+        "title": "Análisis de ajedrez",
+        "from": "de <studio>Cole's Studio</studio>",
+        "about": "Acerca de",
+        "credits": "Basado en <project>WintrChess</project> y Stockfish. Derechos originales © wintrchess.com y colaboradores. Modificado por Cole Dail en diciembre de 2026. Sin garantía. Redistribución bajo GPLv3. Sin afiliación con Chess.com.",
+        "source": "Código fuente",
+        "notices": "Avisos de terceros"
     }
 }

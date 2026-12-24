@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+import { useTranslation } from "react-i18next";
 import { Classification } from "shared/constants/Classification";
 import { compareMoves } from "shared/lib/reporter/comparison";
 import { getNodeChain, serializeNode } from "shared/types/game/position/StateTreeNode";
@@ -17,6 +18,7 @@ function percent(value: number | null) {
 }
 
 function Comparison() {
+    const { t } = useTranslation("analysis");
     const game = useAnalysisGameStore(state => state.analysisGame);
     const jump = useAnalysisBoardStore(state => state.setCurrentStateTreeNode);
     const nodes = getNodeChain(game.stateTree).slice(1);
@@ -68,13 +70,13 @@ function Comparison() {
     }
 
     return <details className={styles.card} onToggle={event => setOpen(event.currentTarget.open)}>
-        <summary>Compare move labels (developer tool)</summary>
+        <summary>{t("comparison.title")}</summary>
         <p>
-            Select a move to see the position. Export before closing the game.</p>
-        <label>Reference{" "}
+            {t("comparison.help")}</p>
+        <label>{t("comparison.reference")}{" "}
             <select value={source} onChange={event => update({ source: event.target.value })}>
-                <option value="independent">Independent review</option>
-                <option value="authorized">Authorized reference</option>
+                <option value="independent">{t("comparison.independent")}</option>
+                <option value="authorized">{t("comparison.authorized")}</option>
             </select>
         </label>
         <div className={styles.moves}>
@@ -84,23 +86,23 @@ function Comparison() {
                 const text = number + (side == "w" ? ". " : "... ") + row.san;
                 return <div key={node.id}>
                     <button type="button" onClick={() => jump(node)}>{text}</button>
-                    <select aria-label={"Reference for " + text}
+                    <select aria-label={t("comparison.forMove", { move: text })}
                         value={row.reference || ""}
                         onChange={event => update({
                             labels: { ...labels, [node.id]: event.target.value }
                         })}
                     >
-                        <option value="">Unknown</option>
-                        <option value="tricky">Tricky</option>
-                        <option value="not-tricky">Not tricky</option>
+                        <option value="">{t("comparison.unknown")}</option>
+                        <option value="tricky">{t("classifications.tricky")}</option>
+                        <option value="not-tricky">{t("comparison.notTricky")}</option>
                         {Object.values(Classification).filter(value =>
                             value != Classification.TRICKY
-                        ).map(value => <option key={value} value={value}>{value}</option>)}
+                        ).map(value => <option key={value} value={value}>{t("classifications." + value)}</option>)}
                     </select>
                     {reveal && <span className={result.disagreements.includes(row)
                         ? styles.miss : undefined}>
                         {result.disagreements.includes(row)
-                            && <img className={styles.missIcon} src={iconMiss} alt="Miss"/>}
+                            && <img className={styles.missIcon} src={iconMiss} alt={t("comparison.miss")}/>}
                         {row.predicted || "—"}
                     </span>}
                 </div>;
@@ -108,11 +110,13 @@ function Comparison() {
         </div>
         <label><input type="checkbox" checked={reveal}
             onChange={event => setReveal(event.target.checked)}
-        /> Show Tactix labels</label>
-        <p>{result.scored} scored · {result.fp} false alarms · {result.fn} missed<br/>
-            Tricky precision {percent(result.precision)} · recall {percent(result.recall)}</p>
+        /> {t("comparison.show")}</label>
+        <p>
+            {t("comparison.results", { scored: result.scored, fp: result.fp, fn: result.fn })}<br/>
+            {t("comparison.metrics", { precision: percent(result.precision), recall: percent(result.recall) })}
+        </p>
         <button type="button" disabled={!result.scored} onClick={download}>
-            Export comparison
+            {t("comparison.export")}
         </button>
     </details>;
 }

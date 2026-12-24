@@ -32,6 +32,7 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
     onOpen: (record: ArchiveRecord, restored: ReturnType<typeof restoreArchiveRecord>) => void;
     onDelete: (id: string) => void;
 }) {
+    const { t, i18n } = useTranslation("common");
     const [records, setRecords] = useState<ArchiveRecord[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -50,7 +51,7 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
         try {
             setRecords(await listArchivedGames());
         } catch {
-            setError("Cannot access local archive. Check browser storage permissions.");
+            setError("archive.accessError");
         } finally {
             setLoading(false);
         }
@@ -64,7 +65,7 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
             await importArchivedGame(file);
             await refresh();
         } catch {
-            setError("Could not import this file. Choose a valid Tactix analysis JSON file.");
+            setError("archive.importError");
         }
     }
     async function remove(record: ArchiveRecord) {
@@ -82,20 +83,20 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
             setRecords(previous => previous.filter(item => item.id !== record.id));
             onDelete(record.id);
         } catch {
-            setError("Could not delete the analysis.");
+            setError("archive.deleteError");
         } finally {
             setDeletingId(undefined);
         }
     }
     return <Dialog className={styles.dialog} onClose={onClose}>
-        <h2>Archive</h2>
+        <h2>{t("archive.title")}</h2>
         <div className={styles.content}>
             <div className={styles.toolbar}>
                 <Button icon={iconUpload} iconSize="20px" className={styles.import}
                     onClick={() => {
                         setArmedDeleteId(undefined);
                         importInput.current?.click();
-                    }}>Import Analysis</Button>
+                    }}>{t("archive.import")}</Button>
                 <input ref={importInput} type="file" accept=".json,application/json" hidden onChange={event => {
                     const file = event.target.files?.[0];
                     if (file) void importFile(file);
@@ -110,19 +111,25 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                 opacity={1}
                 style={{ zIndex: 1100 }}
             />, document.body)}
-            {error && <p role="alert">{error}</p>}
-            {loading ? <p>Loading...</p> : !records.length ? <p>No saved analyses yet.</p> :
+            {error && <p role="alert">{t(error)}</p>}
+            {loading ? <p>{t("loading")}</p> : !records.length ? <p>{t("archive.empty")}</p> :
                 <div className={styles.list}>{records.map(record => {
                     const tree = deserializeNode(record.game.stateTree);
                     const accuracy = getGameAccuracy(tree);
                     const savedAt = new Date(record.savedAt);
                     const metadata = [
-                        savedAt.toLocaleDateString(),
-                        savedAt.toLocaleTimeString(),
-                        `${getNodeChain(tree).length - 1} plies`
+                        savedAt.toLocaleDateString(i18n.resolvedLanguage),
+                        savedAt.toLocaleTimeString(i18n.resolvedLanguage),
+                        t("archive.plies", { count: getNodeChain(tree).length - 1 })
                     ];
                     if (Number.isFinite(accuracy.white) && Number.isFinite(accuracy.black)) {
-                        metadata.push(`Accuracy ${accuracy.white.toFixed(1)}% / ${accuracy.black.toFixed(1)}%`);
+                        const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
+                            style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1
+                        });
+                        metadata.push(t("archive.accuracy", {
+                            white: percent.format(accuracy.white / 100),
+                            black: percent.format(accuracy.black / 100)
+                        }));
                     }
                     return <div key={record.id} className={styles.record}>
                         <GameListing compact action="open" className={styles.game} game={record.game}
@@ -132,14 +139,14 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                             {record.game.pgn && <ArchiveCopyButton pgn={record.game.pgn}
                                 onCopy={() => setArmedDeleteId(undefined)}/>}
                             <Button className={styles.action} icon={iconDownload}
-                                tooltipId="archive-actions" tooltipContent="Export Analysis"
+                                tooltipId="archive-actions" tooltipContent={t("archive.export")}
                                 onClick={() => {
                                     setArmedDeleteId(undefined);
                                     exportArchivedGame(record);
                                 }}/>
                             <Button className={styles.action} icon={iconDelete}
                                 tooltipId="archive-actions"
-                                tooltipContent={armedDeleteId === record.id ? "Click again to delete" : "Double-click to delete"}
+                                tooltipContent={armedDeleteId === record.id ? t("archive.confirmDelete") : t("archive.delete")}
                                 pressed={armedDeleteId === record.id}
                                 disabled={deletingId !== undefined}
                                 onClick={() => void remove(record)}/>

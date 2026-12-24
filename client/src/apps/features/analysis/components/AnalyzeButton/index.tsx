@@ -10,6 +10,7 @@ import iconAnalysis from "@assets/img/interface/analysis.svg";
 
 function AnalyzeButton({
     style,
+    disabled,
     onClick,
     labelKey = "analyzeButton"
 }: AnalyzeButtonProps) {
@@ -17,7 +18,8 @@ function AnalyzeButton({
 
     return <Button
         className={styles.analyzeButton}
-        style={style}
+        style={disabled ? { ...style, filter: "none" } : style}
+        disabled={disabled}
         icon={iconAnalysis}
         iconSize="26px"
         onClick={onClick}

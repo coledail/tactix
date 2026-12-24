@@ -41,6 +41,39 @@
                 "lose": "Lost",
                 "unknown": "Unknown"
             }
+        },
+        "timeControl": {
+            "unknown": "Unknown time control",
+            "Bullet": "Bullet",
+            "Blitz": "Blitz",
+            "Rapid": "Rapid",
+            "Classical": "Classical",
+            "Correspondence": "Correspondence"
         }
+    },
+    "archive": {
+        "title": "Archive",
+        "import": "Import Analysis",
+        "export": "Export Analysis",
+        "open": "Open analysis",
+        "delete": "Double-click to delete",
+        "confirmDelete": "Click again to delete",
+        "empty": "No saved analyses yet.",
+        "accessError": "Cannot access local archive. Check browser storage permissions.",
+        "importError": "Could not import this file. Choose a valid Tactix analysis JSON file.",
+        "deleteError": "Could not delete the analysis.",
+        "plies_one": "{{count}} ply",
+        "plies_other": "{{count}} plies",
+        "accuracy": "Accuracy {{white}} / {{black}}"
+    },
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "site": {
+        "title": "Chess analysis",
+        "from": "from <studio>Cole's Studio</studio>",
+        "about": "About",
+        "credits": "Based on <project>WintrChess</project> and Stockfish. Original copyright © wintrchess.com and contributors. Modified by Cole Dail, Dec 2026. No warranty. Redistribution under GPLv3. Unaffiliated with Chess.com.",
+        "source": "Source",
+        "notices": "Third-party notices"
     }
 }

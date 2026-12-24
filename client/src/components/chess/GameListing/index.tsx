@@ -6,7 +6,6 @@ import { truncate, uniqueId } from "lodash-es";
 
 import GameResult from "shared/constants/game/GameResult";
 import TimeControl from "shared/constants/game/TimeControl";
-import { formatDate } from "shared/lib/utils/date";
 import GameListingMetadata from "./GameListingMetadata";
 import Button from "@/components/common/Button";
 import useCopy from "@/hooks/useCopy";
@@ -54,13 +53,14 @@ function GameListing<T extends GameListingMetadata>({
     const listingId = useMemo(uniqueId, []);
     const clipboard = useCopy(game.pgn, t("shareGame.copy"));
     const timeControlIcon = game.timeControl && timeControlIcons[game.timeControl];
+    const timeControlLabel = t("gameListing.timeControl." + (timeControlIcon ? game.timeControl : "unknown"));
     const showAction = action === "open" ? !!onClick : !!game.pgn;
     const actionTooltipId = `game-listing-action-${listingId}`;
     const date = game.date ? new Date(game.date) : undefined;
     const dateLabel = date
-        ? (compact
-            ? date.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "short" })
-            : formatDate(date))
+        ? date.toLocaleDateString(i18n.resolvedLanguage, {
+            day: "numeric", month: "short", year: compact ? undefined : "numeric"
+        })
         : t("gameListing.gameResults.opinionated.unknown");
 
     return <div
@@ -86,9 +86,9 @@ function GameListing<T extends GameListingMetadata>({
             {timeControlIcon ? <img
                 className={styles.timeControlIcon}
                 src={timeControlIcon}
-                title={game.timeControl}
-                alt={game.timeControl}
-            /> : <span className={styles.unknownTimeControl} title="Unknown time control" aria-label="Unknown time control">?</span>}
+                title={timeControlLabel}
+                alt={timeControlLabel}
+            /> : <span className={styles.unknownTimeControl} title={timeControlLabel} aria-label={timeControlLabel}>?</span>}
         </div>
 
         <div
@@ -149,7 +149,7 @@ function GameListing<T extends GameListingMetadata>({
         {showAction && <Button
             className={styles.actionButton}
             icon={action === "open" ? iconOpen : clipboard.icon}
-            tooltipContent={action === "open" ? "Open analysis" : clipboard.label}
+            tooltipContent={action === "open" ? t("archive.open") : clipboard.label}
             tooltipId={actionTooltipId}
             onClick={event => {
                 event.stopPropagation();

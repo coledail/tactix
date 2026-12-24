@@ -1,12 +1,51 @@
 {
+    "optionsToolbar": {
+        "flipBoard": "Girar tablero",
+        "share": "Compartir partida",
+        "save": "Guardar en el archivo",
+        "saved": "Guardado en este dispositivo",
+        "saveError": "No se pudo guardar el análisis. Revisa el almacenamiento del navegador y vuelve a intentarlo."
+    },
     "settings": {
         "title": "Configuración de Análisis",
+        "appearance": {
+            "title": "Aspecto del tablero"
+        },
         "engine": {
             "workers": "Procesos de análisis",
             "workersAuto": "Auto ({{count}})",
             "workersLimit": "Máximo recomendado: {{recommended}} de {{maximum}}",
             "workersDescription": "Instancias de Stockfish en paralelo para analizar partidas completas. Los cambios se aplican al próximo análisis.",
-            "workersWarning": "Superar el máximo recomendado puede reducir la capacidad de respuesta y aumentar el uso de memoria."
+            "workersWarning": "Superar el máximo recomendado puede reducir la capacidad de respuesta y aumentar el uso de memoria.",
+            "descriptions": {
+                "version": "Usa Stockfish 19 Lite para el análisis habitual o Stockfish 19 Full para un análisis más exhaustivo. Full tarda más y usa más memoria. También puedes usar Stockfish 17 Lite.",
+                "depth": "Cuántas jugadas calcula el motor por adelantado.",
+                "lines": "Número de variantes que calcula el motor. Algunas categorías requieren al menos 2.",
+                "timeLimit": "Tiempo máximo para analizar una jugada.",
+                "suggestionArrows": {
+                    "disabled": "Desactivadas: no mostrar flechas del motor",
+                    "continuation": "Mejor continuación: señala la mejor jugada en la posición actual",
+                    "alternative": "Mejor alternativa: señala la mejor jugada en la posición anterior"
+                }
+            },
+            "title": "Motor",
+            "version": "Versión",
+            "depth": "Profundidad",
+            "lines": "Número de variantes",
+            "linesWarning": "Las jugadas brillantes, críticas y con trampa requieren al menos 2 variantes.",
+            "timeLimit": "Tiempo límite (segundos)",
+            "suggestionArrows": {
+                "title": "Flechas de sugerencia",
+                "continuation": "Mejor continuación",
+                "alternative": "Mejor alternativa"
+            },
+            "defaultVersion": "Stockfish 19 Lite (predeterminado)"
+        },
+        "classifications": {
+            "title": "Clasificación de jugadas",
+            "hide": "Ocultar clasificaciones",
+            "brilliant": "Brillante",
+            "theory": "Teoría"
         }
     },
     "gameSelector": {
@@ -15,13 +54,16 @@
             "pgn": "Pegar PGN...",
             "fen": "Notación FEN...",
             "chessCom": "Nombre de usuario de Chess.com",
-            "lichess": "Nombre de usuario de Lichess. com..."
+            "lichess": "Usuario de Lichess..."
         },
         "chooseGameButton": "Elegir partida",
         "refreshGames": "Actualizar",
         "uploadPGNButton": "Subir Archivo PGN",
         "selectedGame": "Partida seleccionada: {{white}} contra {{black}}",
         "unknownPlayer": "Jugador desconocido",
+        "statusMessages": {
+            "fetchingLatest": "Cargando la última partida..."
+        },
         "errors": {
             "noGameSelected": "Por favor, selecciona una partida de Ajedrez.",
             "invalidGame": "Error al analizar juego inválido."
@@ -32,12 +74,19 @@
         "loading": "Buscando partidas...",
         "loadingLong": "Esto está tomando un tiempo, por favor espere...",
         "userNotFound": "No pudimos encontrar una cuenta con este usuario.",
-        "noGamesFound": "No pudimos encontrar ninguna partida para este mes."
+        "noGamesFound": "No pudimos encontrar ninguna partida para este mes.",
+        "unknownError": "Error desconocido al buscar partidas."
     },
     "analyzeButton": "Analizar",
     "analyzeGameButton": "Analizar partida",
     "analyzeLatestGameButton": "Analizar la última partida",
     "analyzeSelectedGameButton": "Analizar partida seleccionada",
+    "analysisError": "El análisis falló. Es posible que tu dispositivo o navegador esté desactualizado.",
+    "realtimeEngine": {
+        "depth": "Profundidad:",
+        "checkmate": "Jaque mate",
+        "error": "No se pudo evaluar la posición."
+    },
     "stateTreeEditor": {
         "moveContextMenu": {
             "delete": "Eliminar movimiento",
@@ -55,6 +104,7 @@
         "evaluating": "Evaluando...",
         "classifying": "Clasificando...",
         "evaluatingTooltip": "Si esto lleva un tiempo, puede intentar bajar la profundidad del motor en la configuración.",
+        "reportFailed": "Error al generar el informe. Prueba a recargar la página.",
         "completeNotification": "Análisis Completo"
     },
     "analysisTabBar": {
@@ -66,21 +116,67 @@
         "black": "Negras",
         "title": "Precisiones"
     },
-    "brilliantInfo": "La única jugada ganadora según un motor moderno con gran profundidad de cálculo, y que un motor antiguo de menor profundidad no llega a detectar. A diferencia de lo que ocurre en Chess.com, no es necesario realizar ningún sacrificio.",
+    "classificationDescriptions": {
+        "brilliant": "Única jugada ganadora que encuentra un motor moderno y que otro más antiguo a poca profundidad pasa por alto. No requiere sacrificio.",
+        "critical": "La mejor jugada en un momento clave. Las alternativas empeoran mucho la posición.",
+        "best": "La primera opción del motor o una alternativa de valor casi idéntico.",
+        "excellent": "Jugada fuerte, apenas inferior a la mejor.",
+        "okay": "Jugada razonable que desaprovecha una pequeña parte del potencial de la posición.",
+        "tricky": "No es la primera opción del motor, pero crea una amenaza que exige una defensa precisa.",
+        "inaccuracy": "Jugada mejorable que empeora la posición de forma apreciable.",
+        "mistake": "Mala jugada que reduce mucho las posibilidades de un buen resultado.",
+        "blunder": "Error grave que deteriora drásticamente la posición.",
+        "theory": "Jugada que sigue una variante de apertura conocida.",
+        "forced": "La única jugada legal en esta posición."
+    },
     "classifiedMoveCard": {
+        "fork": "Este ataque doble amenaza dos objetivos. Mejor defensa: {{defense}}.",
+        "forkThreat": "Amenaza un ataque doble de caballo con {{followUp}}. Mejor defensa: {{defense}}.",
+        "sacrifice": "El sacrificio exige una respuesta precisa. Mejor defensa: {{defense}}.",
+        "mate": "Amenaza mate en una. Mejor defensa: {{defense}}.",
         "unknownError": "No se ha podido cargar la clasificación.",
         "insufficientLines": "Asegúrese de que la jugada anterior sea evaluada completamente para una clasificación.",
         "classifications": {
-            "brilliant": " es brillante",
-            "best": "es la mejor jugada",
-            "excellent": "Es excelente",
-            "okay": "es una jugada correcta",
-            "inaccuracy": " es una imprecisión",
-            "mistake": " es un error",
-            "blunder": " es un error grave",
-            "forced": " es forzado",
+            "brilliant": "es brillante",
+            "critical": "es crítica",
+            "best": "es la mejor",
+            "excellent": "es excelente",
+            "okay": "es aceptable",
+            "tricky": "tiende una trampa",
+            "inaccuracy": "es imprecisa",
+            "mistake": "es un error",
+            "blunder": "es un error grave",
+            "forced": "es forzada",
             "theory": "es teórica"
         },
         "alternative": "Mejor:"
+    },
+    "classifications": {
+        "brilliant": "Brillante",
+        "critical": "Crítica",
+        "best": "Mejor",
+        "excellent": "Excelente",
+        "okay": "Aceptable",
+        "tricky": "Con trampa",
+        "inaccuracy": "Imprecisión",
+        "mistake": "Error",
+        "blunder": "Error grave",
+        "forced": "Forzada",
+        "theory": "Teoría"
+    },
+    "comparison": {
+        "title": "Comparar clasificaciones (desarrollo)",
+        "help": "Elige una jugada para ver la posición. Exporta antes de cerrar la partida.",
+        "reference": "Referencia",
+        "forMove": "Referencia de {{move}}",
+        "independent": "Revisión independiente",
+        "authorized": "Referencia autorizada",
+        "unknown": "Desconocida",
+        "notTricky": "Sin trampa",
+        "miss": "Discrepancia",
+        "show": "Mostrar clasificaciones de Tactix",
+        "results": "Evaluadas: {{scored}} · Falsos positivos: {{fp}} · Omitidas: {{fn}}",
+        "metrics": "Jugadas con trampa: precisión {{precision}} · sensibilidad {{recall}}",
+        "export": "Exportar comparación"
     }
 }

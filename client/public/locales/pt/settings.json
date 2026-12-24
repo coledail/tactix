@@ -1,6 +1,13 @@
 {
     "boardAndPieces": {
         "title": "Tabuleiro e Peças",
+        "pieces": "Peças",
+        "pieceTheme": "Estilo das peças",
+        "pieceThemeUnavailable": "Merida indisponível. Usando o estilo padrão.",
+        "pieceThemes": {
+            "standard": "Padrão",
+            "merida": "Merida"
+        },
         "boardColour": "Cor do tabuleiro",
         "lightSquareColour": "Cor do quadrado claro",
         "darkSquareColour": "Cor do quadrado escuro",
@@ -10,7 +17,8 @@
             "tournament": "Torneio",
             "blue": "Azul",
             "ice": "Gelo",
-            "marshmallow": "Marshmallow"
+            "marshmallow": "Marshmallow",
+            "pillow": "Travesseiro"
         }
     }
 }

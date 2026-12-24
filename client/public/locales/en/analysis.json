@@ -2,7 +2,9 @@
     "optionsToolbar": {
         "flipBoard": "Flip Board",
         "share": "Share Game",
-        "save": "Save to Archive"
+        "save": "Save to Archive",
+        "saved": "Saved locally",
+        "saveError": "Unable to save analysis. Check browser storage and try again."
     },
     "settings": {
         "title": "Analysis Settings",
@@ -36,7 +38,8 @@
                 "title": "Suggestion Arrows",
                 "continuation": "Top Continuation",
                 "alternative": "Top Alternative"
-            }
+            },
+            "defaultVersion": "Stockfish 19 Lite (Default)"
         },
         "classifications": {
             "title": "Classifications",
@@ -160,5 +163,20 @@
         "blunder": "Blunder",
         "forced": "Forced",
         "theory": "Theory"
+    },
+    "comparison": {
+        "title": "Compare move labels (developer tool)",
+        "help": "Select a move to see the position. Export before closing the game.",
+        "reference": "Reference",
+        "forMove": "Reference for {{move}}",
+        "independent": "Independent review",
+        "authorized": "Authorized reference",
+        "unknown": "Unknown",
+        "notTricky": "Not tricky",
+        "miss": "Miss",
+        "show": "Show Tactix labels",
+        "results": "{{scored}} scored · {{fp}} false alarms · {{fn}} missed",
+        "metrics": "Tricky precision {{precision}} · recall {{recall}}",
+        "export": "Export comparison"
     }
 }

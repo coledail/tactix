@@ -32,12 +32,13 @@ function AnalysisProgress() {
     useEffect(() => {
         if (analysisStatus != AnalysisStatus.CLASSIFYING) return;
 
+        const pageTitle = document.title;
         if (!document.hasFocus()) {
             document.title = t("progressReporter.completeNotification");
         }
 
         function focusListener() {
-            document.title = "Tactix | Chess analysis";
+            document.title = pageTitle;
             removeEventListener("focus", focusListener);
         }
 

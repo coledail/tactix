@@ -14,6 +14,7 @@ import MonthSelector from "@/components/settings/MonthSelector";
 import GameListing from "@/components/chess/GameListing";
 
 import GameSearchMenuProps from "./GameSearchMenuProps";
+import { getVisibleGameSelection } from "./gameSelection";
 import * as styles from "./GameSearchMenu.module.css";
 
 class UserNotFoundError extends Error {}
@@ -84,12 +85,19 @@ function GameSearchMenu({
         return () => clearTimeout(timer);
     }, [fetchStatus, month, year]);
 
+    // Keep the analyzed game in sync with the visible results, defaulting to the first row.
+    useEffect(() => {
+        const nextSelection = getVisibleGameSelection(games, selectedGame);
+        if (nextSelection !== selectedGame) onGameSelect?.(nextSelection);
+    }, [games, selectedGame, onGameSelect]);
+
     return <section className={styles.results} aria-label={t("gameSearchMenu.title")}>
         <MonthSelector
             onMonthChange={(month, year) => {
                 // Cancel other queries for games
                 queryClient.cancelQueries({ queryKey: ["games"] });
 
+                onGameSelect?.(null);
                 setMonth(month);
                 setYear(year);
             }} 

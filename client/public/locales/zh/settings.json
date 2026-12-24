@@ -1,6 +1,13 @@
 {
     "boardAndPieces": {
         "title": "棋盘和棋子",
+        "pieces": "棋子",
+        "pieceTheme": "棋子样式",
+        "pieceThemeUnavailable": "无法加载 Merida，已改用标准样式。",
+        "pieceThemes": {
+            "standard": "标准",
+            "merida": "Merida"
+        },
         "boardColour": "棋盘颜色",
         "lightSquareColour": "白格颜色",
         "darkSquareColour": "黑格颜色",

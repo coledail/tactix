@@ -1,10 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { trim } from "lodash-es";
 
 import { Game, getColourPlayed } from "shared/types/game/Game";
-import { formatDate } from "shared/lib/utils/date";
 import PieceColour from "shared/constants/PieceColour";
 import {
     GameSource,
@@ -35,7 +34,8 @@ function GameSelector({
     style,
     saveLocalStorage,
     onGameSelect,
-    onGameSourceChange
+    onGameSourceChange,
+    onSubmit
 }: GameSelectorProps) {
     const { t } = useTranslation("analysis");
 
@@ -63,13 +63,7 @@ function GameSelector({
         fieldInputs[gameSource.key] || ""
     ), [gameSource.key, fieldInputs]);
 
-    const [
-        serviceGames,
-        setServiceGames
-    ] = useState<Record<string, Game | null>>({
-        [GameSource.CHESS_COM.key]: null,
-        [GameSource.LICHESS.key]: null
-    });
+    const [ selectedServiceGame, setSelectedServiceGame ] = useState<Game | null>(null);
 
     const queryClient = useQueryClient();
     const [ searchMenuOpen, setSearchMenuOpen ] = useState(false);
@@ -78,13 +72,13 @@ function GameSelector({
     useEffect(() => {
         if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
             return onGameSelect?.(
-                serviceGames[gameSource.key],
+                selectedServiceGame,
                 gameSource.key
             );
         }
 
-        onGameSelect?.(currentFieldInput || null, gameSource.key);
-    }, [currentFieldInput, gameSource, serviceGames]);
+        onGameSelect?.(currentFieldInput.trim() ? currentFieldInput : null, gameSource.key);
+    }, [currentFieldInput, gameSource, selectedServiceGame, onGameSelect]);
 
     function updateFieldInput(value: string) {
         const updatedFieldInputs = {
@@ -95,12 +89,7 @@ function GameSelector({
         setFieldInputs(updatedFieldInputs);
         setSearchMenuOpen(false);
 
-        if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
-            setServiceGames(current => ({
-                ...current,
-                [gameSource.key]: null
-            }));
-        }
+        setSelectedServiceGame(null);
 
         if (!saveLocalStorage) return;
         setSavedFieldInput(gameSource.key, value);
@@ -120,11 +109,13 @@ function GameSelector({
         setSearchMenuOpen(true);
     }
 
-    const selectedServiceGame = (
-        gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES
-            ? serviceGames[gameSource.key]
-            : null
-    );
+    const selectServiceGame = useCallback((game: Game | null) => {
+        setSelectedServiceGame(game);
+        if (!game) return;
+
+        const usersColour = getColourPlayed(game, trim(currentFieldInput));
+        setBoardFlipped(usersColour == PieceColour.BLACK);
+    }, [currentFieldInput, setBoardFlipped]);
 
     const placeholder = t(
         "gameSelector.sourcePlaceholders." + sourcePlaceholderKeys[gameSource.key]
@@ -144,6 +135,7 @@ function GameSelector({
                     ) || GameSource.PGN;
 
                     setSearchMenuOpen(false);
+                    setSelectedServiceGame(null);
                     setGameSource(newGameSource);
                     onGameSourceChange?.(newGameSource.key);
 
@@ -192,6 +184,12 @@ function GameSelector({
                 spellCheck={false}
                 value={currentFieldInput}
                 onChange={event => updateFieldInput(event.target.value)}
+                onKeyDown={event => {
+                    if (event.key != "Enter" || event.shiftKey || event.nativeEvent.isComposing || !onSubmit) return;
+
+                    event.preventDefault();
+                    if (!event.repeat && trim(currentFieldInput)) onSubmit();
+                }}
             />
         }
 
@@ -217,48 +215,11 @@ function GameSelector({
             </div>
         }
 
-        {selectedServiceGame && <div
-            className={styles.selectedGamePreview}
-            aria-live="polite"
-        >
-            <span>
-                {t("gameSelector.selectedGame", {
-                    white: selectedServiceGame.players.white.username
-                        || t("gameSelector.unknownPlayer"),
-                    black: selectedServiceGame.players.black.username
-                        || t("gameSelector.unknownPlayer")
-                })}
-            </span>
-            <span className={styles.selectedGameDetails}>
-                {selectedServiceGame.date && <span>
-                    {formatDate(new Date(selectedServiceGame.date))}
-                </span>}
-                <span>
-                    {t(
-                        "gameListing.gameResults.unopinionated."
-                        + selectedServiceGame.players.white.result,
-                        { ns: "common" }
-                    )}
-                </span>
-            </span>
-        </div>}
-        
         {searchMenuOpen && <GameSearchMenu
             username={trim(currentFieldInput)}
             gameSource={gameSource}
             selectedGame={selectedServiceGame}
-            onGameSelect={game => {
-                setServiceGames({
-                    ...serviceGames,
-                    [gameSource.key]: game
-                });
-
-                const usersColour = getColourPlayed(
-                    game, trim(currentFieldInput)
-                );
-
-                setBoardFlipped(usersColour == PieceColour.BLACK);
-            }}
+            onGameSelect={selectServiceGame}
         />}
     </div>;
 }

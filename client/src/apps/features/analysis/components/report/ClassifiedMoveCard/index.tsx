@@ -14,7 +14,6 @@ import {
     classificationColours,
     classificationImages,
     loadingClassificationIcon,
-    errorClassificationIcon,
     inalterableClassifications
 } from "@analysis/constants/classifications";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -101,13 +100,10 @@ function ClassifiedMoveCard() {
             }}
         >
             <div className={styles.classification}>
-                <img src={node.state.classification
-                    ? classificationImages[node.state.classification]
-                    : (realtimeClassifyError
-                        ? errorClassificationIcon
-                        : loadingClassificationIcon
-                    )
-                }/>
+                {node.state.classification
+                    ? <img src={classificationImages[node.state.classification]} />
+                    : !realtimeClassifyError && <img src={loadingClassificationIcon} />
+                }
 
                 <span className={styles.classificationName}>
                     {node.state.classification

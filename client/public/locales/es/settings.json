@@ -1,6 +1,13 @@
 {
     "boardAndPieces": {
         "title": "Tablero y Piezas",
+        "pieces": "Piezas",
+        "pieceTheme": "Estilo de piezas",
+        "pieceThemeUnavailable": "Merida no está disponible. Se usará el estilo estándar.",
+        "pieceThemes": {
+            "standard": "Estándar",
+            "merida": "Merida"
+        },
         "boardColour": "Color del Tablero",
         "lightSquareColour": "Escaque Claro",
         "darkSquareColour": "Escaque Oscuro",
@@ -10,7 +17,8 @@
             "tournament": "Torneo",
             "blue": "Azul",
             "ice": "Hielo",
-            "marshmallow": "Malvavisco"
+            "marshmallow": "Malvavisco",
+            "pillow": "Almohada"
         }
     }
 }

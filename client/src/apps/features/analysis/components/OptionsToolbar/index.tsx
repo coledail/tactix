@@ -191,7 +191,7 @@ function OptionsToolbar() {
             />
 
             <Button className={styles.optionButton} icon={iconArchive} iconSize="26px"
-                tooltipId="analysis-controls" tooltipContent="Archive"
+                tooltipId="analysis-controls" tooltipContent={t("archive.title", { ns: "common" })}
                 disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
 
             {gameAnalysisOpen && <Button
@@ -199,14 +199,14 @@ function OptionsToolbar() {
                 icon={saveResult == "saved" ? iconCheck : iconSave}
                 iconSize="26px"
                 tooltipId="analysis-controls"
-                tooltipContent={saveResult == "saved" ? "Saved locally" : t("optionsToolbar.save")}
+                tooltipContent={saveResult == "saved" ? t("optionsToolbar.saved") : t("optionsToolbar.save")}
                 disabled={saving || busy}
                 onClick={saveToArchive}
             />}
         </div>
 
         {saveResult == "failed" && <div role="alert" className={styles.saveError}>
-            Unable to save analysis. Check browser storage and try again.
+            {t("optionsToolbar.saveError")}
         </div>}
 
         {archiveOpen && <ArchiveDialog onClose={() => setArchiveOpen(false)} onOpen={openArchived}

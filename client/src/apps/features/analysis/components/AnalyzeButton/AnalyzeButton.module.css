@@ -5,6 +5,15 @@
     font-size: 1.1rem;
 }
 
-.analyzeButton:active {
+.analyzeButton:disabled {
+    background-color: var(--color-control);
+    color: var(--color-text-muted);
+}
+
+.analyzeButton:disabled img {
+    opacity: 0.55;
+}
+
+.analyzeButton:active:not(:disabled) {
     filter: brightness(0.9);
 }

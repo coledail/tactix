@@ -17,23 +17,23 @@ import Separator from "@/components/common/Separator";
 import * as categoryStyles from "@/components/settings/Category.module.css";
 import * as styles from "../SettingsDialog.module.css";
 
-const engineVersionOptions = [
-    {
-        label: "Stockfish 19 Lite (Default)",
-        value: EngineVersion.STOCKFISH_19_LITE
-    },
-    {
-        label: "Stockfish 19 Full",
-        value: EngineVersion.STOCKFISH_19
-    },
-    {
-        label: "Stockfish 17 Lite",
-        value: EngineVersion.STOCKFISH_17_LITE
-    }
-] satisfies { label: string; value: EngineVersion }[];
-
 function EngineOptionsArea() {
     const { t, i18n } = useTranslation(["analysis", "common"]);
+
+    const engineVersionOptions = [
+        {
+            label: t("settings.engine.defaultVersion"),
+            value: EngineVersion.STOCKFISH_19_LITE
+        },
+        {
+            label: "Stockfish 19 Full",
+            value: EngineVersion.STOCKFISH_19
+        },
+        {
+            label: "Stockfish 17 Lite",
+            value: EngineVersion.STOCKFISH_17_LITE
+        }
+    ] satisfies { label: string; value: EngineVersion }[];
 
     const { settings, setSettings } = useSettingsStore();
     const logicalProcessors = navigator.hardwareConcurrency;
@@ -97,7 +97,7 @@ function EngineOptionsArea() {
 
             <DropdownSetting
                 options={engineVersionOptions}
-                defaultValue={engineVersionOptions.find(
+                value={engineVersionOptions.find(
                     option => option.value == settings.analysis.engine.version
                 )}
                 onSelect={option => {
@@ -270,7 +270,7 @@ function EngineOptionsArea() {
             </Tooltip>
 
             <DropdownSetting
-                defaultValue={engineArrowsOptions.find(option => (
+                value={engineArrowsOptions.find(option => (
                     option.value == settings.analysis.engine.suggestionArrows
                 ))}
                 options={engineArrowsOptions}

@@ -1,18 +1,15 @@
 import { useTranslation } from "react-i18next";
 
 import AnalyzedGame from "shared/types/game/AnalyzedGame";
-import { GameSelectorButton, GameSource } from "@/components/chess/GameSelector/GameSource";
+import { GameSource } from "@/components/chess/GameSelector/GameSource";
 import useGameSelector, { SelectedGame } from "@/hooks/useGameSelector";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import parseStateTree from "shared/lib/stateTree/parse";
-import getChessComGames from "@/lib/games/chessCom";
-import getLichessGames from "@/lib/games/lichess";
 import parsePgn from "@/lib/games/pgn";
 import parseFenString from "@/lib/games/fen";
 
 const messages = {
-    fetchingLatest: "gameSelector.statusMessages.fetchingLatest",
     noGameSelected: "gameSelector.errors.noGameSelected",
     invalidGame: "gameSelector.errors.invalidGame"
 };
@@ -22,8 +19,7 @@ function useImportGame() {
 
     const {
         selectedGame,
-        savedGameSource,
-        savedCurrentFieldInput
+        savedGameSource
     } = useGameSelector();
 
     const {
@@ -53,50 +49,14 @@ function useImportGame() {
         return null;
     }
 
-    async function importSelectedGame(
-        onStatusMessage?: (message?: string) => void
-    ) {
-        let importedGame = convertSelectedGame(selectedGame);
-
-        if (!importedGame) {
-            if (
-                savedGameSource.selectorButton
-                != GameSelectorButton.SEARCH_GAMES
-            ) throw new Error(t(messages.noGameSelected));
-
-            onStatusMessage?.(t(messages.fetchingLatest));
-
-            const date = new Date();
-
-            try {
-                var gamesResponse = savedGameSource.key == GameSource.CHESS_COM.key
-                    ? await getChessComGames(
-                        savedCurrentFieldInput,
-                        date.getMonth() + 1,
-                        date.getFullYear()
-                    )
-                    : await getLichessGames(
-                        savedCurrentFieldInput,
-                        date.getMonth() + 1,
-                        date.getFullYear()
-                    );
-            } catch (err) {
-                throw new Error(t((err as Error).message));
-            } finally {
-                onStatusMessage?.();
-            }
-
-            const latestGame = gamesResponse.games?.at(0);
-
-            if (!latestGame) throw new Error(t(messages.noGameSelected));
-
-            importedGame = latestGame;
-        }
+    async function importSelectedGame() {
+        const importedGame = convertSelectedGame(selectedGame);
+        if (!importedGame) throw new Error(t(messages.noGameSelected));
 
         // Set analysis game to the selected one
         const analysisGame: AnalyzedGame = {
-            ...importedGame!,
-            stateTree: parseStateTree(importedGame!)
+            ...importedGame,
+            stateTree: parseStateTree(importedGame)
         };
 
         useAnalysisGameStore.getState().setArchiveId(undefined);

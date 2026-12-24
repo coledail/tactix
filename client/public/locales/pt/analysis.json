@@ -1,6 +1,16 @@
 {
+    "optionsToolbar": {
+        "flipBoard": "Virar tabuleiro",
+        "share": "Compartilhar partida",
+        "save": "Salvar no arquivo",
+        "saved": "Salvo neste dispositivo",
+        "saveError": "Não foi possível salvar a análise. Verifique o armazenamento do navegador e tente novamente."
+    },
     "settings": {
         "title": "Configurações de análise",
+        "appearance": {
+            "title": "Aparência do tabuleiro"
+        },
         "engine": {
             "workers": "Processos de análise",
             "workersAuto": "Auto ({{count}})",
@@ -8,27 +18,34 @@
             "workersDescription": "Instâncias paralelas do Stockfish para analisar partidas completas. As alterações valem para a próxima análise.",
             "workersWarning": "Ultrapassar o máximo recomendado pode reduzir a capacidade de resposta e aumentar o uso de memória.",
             "descriptions": {
-                "version": "O motor de xadrez que vai analisar os seus movimentos.",
-                "depth": "O número de movimentos que o motor olhará no futuro quando analisa os movimentos.",
-                "lines": "O número de linhas que o motor vai considerar. Deve ser de pelo menos 2 para algumas classificações.",
-                "timeLimit": "O tempo máximo que o motor pode analisar um movimento.",
+                "version": "Use o Stockfish 19 Lite no dia a dia ou o Stockfish 19 Full para uma análise mais detalhada. A versão Full leva mais tempo e usa mais memória. O Stockfish 17 Lite também está disponível.",
+                "depth": "Quantos lances à frente o motor calcula.",
+                "lines": "Número de variantes que o motor calcula. Algumas categorias exigem pelo menos 2.",
+                "timeLimit": "Tempo máximo para analisar um lance.",
                 "suggestionArrows": {
-                    "disabled": "Desativado: Não mostrar setas do motor",
-                    "continuation": "Melhor Continuação: Mostra uma seta para o melhor lance na posição atual.",
-                    "alternative": "Melhor Alternativa: Mostra uma seta para o melhor lance na posição anterior"
+                    "disabled": "Desativadas: não mostrar as setas do motor",
+                    "continuation": "Melhor continuação: indica o melhor lance na posição atual",
+                    "alternative": "Melhor alternativa: indica o melhor lance na posição anterior"
                 }
             },
             "title": "Motor",
             "version": "Versão",
             "depth": "Profundidade",
-            "lines": "Número de linhas",
-            "timeLimit": "Limite de Tempo (segundos)"
+            "lines": "Número de variantes",
+            "linesWarning": "Lances brilhantes, críticos e com armadilha exigem pelo menos 2 variantes.",
+            "timeLimit": "Limite de tempo (segundos)",
+            "suggestionArrows": {
+                "title": "Setas de sugestão",
+                "continuation": "Melhor continuação",
+                "alternative": "Melhor alternativa"
+            },
+            "defaultVersion": "Stockfish 19 Lite (padrão)"
         },
         "classifications": {
-            "title": "Classificações",
-            "hide": "Ocultar Classificações",
+            "title": "Classificação dos lances",
+            "hide": "Ocultar classificações",
             "brilliant": "Brilhante",
-            "theory": "Livro"
+            "theory": "Teoria"
         }
     },
     "gameSelector": {
@@ -37,7 +54,7 @@
             "pgn": "Colar PGN...",
             "fen": "String FEN...",
             "chessCom": "Nome de usuário Chess.com...",
-            "lichess": "Nome de usuário Lichess..."
+            "lichess": "Nome de usuário do Lichess..."
         },
         "chooseGameButton": "Escolher jogo",
         "refreshGames": "Atualizar",
@@ -45,7 +62,7 @@
         "selectedGame": "Jogo selecionado: {{white}} vs {{black}}",
         "unknownPlayer": "Jogador desconhecido",
         "statusMessages": {
-            "fetchingLatest": "Carregando o jogo mais recente..."
+            "fetchingLatest": "Carregando a última partida..."
         },
         "errors": {
             "noGameSelected": "Por favor, selecione um jogo de xadrez.",
@@ -58,13 +75,18 @@
         "loadingLong": "Isto está demorando um pouco, por favor, aguarde...",
         "userNotFound": "Não foi possível encontrar uma conta com esse nome de usuário",
         "noGamesFound": "Não foi possível encontrar jogos para este mês.",
-        "unknownError": "Erro desconhecido enquanto procurava jogos."
+        "unknownError": "Erro desconhecido ao buscar partidas."
     },
     "analyzeButton": "Analisar",
     "analyzeGameButton": "Analisar jogo",
     "analyzeLatestGameButton": "Analisar jogo mais recente",
     "analyzeSelectedGameButton": "Analisar jogo selecionado",
-    "analysisError": "A análise falhou; seu dispositivo ou navegador pode estar desatualizado.",
+    "analysisError": "A análise falhou. Seu dispositivo ou navegador pode estar desatualizado.",
+    "realtimeEngine": {
+        "depth": "Profundidade:",
+        "checkmate": "Xeque-mate",
+        "error": "Não foi possível avaliar a posição."
+    },
     "stateTreeEditor": {
         "moveContextMenu": {
             "delete": "Remover o Lance",
@@ -82,6 +104,7 @@
         "evaluating": "Avaliando...",
         "classifying": "Classificando...",
         "evaluatingTooltip": "Se isso demorar um pouco, tente reduzir a profundidade do motor nas configurações.",
+        "reportFailed": "Erro ao gerar o relatório. Tente recarregar a página.",
         "completeNotification": "Análise completa"
     },
     "analysisTabBar": {
@@ -93,20 +116,67 @@
         "black": "Pretas",
         "title": "Precisões"
     },
+    "classificationDescriptions": {
+        "brilliant": "Único lance vencedor encontrado por um motor moderno, mas ignorado por um motor antigo em baixa profundidade. Não exige sacrifício.",
+        "critical": "Melhor lance em um momento decisivo. As alternativas pioram muito a posição.",
+        "best": "Primeira opção do motor ou alternativa de valor quase idêntico.",
+        "excellent": "Lance forte, pouco inferior ao melhor.",
+        "okay": "Lance razoável que deixa de aproveitar um pouco do potencial da posição.",
+        "tricky": "Não é a primeira opção do motor, mas cria uma ameaça que exige defesa precisa.",
+        "inaccuracy": "Lance abaixo do ideal que piora a posição de forma perceptível.",
+        "mistake": "Lance ruim que reduz bastante as chances de um bom resultado.",
+        "blunder": "Erro grave que piora drasticamente a posição.",
+        "theory": "Lance que segue uma variante conhecida de abertura.",
+        "forced": "Único lance legal na posição."
+    },
     "classifiedMoveCard": {
+        "fork": "Este ataque duplo pressiona dois alvos. Melhor defesa: {{defense}}.",
+        "forkThreat": "Ameaça um garfo de cavalo com {{followUp}}. Melhor defesa: {{defense}}.",
+        "sacrifice": "O sacrifício exige uma resposta precisa. Melhor defesa: {{defense}}.",
+        "mate": "Ameaça mate em um lance. Melhor defesa: {{defense}}.",
         "unknownError": "A classificação não pode ser carregada.",
         "insufficientLines": "Certifique-se de que o movimento anterior foi totalmente avaliado para uma classificação.",
         "classifications": {
-            "brilliant": " é brilhante",
-            "best": "é o melhor lance",
+            "brilliant": "é brilhante",
+            "critical": "é crítico",
+            "best": "é o melhor",
             "excellent": "é excelente",
-            "okay": "é um lance okay",
-            "inaccuracy": "é uma imprecisão",
+            "okay": "é razoável",
+            "tricky": "arma uma cilada",
+            "inaccuracy": "é impreciso",
             "mistake": "é um erro",
-            "blunder": "é uma gafe",
-            "forced": " é forçado",
-            "theory": "é um lance de livro"
+            "blunder": "é um erro grave",
+            "forced": "é forçado",
+            "theory": "é teórico"
         },
         "alternative": "Melhor:"
+    },
+    "classifications": {
+        "brilliant": "Brilhante",
+        "critical": "Crítico",
+        "best": "Melhor",
+        "excellent": "Excelente",
+        "okay": "Razoável",
+        "tricky": "Com armadilha",
+        "inaccuracy": "Imprecisão",
+        "mistake": "Erro",
+        "blunder": "Erro grave",
+        "forced": "Forçado",
+        "theory": "Teoria"
+    },
+    "comparison": {
+        "title": "Comparar classificações (desenvolvimento)",
+        "help": "Selecione um lance para ver a posição. Exporte antes de fechar a partida.",
+        "reference": "Referência",
+        "forMove": "Referência de {{move}}",
+        "independent": "Revisão independente",
+        "authorized": "Referência autorizada",
+        "unknown": "Desconhecido",
+        "notTricky": "Sem armadilha",
+        "miss": "Divergência",
+        "show": "Mostrar classificações do Tactix",
+        "results": "Avaliados: {{scored}} · Falsos positivos: {{fp}} · Omitidos: {{fn}}",
+        "metrics": "Lances com armadilha: precisão {{precision}} · sensibilidade {{recall}}",
+        "export": "Exportar comparação"
     }
 }

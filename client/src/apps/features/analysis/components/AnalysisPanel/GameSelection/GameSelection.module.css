@@ -13,10 +13,3 @@
     gap: 8px;
     margin-top: auto;
 }
-
-.statusMessage {
-    text-align: center;
-    width: 100%;
-    
-    color: var(--color-text-muted);
-}

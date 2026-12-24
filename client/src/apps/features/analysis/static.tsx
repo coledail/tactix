@@ -1,4 +1,5 @@
 import React from "react";
+import { Trans, useTranslation } from "react-i18next";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -10,25 +11,34 @@ import * as styles from "./static.module.css";
 const client = new QueryClient();
 
 function App() {
+    const { t, i18n } = useTranslation("common");
+
+    React.useEffect(() => {
+        document.documentElement.lang = i18n.resolvedLanguage || i18n.language;
+        document.title = "Tactix | " + t("site.title");
+    }, [i18n, t]);
+
     return <QueryClientProvider client={client}>
         <main className={styles.site}>
             <header className={styles.header}>
                 <div className={styles.brand}>
                     <strong>tactix</strong>
                     <span className={styles.attribution}>
-                        from <a href="../">Cole's Studio</a>
+                        <Trans t={t} i18nKey="site.from" components={{ studio: <a href="../"/> }}/>
                     </span>
                 </div> 
                 <details className={styles.about}>
-                    <summary>About</summary>
+                    <summary>{t("site.about")}</summary>
                     <div className={styles.aboutPanel}>
                         <p>
-                            Based on <a href="https://github.com/WintrCat/wintrchess">WintrChess</a> and Stockfish. Original copyright © wintrchess.com and contributors. Modified by Cole Dail, Dec 2026. No warranty. Redistribution under GPLv3. Unaffiliated with Chess.com.
+                            <Trans t={t} i18nKey="site.credits" components={{
+                                project: <a href="https://github.com/WintrCat/wintrchess"/>
+                            }}/>
                         </p>
                         <div className={styles.aboutLinks}>
-                            <a href={TACTIX_SOURCE_URL}>Source</a>
+                            <a href={TACTIX_SOURCE_URL}>{t("site.source")}</a>
                             <a href="./LICENSE.txt">GPL v3</a>
-                            <a href="./THIRD_PARTY_NOTICES.md">Third-party notices</a>
+                            <a href="./THIRD_PARTY_NOTICES.md">{t("site.notices")}</a>
                         </div>
                     </div>
                 </details>
