@@ -13,6 +13,7 @@ function Button({
     tooltipId,
     tooltipContent,
     disabled,
+    pressed,
     onClick
 }: ButtonProps) {
     return <button
@@ -29,6 +30,7 @@ function Button({
         data-tooltip-id={tooltipId}
         data-tooltip-content={tooltipContent}
         aria-label={tooltipContent}
+        aria-pressed={pressed}
     >
         {icon && <img
             src={icon}

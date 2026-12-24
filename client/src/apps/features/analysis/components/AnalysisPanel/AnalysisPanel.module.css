@@ -5,6 +5,7 @@
     box-sizing: border-box;
     border-radius: var(--analysis-panel-radius);
     background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-violet) 28%, var(--color-border));
     overflow: hidden;
 }
 

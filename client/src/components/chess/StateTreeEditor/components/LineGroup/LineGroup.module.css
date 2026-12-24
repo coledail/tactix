@@ -5,3 +5,8 @@
     gap: 7px;
     position: relative;
 }
+
+.moveNumber {
+    width: 5ch;
+    font-variant-numeric: tabular-nums;
+}

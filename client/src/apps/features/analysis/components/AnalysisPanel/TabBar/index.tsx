@@ -14,20 +14,16 @@ function TabBar() {
 
     return <div className={styles.wrapper}>
         <Button
-            className={
-                `${styles.button} ${styles.reportButton} `
-                + (activeTab == AnalysisTab.REPORT ? styles.selectedButton : "")
-            }
+            className={`${styles.button} ${styles.reportButton}`}
+            pressed={activeTab == AnalysisTab.REPORT}
             onClick={() => setActiveTab(AnalysisTab.REPORT)}
         >
             {t("analysisTabBar.report")}
         </Button>
 
         <Button
-            className={
-                `${styles.button} ${styles.analysisButton} `
-                + (activeTab == AnalysisTab.ANALYSIS ? styles.selectedButton : "")
-            }
+            className={`${styles.button} ${styles.analysisButton}`}
+            pressed={activeTab == AnalysisTab.ANALYSIS}
             onClick={() => setActiveTab(AnalysisTab.ANALYSIS)}
         >
             {t("analysisTabBar.analysis")}

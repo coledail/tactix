@@ -76,6 +76,16 @@
     gap: 10px;
 }
 
+.languageSelect {
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 4px;
+    padding: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
 .workerSetting {
     display: flex;
     flex-direction: column;

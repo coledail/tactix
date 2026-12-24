@@ -29,7 +29,7 @@ function LineGroup({
             }}
         />)}
 
-        <Text style={{ marginLeft: `${indentCount * INDENT_GAP}px` }}>
+        <span className={styles.moveNumber} style={{ marginLeft: `${indentCount * INDENT_GAP}px` }}>
             {firstNode
                 ? Math.trunc(
                     getNodeMoveNumber(firstNode, initialPosition)
@@ -41,7 +41,7 @@ function LineGroup({
                 forceWhiteMoveNumber
                 || firstNode?.state.moveColour == PieceColour.WHITE
             ) ? "." : "..."}
-        </Text>
+        </span>
 
         {nodes.map(node => node
             ? <Move node={node} />

@@ -10,6 +10,7 @@ interface ButtonProps {
     tooltipId?: string;
     tooltipContent?: string;
     disabled?: boolean;
+    pressed?: boolean;
     onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 

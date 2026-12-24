@@ -84,15 +84,14 @@ function Move({ node, children }: MoveProps) {
         setCurrentStateTreeNode(node);
     }
 
-    return <>
-        {node?.state.classification
-            && !classificationsHidden
-            && <img
+    return <div className={styles.slot}>
+        {!classificationsHidden && <span className={styles.classification}>
+            {node?.state.classification && <img
                 src={classificationImages[node.state.classification]}
                 width={20}
                 height={20}
-            />
-        }
+            />}
+        </span>}
 
         <span
             className={
@@ -131,7 +130,7 @@ function Move({ node, children }: MoveProps) {
                 )
             ]}
         />}
-    </>;
+    </div>;
 }
 
 export default Move;
