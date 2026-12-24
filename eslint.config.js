@@ -1,7 +1,10 @@
+const { defineConfig } = require("eslint/config");
 const tsEslint = require("typescript-eslint");
-const tsStylistic = require("@stylistic/eslint-plugin-ts");
+const stylistic = require("@stylistic/eslint-plugin");
 
-module.exports = tsEslint.config({
+module.exports = defineConfig({
+    ignores: ["**/dist/**", "client/public/engines/**"]
+}, {
     files: [
         "**/*.ts",
         "**/*.tsx"
@@ -11,22 +14,22 @@ module.exports = tsEslint.config({
     },
     plugins: {
         "@ts": tsEslint.plugin,
-        "@ts-styles": tsStylistic
+        "@stylistic": stylistic
     },
     rules: {
-        "@ts/quotes": ["error", "double"],
-        "@ts-styles/quote-props": ["error", "as-needed"],
-        "@ts-styles/brace-style": "error",
-        "@ts-styles/comma-dangle": ["error", "never"],
-        "@ts-styles/comma-spacing": "error",
-        "@ts-styles/function-call-spacing": "error",
-        "@ts-styles/indent": ["error", 4],
-        "@ts-styles/key-spacing": "error",
-        "@ts-styles/keyword-spacing": "error",
-        "@ts-styles/member-delimiter-style": "error",
-        "@ts-styles/semi": "error",
-        "@ts-styles/no-extra-semi": "error",
-        "@ts-styles/type-annotation-spacing": "error",
+        "@stylistic/quotes": ["error", "double"],
+        "@stylistic/quote-props": ["error", "as-needed"],
+        "@stylistic/brace-style": "error",
+        "@stylistic/comma-dangle": ["error", "never"],
+        "@stylistic/comma-spacing": "error",
+        "@stylistic/function-call-spacing": "error",
+        "@stylistic/indent": ["error", 4],
+        "@stylistic/key-spacing": "error",
+        "@stylistic/keyword-spacing": "error",
+        "@stylistic/member-delimiter-style": "error",
+        "@stylistic/semi": "error",
+        "@stylistic/no-extra-semi": "error",
+        "@stylistic/type-annotation-spacing": "error",
         "@ts/no-empty-function": "warn",
         "@ts/no-unused-vars": "warn"
     }

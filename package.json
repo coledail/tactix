@@ -14,10 +14,17 @@
         "lint": "eslint ."
     },
     "devDependencies": {
-        "@stylistic/eslint-plugin-ts": "^2.1.0",
-        "eslint": "^8.57.1",
+        "@stylistic/eslint-plugin": "^6.1.1",
+        "eslint": "^10.17.0",
         "typescript": "^5.4.5",
-        "typescript-eslint": "^7.12.0",
+        "typescript-eslint": "^8.77.0",
         "webpack-bundle-analyzer": "^4.10.2"
+    },
+    "overrides": {
+        "uuid": "^11.1.1",
+        "websocket-driver": "^0.8.3"
+    },
+    "allowScripts": {
+        "core-js-pure": false
     }
 }

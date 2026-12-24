@@ -19,7 +19,7 @@ export function getGameAnalysis(
     for (const node of treeNodes) {
         try {
             node.state.classification = classify(node, options);
-        } catch (err) {
+        } catch {
             node.state.classification = undefined;
         }
 

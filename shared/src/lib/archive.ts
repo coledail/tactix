@@ -31,7 +31,8 @@ export function parseArchiveRecord(value: unknown): ArchiveRecord {
     const record = archiveSchema.parse(value);
     const ids = new Set<string>();
     function verify(node: StateTreeNode, parent?: StateTreeNode): SerializedStateTreeNode {
-        if (node.parent || ids.has(node.id) || !validateFen(node.state.fen).ok)
+        const { parent: storedParent, children, ...rest } = node;
+        if (storedParent || ids.has(node.id) || !validateFen(node.state.fen).ok)
             throw new Error("Invalid archive position.");
         ids.add(node.id);
         if (parent) {
@@ -42,7 +43,6 @@ export function parseArchiveRecord(value: unknown): ArchiveRecord {
                 || node.state.moveColour !== (move.color === "w" ? "white" : "black"))
                 throw new Error("Inconsistent archive move.");
         }
-        const { parent: ignored, children, ...rest } = node;
         return { ...rest, children: children.map(child => verify(child, node)) };
     }
     if (record.game.initialPosition !== record.game.stateTree.state.fen)

@@ -73,7 +73,9 @@ export function usePieceTheme(theme: PieceTheme) {
         loadMerida().then(result => {
             if (active) setAvailability(result);
         });
-        return () => { active = false; };
+        return () => {
+            active = false;
+        };
     }, [theme]);
 
     return {

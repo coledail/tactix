@@ -21,8 +21,12 @@ export const useAnalysisGameStore = create<AnalysisGameStore>(set => ({
 
     gameAnalysisOpen: false,
 
-    setArchiveId(archiveId) { set({ archiveId }); },
-    setAnalysisSettings(analysisSettings) { set({ analysisSettings }); },
+    setArchiveId(archiveId) {
+        set({ archiveId });
+    },
+    setAnalysisSettings(analysisSettings) {
+        set({ analysisSettings });
+    },
     setAnalysisGame(game) {
         set({ analysisGame: game });
     },
