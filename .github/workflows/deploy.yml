@@ -1,0 +1,94 @@
+name: Deploy Tactix
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tactix-website-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    steps:
+      - name: Check out Tactix
+        uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run check -w client
+      - run: npm run build
+
+      - name: Verify nested Pages files
+        working-directory: source/client/dist/tactix
+        run: |
+          test -s index.html
+          test -s tactix.bundle.js
+          test -s engines/stockfish-19-lite-single.js
+          test -s engines/stockfish-19-lite-single.wasm
+          test -s engines/stockfish-19-single.js
+          test -s engines/stockfish-19-single.wasm
+          test -s engines/stockfish-17-lite-single.js
+          test -s engines/stockfish-17-lite-single.wasm
+          test -s locales/en/analysis.json
+          test -s LICENSE.txt
+          test -s THIRD_PARTY_NOTICES.md
+          test -s FONT_LICENSE.txt
+          test -s DEPENDENCY_LICENSES.txt
+          test -s engines/stockfish-17-source.txt
+          grep -Fq "https://github.com/coledail/tactix/tree/$GITHUB_SHA" tactix.bundle.js
+
+      - name: Smoke test all three engines with two lines
+        run: node scripts/benchmark-engines.mjs 6 2
+
+      - name: Check out personal website
+        uses: actions/checkout@v4
+        with:
+          repository: coledail/coledail.github.io
+          ref: main
+          token: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+          path: website
+
+      - name: Publish Tactix to the website
+        working-directory: website
+        run: |
+          latest_commit=$(git -C ../source ls-remote origin refs/heads/main | cut -f1)
+          test -n "$latest_commit"
+          if [ "$latest_commit" != "$GITHUB_SHA" ]; then
+            echo "A newer Tactix commit exists; skipping this deployment."
+            exit 0
+          fi
+
+          test ! -L tactix
+          mkdir -p tactix
+          rsync -a --delete -- ../source/client/dist/tactix/ tactix/
+
+          git add -A -- tactix/
+          if git diff --cached --quiet; then
+            echo "Tactix is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy Tactix ${GITHUB_SHA::7}"
+          git push origin HEAD:main
