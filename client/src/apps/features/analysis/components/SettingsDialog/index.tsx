@@ -1,11 +1,12 @@
-import React from "react";
+import React, { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import Dialog from "@/components/common/Dialog";
+import LoadingPlaceholder from "@/components/layout/LoadingPlaceholder";
 
 import EngineOptionsArea from "./EngineOptionsArea";
 import ClassificationOptionsArea from "./ClassificationOptionsArea";
-import OtherOptionsArea from "./OtherOptionsArea";
+import BoardAndPieces from "@/apps/settings/components/categories/BoardAndPieces";
 
 import SettingsDialogProps from "./SettingsDialogProps";
 import * as styles from "./SettingsDialog.module.css";
@@ -14,6 +15,7 @@ import iconIconsEngine from "@assets/img/icons/engine.png";
 
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t } = useTranslation("analysis");
+    const [ appearanceOpen, setAppearanceOpen ] = useState(false);
 
     return <Dialog
         className={styles.settingsDialog}
@@ -25,17 +27,31 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
                 height={30}
             />
 
-            <span style={{ fontFamily: "Nunito" }}>
+            <button
+                className={styles.tab}
+                aria-pressed={!appearanceOpen}
+                onClick={() => setAppearanceOpen(false)}
+            >
                 {t("settings.title")}
-            </span>
+            </button>
+            <button
+                className={styles.tab}
+                aria-pressed={appearanceOpen}
+                onClick={() => setAppearanceOpen(true)}
+            >
+                {t("settings.appearance.title")}
+            </button>
         </div>
 
-        <div className={styles.content}>
-            <EngineOptionsArea/>
-
-            <ClassificationOptionsArea/>
-
-            <OtherOptionsArea/>
+        <div key={String(appearanceOpen)} className={styles.content}>
+            {appearanceOpen ? (
+                <Suspense fallback={<LoadingPlaceholder style={{ height: "auto" }}/>}>
+                    <BoardAndPieces/>
+                </Suspense>
+            ) : <>
+                <EngineOptionsArea/>
+                <ClassificationOptionsArea/>
+            </>}
         </div>
     </Dialog>;
 }

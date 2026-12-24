@@ -49,8 +49,7 @@ function createAuth(database: mongo.Db) {
             sendVerificationEmail: async ({ user, url }) => sendAccountEmail({
                 recipient: user.email,
                 subject: "Verify your WintrChess account",
-                message: "Thank you for creating an account on WintrChess! "
-                    + "Please verify your account by clicking the button below:",
+                message: "Please verify this email address for your WintrChess account.",
                 buttonLabel: "Verify Account",
                 buttonUrl: url,
                 plaintextFallback: `Please verify your WintrChess account: ${url}`
@@ -67,15 +66,14 @@ function createAuth(database: mongo.Db) {
             additionalFields: additionalUserFields,
             changeEmail: {
                 enabled: true,
-                sendChangeEmailVerification: async (ctx) => sendAccountEmail({
-                    recipient: ctx.newEmail,
-                    subject: "Verify your new email address",
-                    message: "Please verify your WintrChess account's new"
-                        + " email address by clicking the button below:",
-                    buttonLabel: "Verify Email Address",
-                    buttonUrl: ctx.url,
-                    plaintextFallback: "Please verify your WintrChess account's"
-                        + ` new email address: ${ctx.url}`
+                sendChangeEmailConfirmation: async ({ user, url }) => sendAccountEmail({
+                    recipient: user.email,
+                    subject: "Confirm your email change",
+                    message: "Confirm that you requested a change to your WintrChess"
+                        + " email address. We'll then send a verification link to the new address.",
+                    buttonLabel: "Confirm Email Change",
+                    buttonUrl: url,
+                    plaintextFallback: `Confirm the email change for your WintrChess account at ${url}`
                 })
             },
             deleteUser: { enabled: true }

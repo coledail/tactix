@@ -7,8 +7,8 @@
 
     border: none;
     border-radius: 10px;
-    background-color: var(--ui-shade-5);
-    color: white;
+    background-color: var(--color-control);
+    color: var(--color-text);
     font-size: 1.1rem;
 
     cursor: pointer;
@@ -17,5 +17,5 @@
 }
 
 .button:hover {
-    filter: brightness(0.9);
+    filter: brightness(1.12);
 }

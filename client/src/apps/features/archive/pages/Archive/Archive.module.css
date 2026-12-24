@@ -6,7 +6,7 @@
     padding: 15px;
     width: min(800px, 100%);
 
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: var(--color-overlay-subtle);
 }
 
 .toolbar {
@@ -27,7 +27,7 @@
     gap: 10px;
 
     font-size: 1.4rem;
-    color: white;
+    color: var(--color-text);
 }
 
 .selection {
@@ -35,11 +35,11 @@
     align-items: center;
     gap: 20px;
 
-    color: white;
+    color: var(--color-text);
 }
 
 .selection > a {
-    color: var(--ui-blue);
+    color: var(--color-link);
     text-decoration: underline;
 
     cursor: pointer;

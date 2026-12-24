@@ -5,6 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import useAnalysisGameStore from "../stores/AnalysisGameStore";
 import useAnalysisBoardStore from "../stores/AnalysisBoardStore";
 import useRealtimeEngineStore from "../stores/RealtimeEngineStore";
+import { staticSite } from "@/lib/staticSite";
 import { getArchivedGame } from "@/lib/gameArchive";
 
 function useGameLoader() {
@@ -27,7 +28,7 @@ function useGameLoader() {
 
     async function loadGame() {
         const gameId = searchParams.get("game");
-        if (!gameId) return;
+        if (staticSite || !gameId) return;
 
         const { game } = await getArchivedGame(gameId);
         if (!game) return;

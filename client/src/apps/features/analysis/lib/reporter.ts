@@ -11,23 +11,44 @@ import {
     serializeNode,
     deserializeNode
 } from "shared/types/game/position/StateTreeNode";
+import { assetRoot, staticSite } from "@/lib/staticSite";
+import { compareWinningIdeas } from "./brilliant";
 import APIResponse from "@/types/APIResponse";
 
-export async function analyseStateTree(
+export async function analyzeStateTree(
     rootNode: StateTreeNode,
     options?: AnalysisOptions
 ): APIResponse<{ gameAnalysis: GameAnalysis }> {
-    const reportURL = "/api/analysis/analyse"
-        + `?brilliant=${String(options?.includeBrilliant)}`
+    const serialized = serializeNode(rootNode);
+    const brilliant = options?.includeBrilliant ?? true;
+    if (brilliant) await compareWinningIdeas(serialized, assetRoot);
+
+    if (staticSite) {
+        // Mirror the server's two-line payload and keep the UI's full line cache.
+        const { getGameAnalysis } = await import("shared/lib/reporter/report");
+        const root = deserializeNode(serialized);
+        const report = getGameAnalysis(root, options);
+        return {
+            status: StatusCodes.OK,
+            gameAnalysis: {
+                ...report,
+                stateTree: deserializeNode(serializeNode(report.stateTree), rootNode)
+            }
+        };
+    }
+
+    const reportURL = "/api/analysis/analyze"
+        + `?brilliant=${String(brilliant)}`
         + `&critical=${String(options?.includeCritical)}`
+        + `&tricky=${String(options?.includeTricky)}`
+        + `&whiteRating=${options?.ratings?.white ?? ""}`
+        + `&blackRating=${options?.ratings?.black ?? ""}`
         + `&theory=${String(options?.includeTheory)}`;
 
     const reportResponse = await fetch(reportURL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-            serializeNode(rootNode)
-        )
+        body: JSON.stringify(serialized)
     });
 
     if (!reportResponse.ok)
@@ -49,7 +70,7 @@ export async function analyseStateTree(
     };
 }
 
-export async function analyseNode(
+export async function analyzeNode(
     node: StateTreeNode,
     options?: AnalysisOptions
 ): APIResponse<{ node: StateTreeNode }> {
@@ -62,11 +83,11 @@ export async function analyseNode(
     const parentNode = clone(node.parent);
     parentNode.children = [childlessNode];
 
-    const reportResult = await analyseStateTree(parentNode, options);
-    const analysedNode = reportResult.gameAnalysis?.stateTree.children.at(0);
+    const reportResult = await analyzeStateTree(parentNode, options);
+    const analyzedNode = reportResult.gameAnalysis?.stateTree.children.at(0);
 
     return {
         status: reportResult.status,
-        node: analysedNode
+        node: analyzedNode
     };
 }

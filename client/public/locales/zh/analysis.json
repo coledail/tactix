@@ -26,13 +26,6 @@
             "hide": "隐藏分级",
             "brilliant": "精彩",
             "theory": "谱着"
-        },
-        "other": {
-            "title": "其它",
-            "simpleNotation": "简单记谱法",
-            "descriptions": {
-                "simpleNotation": "显示国际象棋着法的简单描述而非标准记谱法。例如：Kxf4 → e3上的王吃掉f4上的棋子"
-            }
         }
     },
     "gameSelector": {
@@ -43,8 +36,10 @@
             "chessCom": "Chess.com用户名……",
             "lichess": "Lichess用户名……"
         },
-        "searchGamesButton": "搜索棋局",
+        "chooseGameButton": "选择棋局",
         "uploadPGNButton": "上传PGN文件",
+        "selectedGame": "已选棋局：{{white}} 对 {{black}}",
+        "unknownPlayer": "未知棋手",
         "statusMessages": {
             "fetchingLatest": "正在载入最新棋局……"
         },
@@ -62,7 +57,10 @@
         "unknownError": "搜索棋局时发生未知错误。",
         "selectedToast": "棋局已选择！"
     },
-    "analyseButton": "复盘分析",
+    "analyzeButton": "复盘分析",
+    "analyzeGameButton": "分析棋局",
+    "analyzeLatestGameButton": "分析最新棋局",
+    "analyzeSelectedGameButton": "分析所选棋局",
     "analysisError": "复盘分析失败；你的设备或浏览器可能已过时。",
     "realtimeEngine": {
         "depth": "深度：",
@@ -79,8 +77,6 @@
     "stateTreeTraverser": {
         "beginning": "到开头",
         "back": "上一步",
-        "play": "下棋",
-        "pause": "暂停",
         "next": "下一步",
         "end": "到末尾"
     },
@@ -116,8 +112,7 @@
             "mistake": "是错着",
             "blunder": "是漏着",
             "forced": "别无选择",
-            "theory": "是理论着法",
-            "risky": "是冒险的想法"
+            "theory": "是理论着法"
         },
         "alternative": "最佳着法是"
     },
@@ -131,7 +126,6 @@
         "mistake": "错着",
         "blunder": "漏着",
         "forced": "别无选择",
-        "theory": "谱着",
-        "risky": "险着"
+        "theory": "谱着"
     }
 }

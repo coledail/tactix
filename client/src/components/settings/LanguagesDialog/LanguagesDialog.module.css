@@ -21,7 +21,7 @@
     column-width: 130px;
 
     border-radius: 10px;
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: var(--color-overlay-subtle);
 }
 
 .language {
@@ -33,11 +33,11 @@
 }
 
 .language:hover {
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: var(--color-overlay-medium);
 }
 
 .helpLink {
-    color: var(--ui-blue);
+    color: var(--color-link);
 
     transition-duration: 0.3s;
 }

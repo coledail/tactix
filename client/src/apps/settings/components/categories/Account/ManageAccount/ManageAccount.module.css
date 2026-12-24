@@ -18,5 +18,5 @@
 .deleteAccountConfirmation {
     padding: 5px 20px;
 
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: var(--color-overlay-subtle);
 }

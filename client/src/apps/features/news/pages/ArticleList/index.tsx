@@ -61,8 +61,8 @@ function News() {
                     height={67}
                     density={10}
                     colours={[
-                        "var(--ui-blue)",
-                        "var(--ui-lavender)"
+                        "var(--color-primary)",
+                        "var(--color-violet)"
                     ]}
                 />
 

@@ -10,7 +10,7 @@
     z-index: 1000;
 
     border-radius: 50%;
-    background-color: var(--ui-blue);
+    background-color: var(--color-primary);
 
     cursor: pointer;
     transition-duration: 0.3s;

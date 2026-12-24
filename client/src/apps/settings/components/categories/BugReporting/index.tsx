@@ -16,7 +16,7 @@ function BugReporting() {
             {t("bugReporting.bugReportingMode")}
         </b>
 
-        <span style={{ color: "gray" }}>
+        <span style={{ color: "var(--color-text-muted)" }}>
             {t("bugReporting.bugReportingModeDescription")}
         </span>
 

@@ -7,16 +7,16 @@
     min-height: 38px;
 
     border-radius: 10px;
-    border: 1px solid var(--ui-shade-4);
-    background-color: var(--ui-shade-3);
+    border: 1px solid var(--color-surface-hover);
+    background-color: var(--color-surface-raised);
 
     transition: border-color 0.3s ease;
 }
 
 .wrapper:hover {
-    border-color: var(--ui-blue);
+    border-color: var(--color-accent);
 }
 
 .username {
-    color: white;
+    color: var(--color-text);
 }

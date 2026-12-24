@@ -8,9 +8,10 @@ import SwitchSetting from "@/components/settings/SwitchSetting";
 
 import * as styles from "../SettingsDialog.module.css";
 
-import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.png";
-import iconClassificationsCritical from "@assets/img/classifications/critical.png";
-import iconClassificationsTheory from "@assets/img/classifications/theory.png";
+import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.svg";
+import iconClassificationsCritical from "@assets/img/classifications/critical.svg";
+import iconClassificationsTricky from "@assets/img/classifications/tricky.svg";
+import iconClassificationsTheory from "@assets/img/classifications/theory.svg";
 
 function ClassificationOptionsArea() {
     const { t } = useTranslation("analysis");
@@ -52,6 +53,7 @@ function ClassificationOptionsArea() {
                 defaultChecked={
                     settings.analysis.classifications.included.brilliant
                 }
+                disabled={settings.analysis.engine.lines < 2}
                 onChange={checked => (
                     setSettings(draft => {
                         draft.analysis.classifications.included.brilliant = checked;
@@ -84,6 +86,21 @@ function ClassificationOptionsArea() {
                         return draft;
                     })
                 )}
+            />
+        </div>
+
+        <div className={styles.setting}>
+            <div className={styles.subsetting}>
+                <img className={styles.settingIcon} src={iconClassificationsTricky} alt=""/>
+                <span>{t(classificationNames[Classification.TRICKY])}</span>
+            </div>
+            <SwitchSetting
+                defaultChecked={settings.analysis.classifications.included.tricky}
+                disabled={settings.analysis.engine.lines < 2}
+                onChange={checked => setSettings(draft => {
+                    draft.analysis.classifications.included.tricky = checked;
+                    return draft;
+                })}
             />
         </div>
 

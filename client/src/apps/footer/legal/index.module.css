@@ -6,7 +6,7 @@
 }
 
 .wrapper a {
-    color: white;
+    color: var(--color-link);
 }
 
 .content {
@@ -17,8 +17,8 @@
     padding: 20px;
     width: min(100%, 800px);
 
-    background-color: rgba(0, 0, 0, 0.15);
-    color: white;
+    background-color: var(--color-overlay-subtle);
+    color: var(--color-text);
 }
 
 .title {

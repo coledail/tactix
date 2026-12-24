@@ -1,19 +1,19 @@
 import { Classification } from "shared/constants/Classification";
 
-import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.png";
-import iconClassificationsCritical from "@assets/img/classifications/critical.png";
-import iconClassificationsBest from "@assets/img/classifications/best.png";
-import iconClassificationsExcellent from "@assets/img/classifications/excellent.png";
-import iconClassificationsOkay from "@assets/img/classifications/okay.png";
-import iconClassificationsInaccuracy from "@assets/img/classifications/inaccuracy.png";
-import iconClassificationsMistake from "@assets/img/classifications/mistake.png";
-import iconClassificationsBlunder from "@assets/img/classifications/blunder.png";
-import iconClassificationsForced from "@assets/img/classifications/forced.png";
-import iconClassificationsTheory from "@assets/img/classifications/theory.png";
-import iconClassificationsRisky from "@assets/img/classifications/risky.png";
+import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.svg";
+import iconClassificationsCritical from "@assets/img/classifications/critical.svg";
+import iconClassificationsBest from "@assets/img/classifications/best.svg";
+import iconClassificationsExcellent from "@assets/img/classifications/excellent.svg";
+import iconClassificationsOkay from "@assets/img/classifications/okay.svg";
+import iconClassificationsInaccuracy from "@assets/img/classifications/inaccuracy.svg";
+import iconClassificationsMistake from "@assets/img/classifications/mistake.svg";
+import iconClassificationsBlunder from "@assets/img/classifications/blunder.svg";
+import iconClassificationsForced from "@assets/img/classifications/forced.svg";
+import iconClassificationsTheory from "@assets/img/classifications/theory.svg";
+import iconClassificationsTricky from "@assets/img/classifications/tricky.svg";
 
-import iconClassificationsLoading from "@assets/img/classifications/loading.png";
-import iconClassificationsError from "@assets/img/classifications/error.png";
+import iconClassificationsLoading from "@assets/img/classifications/loading.svg";
+import iconClassificationsError from "@assets/img/classifications/error.svg";
 
 export const classificationImages = {
     [Classification.BRILLIANT]: iconClassificationsBrilliant,
@@ -26,7 +26,7 @@ export const classificationImages = {
     [Classification.BLUNDER]: iconClassificationsBlunder,
     [Classification.FORCED]: iconClassificationsForced,
     [Classification.THEORY]: iconClassificationsTheory,
-    [Classification.RISKY]: iconClassificationsRisky
+    [Classification.TRICKY]: iconClassificationsTricky
 };
 
 export const loadingClassificationIcon = iconClassificationsLoading;
@@ -34,17 +34,17 @@ export const loadingClassificationIcon = iconClassificationsLoading;
 export const errorClassificationIcon = iconClassificationsError;
 
 export const classificationColours = {
-    [Classification.BRILLIANT]: "#1baaa6",
-    [Classification.CRITICAL]: "#5b8baf",
-    [Classification.BEST]: "#98bc49",
-    [Classification.EXCELLENT]: "#98bc49",
-    [Classification.OKAY]: "#97af8b",
-    [Classification.INACCURACY]: "#f4bf44",
-    [Classification.MISTAKE]: "#e28c28",
-    [Classification.BLUNDER]: "#c93230",
-    [Classification.FORCED]: "#97af8b",
-    [Classification.THEORY]: "#a88764",
-    [Classification.RISKY]: "#8983ac"
+    [Classification.BRILLIANT]: "#29b6ad",
+    [Classification.CRITICAL]: "#6596c2",
+    [Classification.BEST]: "#7fa650",
+    [Classification.EXCELLENT]: "#7fa650",
+    [Classification.OKAY]: "#82966f",
+    [Classification.INACCURACY]: "#e8b83d",
+    [Classification.MISTAKE]: "#e58936",
+    [Classification.BLUNDER]: "#cc3d3a",
+    [Classification.FORCED]: "#82966f",
+    [Classification.THEORY]: "#b38d6a",
+    [Classification.TRICKY]: "#843dd1"
 };
 
 export const classificationNames = {
@@ -58,7 +58,7 @@ export const classificationNames = {
     [Classification.BLUNDER]: "classifications.blunder",
     [Classification.FORCED]: "classifications.forced",
     [Classification.THEORY]: "classifications.theory",
-    [Classification.RISKY]: "classifications.risky"
+    [Classification.TRICKY]: "classifications.tricky"
 };
 
 export const inalterableClassifications = [

@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import publicApiRouter from "./public";
 import accountRouter from "./account";
-import analyseRouter from "./analysis/analyse";
+import analyzeRouter from "./analysis/analyze";
 import archiveRouter from "./analysis/archive";
 
 const router = Router();
@@ -10,7 +10,7 @@ const router = Router();
 router.use("/api",
     publicApiRouter,
     accountRouter,
-    analyseRouter,
+    analyzeRouter,
     archiveRouter
 );
 

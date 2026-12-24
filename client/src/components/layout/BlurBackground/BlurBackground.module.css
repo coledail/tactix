@@ -5,6 +5,6 @@
     width: 100vw;
     height: 100vh;
 
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: var(--color-overlay-subtle);
     backdrop-filter: blur(2px);
 }

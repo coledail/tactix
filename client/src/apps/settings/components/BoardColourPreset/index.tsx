@@ -5,23 +5,24 @@ import { uniqueId } from "lodash-es";
 import BoardColourPresetProps from "./BoardColourPresetProps";
 import * as styles from "./BoardColourPreset.module.css";
 
-import iconPiecesStandardBlack_king from "@assets/img/pieces/standard/black_king.svg";
-import iconPiecesStandardWhite_king from "@assets/img/pieces/standard/white_king.svg";
+import { kingPreview, usePieceTheme } from "@/lib/pieceThemes";
 
 function BoardColourPreset({
     lightSquareColour,
     darkSquareColour,
+    pieceTheme,
     title,
     selected,
     onClick
 }: BoardColourPresetProps) {
     const tooltipId = useMemo(uniqueId, []);
+    const { resolvedTheme } = usePieceTheme(pieceTheme);
 
     return <>
         <div
             className={styles.wrapper}
             style={{ border: selected
-                ? "2px solid var(--ui-blue)"
+                ? "2px solid var(--color-accent)"
                 : undefined
             }}
             data-tooltip-id={tooltipId}
@@ -29,7 +30,8 @@ function BoardColourPreset({
         >
             <div style={{ backgroundColor: lightSquareColour }}>
                 <img
-                    src={iconPiecesStandardBlack_king}
+                    src={kingPreview(resolvedTheme, "b")}
+                    alt=""
                     style={{ width: "100%" }}
                 />
             </div>
@@ -40,7 +42,8 @@ function BoardColourPreset({
 
             <div style={{ backgroundColor: lightSquareColour }}>
                 <img
-                    src={iconPiecesStandardWhite_king}
+                    src={kingPreview(resolvedTheme, "w")}
+                    alt=""
                     style={{ width: "100%" }}
                 />
             </div>

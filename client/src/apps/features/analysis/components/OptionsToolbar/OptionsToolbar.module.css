@@ -5,7 +5,7 @@
     position: relative;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-raised);
 }
 
 .backButton {
@@ -16,7 +16,7 @@
     position: absolute;
     left: 0;
 
-    background-color: var(--ui-shade-5);
+    background-color: var(--color-control);
 }
 
 .optionButton {
@@ -24,5 +24,5 @@
     width: 52px;
     height: 52px;
 
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-raised);
 }

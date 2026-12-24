@@ -11,6 +11,7 @@ import ButtonColour from "@/components/common/Button/Colour";
 import Button from "@/components/common/Button";
 import ColourSwatch from "@/components/settings/ColourSwatch";
 import TextField from "@/components/common/TextField";
+import { getThemeColour } from "@/lib/theme";
 import { getDataURL, FileUploader } from "@/components/common/FileUploader";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 
@@ -37,7 +38,7 @@ function ArticleEditor() {
         timestamp: new Date().toISOString(),
         tag: {
             name: "Article",
-            colour: "#3b3e43"
+            colour: getThemeColour("control")
         }
     });
 
@@ -240,7 +241,7 @@ function ArticleEditor() {
                         icon={iconInterfaceUpload}
                         iconSize="25px"
                         style={{
-                            backgroundColor: "var(--ui-shade-4)"
+                            backgroundColor: "var(--color-surface-hover)"
                         }}
                     >
                         Upload Thumbnail
@@ -252,7 +253,7 @@ function ArticleEditor() {
                 </span>
             </div>
 
-            <i style={{ color: "gray" }}>
+            <i style={{ color: "var(--color-text-muted)" }}>
                 File limit: 10 MB
             </i>
         </div>
@@ -262,7 +263,7 @@ function ArticleEditor() {
                 highlighted={articleFormat == "edit"}
                 onClick={() => setArticleFormat("edit")}
                 style={{
-                    backgroundColor: "var(--ui-shade-4)"
+                    backgroundColor: "var(--color-surface-hover)"
                 }}
             >
                 Edit
@@ -272,7 +273,7 @@ function ArticleEditor() {
                 highlighted={articleFormat == "preview"}
                 onClick={() => setArticleFormat("preview")}
                 style={{
-                    backgroundColor: "var(--ui-shade-4)"
+                    backgroundColor: "var(--color-surface-hover)"
                 }}
             >
                 Preview
@@ -293,7 +294,7 @@ function ArticleEditor() {
                     icon={iconInterfaceUpload}
                     iconSize="25px"
                     style={{
-                        backgroundColor: "var(--ui-shade-4)"
+                        backgroundColor: "var(--color-surface-hover)"
                     }}
                 >
                     Add Image

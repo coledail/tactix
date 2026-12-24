@@ -1,8 +1,8 @@
-import AnalysedGame from "shared/types/game/AnalysedGame";
+import AnalyzedGame from "shared/types/game/AnalyzedGame";
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 
 interface ShareDialogProps {
-    game: AnalysedGame;
+    game: AnalyzedGame;
     currentNode: StateTreeNode;
     onClose: () => void;
 }

@@ -11,7 +11,7 @@
                 "alreadyExists": "An account with this username already exists."
             },
             "email": {
-                "verification": "Enter a new email address. We'll send you an email to verify it.",
+                "verification": "Enter a new email address. Confirm the change in your current inbox, then verify the new address.",
                 "verificationButton": {
                     "unsent": "Send verification email",
                     "sending": "Sending email...",
@@ -32,6 +32,13 @@
     },
     "boardAndPieces": {
         "title": "Board and Pieces",
+        "pieces": "Pieces",
+        "pieceTheme": "Piece Theme",
+        "pieceThemeUnavailable": "Merida assets unavailable. Using Standard.",
+        "pieceThemes": {
+            "standard": "Standard",
+            "merida": "Merida"
+        },
         "boardColour": "Board Colour",
         "lightSquareColour": "Light Square Colour",
         "darkSquareColour": "Dark Square Colour",

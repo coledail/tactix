@@ -9,6 +9,8 @@ interface WidthConstraint {
 interface DropdownSettingProps<Option extends BaseDropdownOption> {
     options: Option[];
     defaultValue?: Option;
+    value?: Option;
+    ariaLabel?: string;
     onSelect?: (value?: Option) => void;
     searchable?: boolean;
 

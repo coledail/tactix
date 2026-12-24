@@ -1,7 +1,7 @@
-import AnalysedGame from "shared/types/game/AnalysedGame";
+import AnalyzedGame from "shared/types/game/AnalyzedGame";
 
 interface ClassificationCountCardProps {
-    analysisGame: AnalysedGame;
+    analysisGame: AnalyzedGame;
 }
 
 export default ClassificationCountCardProps;

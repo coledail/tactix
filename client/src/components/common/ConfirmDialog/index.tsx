@@ -47,7 +47,7 @@ function ConfirmDialog({
                 onClick={onClose}
                 style={{
                     padding: "10px 20px",
-                    backgroundColor: "#242424"
+                    backgroundColor: "var(--color-surface-raised)"
                 }}
             >
                 {t("confirmDialog.no")}

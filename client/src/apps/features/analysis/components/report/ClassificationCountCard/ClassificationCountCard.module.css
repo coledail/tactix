@@ -5,7 +5,7 @@
     padding: 10px;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-raised);
 }
 
 .username {
@@ -14,7 +14,7 @@
     box-sizing: border-box;
     padding: 0 5px;
 
-    color: white;
+    color: var(--color-text);
     font-family: "Nunito";
     font-weight: 700;
     font-size: 0.8rem;
@@ -30,6 +30,42 @@
 
 .classificationTable td {
     padding: 0;
+}
+
+.jump {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.infoTooltip {
+    max-width: min(260px, 80vw);
+    text-align: left;
+    z-index: 10;
 }
 
 .classificationNameCell {

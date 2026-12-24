@@ -30,7 +30,7 @@ function RealtimeEngine({
 
     const { t } = useTranslation("analysis");
 
-    const [ engine, setEngine ] = useState<Engine>();
+    const engineRef = useRef<Engine>();
 
     const [
         realtimeEngineLines,
@@ -38,8 +38,6 @@ function RealtimeEngine({
     ] = useState<EngineLine[]>([]);
 
     const [ evaluationError, setEvaluationError ] = useState<string>();
-
-    const evaluationDelayRef = useRef<Timeout>();
 
     const position = useMemo(() => {
         const board = new Chess(initialPosition);
@@ -56,14 +54,10 @@ function RealtimeEngine({
         return board.fen();
     }, [initialPosition, playedUciMoves]);
 
-    // Instantiate new engine when version changes
-    useEffect(() => {
-        engine?.terminate();
-
-        const newEngine = new Engine(hydratedConfig.version);
-        setEngine(newEngine);
-
-        return () => newEngine.terminate();
+    // Keep a warm worker only while this engine is visible.
+    useEffect(() => () => {
+        engineRef.current?.terminate();
+        engineRef.current = undefined;
     }, [hydratedConfig.version]);
 
     // Get number of lines expected to appear
@@ -96,7 +90,7 @@ function RealtimeEngine({
             count: hydratedConfig.lines,
             source: hydratedConfig.version
         }
-    ) || [], [realtimeEngineLines]);
+    ) || [], [position, realtimeEngineLines, hydratedConfig.lines, hydratedConfig.version]);
 
     const displayedLines = displayedCacheLines || displayedLocalLines;
 
@@ -104,57 +98,54 @@ function RealtimeEngine({
         onEngineLines?.(displayedLines)
     ), [displayedLines]);
 
-    async function evaluatePosition() {
-        if (!engine) return;
-
-        engine.setPosition(initialPosition, playedUciMoves);
-        engine.setLineCount(hydratedConfig.lines);
-
-        try {
-            setEvaluationError(undefined);
-            onEvaluationStart?.();
-
-            const lines = await engine.evaluate({
-                depth: hydratedConfig.depth,
-                timeLimit: (
-                    hydratedConfig.timeLimit
-                    && (hydratedConfig.timeLimit * 1000)
-                ),
-                onEngineLine: line => {
-                    setRealtimeEngineLines(prev => [ ...prev, line ]);
-                }
-            });
-
-            onEvaluationComplete?.(lines);
-        } catch {
-            setEvaluationError(
-                t("realtimeEngine.error")
-            );
-        }
-    }
-
-    // Evaluate position when settings or position change
+    const hasCache = !!displayedCacheLines;
     useEffect(() => {
-        if (displayedCacheLines) return;
+        let cancelled = false;
+        let timer: Timeout | undefined;
+        setRealtimeEngineLines([]);
+        setEvaluationError(undefined);
+
+        async function evaluatePosition() {
+            if (cancelled) return;
+            try {
+                // Browsing already evaluated moves should never load a new WASM module.
+                const engine = engineRef.current ??= new Engine(hydratedConfig.version);
+                engine.setPosition(initialPosition, playedUciMoves);
+                engine.setLineCount(hydratedConfig.lines);
+                onEvaluationStart?.();
+
+                const lines = await engine.evaluate({
+                    depth: hydratedConfig.depth,
+                    timeLimit: hydratedConfig.timeLimit && hydratedConfig.timeLimit * 1000,
+                    onEngineLine: line => {
+                        if (!cancelled) setRealtimeEngineLines(prev => [...prev, line]);
+                    }
+                });
+                if (!cancelled) onEvaluationComplete?.(lines);
+            } catch {
+                if (!cancelled) setEvaluationError(t("realtimeEngine.error"));
+            }
+        }
 
         async function queueEvaluation() {
-            await engine?.stopEvaluation();
-
-            if (evaluationDelayRef.current) {
-                clearTimeout(evaluationDelayRef.current);
-            }
-
-            setRealtimeEngineLines([]);
-
-            evaluationDelayRef.current = setTimeout(evaluatePosition, 400);
+            await engineRef.current?.stopEvaluation();
+            if (!cancelled && !hasCache) timer = setTimeout(evaluatePosition, 400);
         }
 
-        queueEvaluation();
+        queueEvaluation().catch(() => {
+            if (!cancelled) setEvaluationError(t("realtimeEngine.error"));
+        });
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
     }, [
         position,
-        engine,
+        hasCache,
+        hydratedConfig.version,
         hydratedConfig.depth,
-        hydratedConfig.lines
+        hydratedConfig.lines,
+        hydratedConfig.timeLimit
     ]);
 
     return <div
@@ -171,21 +162,21 @@ function RealtimeEngine({
             </span>
         </span>
 
-        {displayedLines.map((line, index) => <>
-            <EngineLineInfo line={line} key={line.index} />
+        {displayedLines.map((line, index) => <React.Fragment key={line.index}>
+            <EngineLineInfo line={line} />
 
             {index != (displayedLines.length - 1)
                 && <hr className={styles.engineLineSeparator} />
             }
-        </>)}
+        </React.Fragment>)}
 
         {displayedLines.at(0)?.depth != 0
             && range(
                 Math.max(0, expectedLineCount - displayedLines.length)
-            ).map(() => <>
+            ).map(index => <React.Fragment key={index}>
                 <hr className={styles.engineLineSeparator} />
                 <SkeletonLine/>
-            </>)
+            </React.Fragment>)
         }
 
         {evaluationError && <LogMessage>

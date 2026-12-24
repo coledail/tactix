@@ -1,7 +1,7 @@
 {
     "name": "shared",
     "scripts": {
-        "build": "tsc && tsc-alias -f"
+        "build": "tsc && tsc-alias -f --outDir dist"
     },
     "dependencies": {
         "@mliebelt/pgn-parser": "^1.4.18",

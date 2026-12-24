@@ -1,10 +1,10 @@
 enum ButtonColour {
-    TRANSPARENT = "rgba(0, 0, 0, 0)",
-    GREY = "#343434",
-    LIGHT_GREY = "var(--ui-shade-5)",
-    BLUE = "#467de8",
-    RED = "#ff3b3b",
-    GREEN = "#5cb85c"
+    TRANSPARENT = "transparent",
+    GREY = "var(--color-surface-hover)",
+    LIGHT_GREY = "var(--color-control)",
+    BLUE = "var(--color-primary)",
+    RED = "var(--color-danger)",
+    GREEN = "var(--color-success)"
 }
 
 export default ButtonColour;

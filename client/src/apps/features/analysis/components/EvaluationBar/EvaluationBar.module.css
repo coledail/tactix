@@ -1,12 +1,12 @@
 .evaluationBar {
     position: relative;
-    min-width: 40px;
+    flex: 0 0 34px;
+    min-width: 0;
 }
 
 .overBar {
     width: 100%;
-
-    transition: height 0.5s ease-out
+    transition: height 0.5s ease-out;
 }
 
 .evaluationText {
@@ -14,4 +14,6 @@
     justify-content: center;
     position: absolute;
     width: 100%;
+    font-size: 0.8rem;
+    font-weight: 700;
 }

@@ -5,9 +5,9 @@ import { Types } from "mongoose";
 import { omit } from "lodash-es";
 
 import {
-    SerializedAnalysedGame,
-    analysedGameSchema
-} from "shared/types/game/AnalysedGame";
+    SerializedAnalyzedGame,
+    analyzedGameSchema
+} from "shared/types/game/AnalyzedGame";
 import ArchivedGame from "@/database/models/ArchivedGame";
 import { GameArchive } from "shared/types/game/ArchivedGame";
 import { accountAuthenticator } from "@/lib/security/account";
@@ -44,9 +44,9 @@ router.post("/analysis/archive/add", async (req, res) => {
     if (!req.user?.id)
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
 
-    const analysedGame: SerializedAnalysedGame = req.body;
+    const analyzedGame: SerializedAnalyzedGame = req.body;
 
-    if (!analysedGameSchema.safeParse(analysedGame).success)
+    if (!analyzedGameSchema.safeParse(analyzedGame).success)
         return res.sendStatus(StatusCodes.BAD_REQUEST);
 
     const gameId = req.query.id?.toString();
@@ -55,9 +55,9 @@ router.post("/analysis/archive/add", async (req, res) => {
         ? await ArchivedGame.findById(gameId)
         : null;
 
-    // Compress the provided analysed game
-    const archivedGame = await Archive.archiveAnalysedGame(
-        analysedGame, req.user.id
+    // Compress the provided analyzed game
+    const archivedGame = await Archive.archiveAnalyzedGame(
+        analyzedGame, req.user.id
     );
 
     if (existingGame?.userId.toString() == req.user.id) {

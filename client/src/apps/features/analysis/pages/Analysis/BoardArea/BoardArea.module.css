@@ -1,19 +1,25 @@
 .board {
-    flex-grow: 1;
+    flex: 0 1 auto;
+    width: min(100%, calc(var(--available-height) - var(--profile-height) + var(--evaluation-width)));
     min-width: 0;
     height: 100%;
 }
 
+.boardProfile {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 16px;
+}
+
 @media (max-width: 900px) {
     .board {
-        width: min(100%, calc(100vh - 190px));
+        width: min(100%, calc(100dvh - var(--profile-height) - 70px + var(--evaluation-width)));
+        height: auto;
     }
 }
 
 @media (max-width: 500px) {
     .boardProfile {
-        width: 100%;
-
         border-radius: 0 !important;
     }
 }

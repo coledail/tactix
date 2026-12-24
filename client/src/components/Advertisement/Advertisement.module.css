@@ -1,4 +1,4 @@
 .dev {
-    border: 2px solid var(--ui-blue);
-    background-color: var(--ui-shade-6);
+    border: 2px solid var(--color-primary);
+    background-color: var(--color-border);
 }

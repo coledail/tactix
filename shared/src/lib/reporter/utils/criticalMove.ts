@@ -8,7 +8,6 @@ import {
 /**
  * @description Returns whether a move is critical to maintaining an
  * advantage - moves that are easy to find or forced cannot be critical.
- * Also serves as a preliminary check for critical and brilliant moves.
  */
 export function isMoveCriticalCandidate(
     previous: ExtractedPreviousNode,

@@ -4,7 +4,7 @@
     gap: 10px;
     width: min(400px, 100%);
 
-    color: white;
+    color: var(--color-text);
 
     overflow-y: auto;
 }
@@ -15,7 +15,7 @@
     padding-right: 50px;
     width: 100%;
 
-    background-color: var(--ui-shade-2);
+    background-color: var(--color-surface);
     font-family: "Nunito";
     font-weight: 700;
     overflow-wrap: anywhere;

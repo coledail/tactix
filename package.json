@@ -5,8 +5,13 @@
         "./client"
     ],
     "scripts": {
+        "postinstall": "node scripts/patch-react-chessboard.mjs",
         "start": "node server/dist/index.js",
         "build": "npm run build --workspaces --if-present",
+        "test": "npm run build -w shared && node --experimental-strip-types --test tests/*.test.mjs",
+        "compare": "node --experimental-strip-types scripts/compare.mjs",
+        "dev:pages": "npm run dev:pages -w client --",
+        "build:pages": "npm run build -w shared && npm run build:pages -w client",
         "bbuild": "npm run build -w shared && npm run build -w server",
         "dev": "npm run build && npm start",
         "lint": "eslint ."

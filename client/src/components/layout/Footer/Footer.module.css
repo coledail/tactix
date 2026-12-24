@@ -6,8 +6,8 @@
     box-sizing: border-box;
     width: 100%;
 
-    background-color: var(--ui-shade-2);
-    color: white;
+    background-color: var(--color-surface);
+    color: var(--color-text);
 }
 
 .section {
@@ -16,7 +16,7 @@
 }
 
 .section a {
-    color: white;
+    color: var(--color-link);
 }
 
 .links {
@@ -39,6 +39,7 @@
 }
 
 .link {
+    color: var(--color-link);
     text-decoration: underline;
     cursor: pointer;
 }

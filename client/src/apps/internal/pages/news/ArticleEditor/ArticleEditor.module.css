@@ -12,7 +12,7 @@
     justify-content: center;
     width: 100%;
     
-    color: gray;
+    color: var(--color-text-muted);
 }
 
 .thumbnailPreview {
@@ -21,7 +21,7 @@
     width: min(450px, 100%);
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface-raised);
 }
 
 .thumbnailLoader {
@@ -29,7 +29,7 @@
     justify-content: center;
     align-items: center;
 
-    background-color: var(--ui-shade-2);
+    background-color: var(--color-surface);
 }
 
 .thumbnail {
@@ -47,7 +47,7 @@
     width: min(450px, 100%);
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface-raised);
 }
 
 .tagMetadata {
@@ -71,7 +71,7 @@
     padding: 5px;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface-raised);
 }
 
 .editor {
@@ -84,7 +84,7 @@
     box-sizing: border-box;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface-raised);
 }
 
 @media (max-width: 600px) {
@@ -102,13 +102,13 @@
     overflow: auto;
 
     border: none;
-    background-color: var(--ui-shade-2);
+    background-color: var(--color-surface);
     font-size: 1.1rem;
-    color: white;
+    color: var(--color-text);
 
     resize: none;
 }
 
 .editorContent a {
-    color: white;
+    color: var(--color-link);
 }

@@ -23,7 +23,7 @@ function BlurredNoiseBackground({
                     height: shapeSize,
                     backgroundColor: (
                         sample(colours || [])
-                        || "var(--ui-blue)"
+                        || "var(--color-primary)"
                     )
                 }}
             />;

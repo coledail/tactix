@@ -97,9 +97,9 @@ function PrivacyPolicy() {
             </span>
 
             <span>
-                3.2 When you analyse a game on the Website, we collect any information that you
+                3.2 When you analyze a game on the Website, we collect any information that you
                 have explicitly provided to us. This includes the PGN (Portable Game Notation)
-                file that represents the game that you have chosen to analyse. Depending on the
+                file that represents the game that you have chosen to analyze. Depending on the
                 PGN file provided, this may include:
 
                 <ul>
@@ -154,7 +154,7 @@ function PrivacyPolicy() {
 
             <span>
                 4.1 If you have an account on the Website, you can save Chess games that you
-                analyse to the{" "}
+                analyze to the{" "}
 
                 <a href="/archive">Game Archive</a>
 
@@ -236,7 +236,7 @@ function PrivacyPolicy() {
                 This includes IP addresses, browser and device information, and 
                 approximate location. Cookies are also used for this and for purposes
                 of security. We use this data to understand how WintrChess is used,
-                improve user experience, and analyse traffic patterns. Analytics
+                improve user experience, and analyze traffic patterns. Analytics
                 data is processed by Google LLC; they may use this data in accordance
                 with their own privacy policy. You can always opt out of this if you
                 would like by installing Google's official{" "}

@@ -14,7 +14,7 @@ import useEvaluation from "./useEvaluation";
 import useSuggestionArrows from "./useSuggestionArrows";
 import * as styles from "./BoardArea.module.css";
 
-function BoardArea() {
+function BoardArea({ availableHeight }: { availableHeight: number }) {
     const settings = useSettingsStore(state => state.settings.analysis);
     const theme = useSettingsStore(state => state.settings.themes);
 
@@ -30,7 +30,6 @@ function BoardArea() {
         currentStateTreeNode,
         setCurrentStateTreeNode,
         dispatchCurrentNodeUpdate,
-        autoplayEnabled,
         boardFlipped
     } = useAnalysisBoardStore();
 
@@ -58,20 +57,22 @@ function BoardArea() {
     return <Board
         className={styles.board}
         style={{
-            maxWidth: `calc(100vh - ${evaluation ? 195 : 235}px)`
-        }}
+            "--available-height": availableHeight ? `${availableHeight}px` : "100dvh",
+            "--profile-height": `${44 * (Number(!!analysisGame.players.white) + Number(!!analysisGame.players.black))}px`,
+            "--evaluation-width": evaluation ? "34px" : "0px"
+        } as React.CSSProperties}
         profileClassName={styles.boardProfile}
         whiteProfile={analysisGame.players.white}
         blackProfile={analysisGame.players.black}
         theme={{
             lightSquareColour: theme.board.lightSquareColour,
-            darkSquareColour: theme.board.darkSquareColour
+            darkSquareColour: theme.board.darkSquareColour,
+            pieceSet: theme.piece
         }}
         node={currentStateTreeNode}
         flipped={boardFlipped}
         evaluation={evaluation}
         arrows={suggestionArrows}
-        piecesDraggable={!autoplayEnabled}
         enableClassifications={!settings.classifications.hide}
         onAddMove={addMove}
     />;

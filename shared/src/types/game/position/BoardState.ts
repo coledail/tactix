@@ -10,7 +10,19 @@ export const boardStateSchema = z.object({
     move: moveSchema.optional(),
     moveColour: z.enum(PieceColour).optional(),
     engineLines: z.array(engineLineSchema),
+    // Keep the shallow comparison out of the evaluation bar and accuracy math.
+    stockfish10: z.object({ depth: z.number().int(), move: moveSchema }).optional(),
     classification: z.enum(Classification).optional(),
+    trickyDetails: z.object({
+        original: z.enum([
+            Classification.BEST, Classification.EXCELLENT,
+            Classification.OKAY, Classification.INACCURACY
+        ]),
+        motif: z.enum(["fork", "forkThreat", "mate", "sacrifice"]).optional(),
+        followUp: z.string().optional(),
+        responseGap: z.number().min(0).max(1),
+        bestDefense: z.string()
+    }).optional(),
     accuracy: z.number().optional(),
     opening: z.string().optional()
 });

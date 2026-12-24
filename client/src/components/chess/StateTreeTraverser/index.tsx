@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { Options as HotkeyOptions, useHotkeys } from "react-hotkeys-hook";
 
@@ -12,12 +12,9 @@ import * as styles from "./StateTreeTraverser.module.css";
 
 import iconInterfaceStart from "@assets/img/interface/start.svg";
 import iconInterfaceBack from "@assets/img/interface/back.svg";
-import iconInterfacePause from "@assets/img/interface/pause.svg";
-import iconInterfacePlay from "@assets/img/interface/play.svg";
 import iconInterfaceNext from "@assets/img/interface/next.svg";
 import iconInterfaceEnd from "@assets/img/interface/end.svg";
 
-type Interval = ReturnType<typeof setInterval>;
 
 const hotkeyConfig: HotkeyOptions = { preventDefault: true };
 
@@ -28,26 +25,11 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
 
     const {
         currentStateTreeNode,
-        setCurrentStateTreeNode,
-        autoplayEnabled,
-        setAutoplayEnabled
+        setCurrentStateTreeNode
     } = useAnalysisBoardStore();
-
-    const autoplayIntervalRef = useRef<Interval>();
-
-    useEffect(() => {
-        if (autoplayEnabled) {
-            traverseForwards();
-
-            autoplayIntervalRef.current = setInterval(traverseForwards, 1000);
-        } else {
-            clearInterval(autoplayIntervalRef.current);
-        }
-    }, [autoplayEnabled]);
 
     function traverseToBeginning() {
         setCurrentStateTreeNode(analysisGame.stateTree);
-        setAutoplayEnabled(false);
     }
 
     function traverseToEnd() {
@@ -56,7 +38,6 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
 
         setCurrentStateTreeNode(finalNode);
         playBoardSound(finalNode);
-        setAutoplayEnabled(false);
     }
 
     function traverseBackwards() {
@@ -64,7 +45,6 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
 
         setCurrentStateTreeNode(currentStateTreeNode.parent);
         playBoardSound(currentStateTreeNode);
-        setAutoplayEnabled(false);
     }
 
     function traverseForwards() {
@@ -76,8 +56,6 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
 
                 return priorityChild;
             } else {
-                setAutoplayEnabled(false);
-
                 return currentNode;
             }
         });
@@ -102,20 +80,6 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
             onClick={traverseBackwards}
             title={t("stateTreeTraverser.back")}
         />
-
-        <div
-            className={styles.autoplayContainer}
-            onClick={() => setAutoplayEnabled(!autoplayEnabled)}
-            title={autoplayEnabled
-                ? t("stateTreeTraverser.pause")
-                : t("stateTreeTraverser.play")
-            }
-        >
-            <img width={50} src={autoplayEnabled
-                ? iconInterfacePause
-                : iconInterfacePlay
-            }/>
-        </div>
 
         <img
             src={iconInterfaceNext}

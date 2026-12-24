@@ -15,18 +15,18 @@ import * as styles from "../SettingsDialog.module.css";
 
 const engineVersionOptions = [
     {
-        label: "Stockfish 17 (68 MB)",
-        value: EngineVersion.STOCKFISH_17
+        label: "Stockfish 19 Lite (Default)",
+        value: EngineVersion.STOCKFISH_19_LITE
     },
     {
-        label: "Stockfish 17 Lite (Recommended)",
+        label: "Stockfish 19 Full",
+        value: EngineVersion.STOCKFISH_19
+    },
+    {
+        label: "Stockfish 17 Lite",
         value: EngineVersion.STOCKFISH_17_LITE
-    },
-    {
-        label: "Stockfish 17 (Compatibility)",
-        value: EngineVersion.STOCKFISH_17_ASM
     }
-];
+] satisfies { label: string; value: EngineVersion }[];
 
 function EngineOptionsArea() {
     const { t, i18n } = useTranslation(["analysis", "common"]);
@@ -92,7 +92,6 @@ function EngineOptionsArea() {
                         return draft;
                     });
                 }}
-                dropdownStyle={{ width: "180px" }}
             />
         </div>
 
@@ -227,7 +226,6 @@ function EngineOptionsArea() {
                         return draft;
                     });
                 }}
-                dropdownStyle={{ width: "180px" }}
             />
         </div>
     </>;

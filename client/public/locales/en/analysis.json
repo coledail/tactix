@@ -9,12 +9,15 @@
     },
     "settings": {
         "title": "Analysis Settings",
+        "appearance": {
+            "title": "Board appearance"
+        },
         "engine": {
             "descriptions": {
-                "version": "The Chess engine that will be analysing your moves.",
-                "depth": "The number of moves that the engine looks ahead when analysing moves.",
+                "version": "Use Stockfish 19 Lite for everyday analysis or Stockfish 19 Full for a more thorough review. Full takes longer and uses more memory. Stockfish 17 Lite is also available.",
+                "depth": "The number of moves that the engine looks ahead when analyzing moves.",
                 "lines": "The number of variations that the engine will consider. Must be at least 2 for some classifications.",
-                "timeLimit": "The maximum amount of time the engine is allowed to analyse a single move.",
+                "timeLimit": "The maximum amount of time the engine is allowed to analyze a single move.",
                 "suggestionArrows": {
                     "disabled": "Disabled: Do not show engine arrows",
                     "continuation": "Top Continuation: Show an arrow for the top move in this position",
@@ -25,7 +28,7 @@
             "version": "Version",
             "depth": "Depth",
             "lines": "Number of Lines",
-            "linesWarning": "At least 2 lines are required for Critical and some Brilliant moves.",
+            "linesWarning": "At least 2 lines are required for Brilliant, Critical and Tricky moves.",
             "timeLimit": "Time Limit (seconds)",
             "suggestionArrows": {
                 "title": "Suggestion Arrows",
@@ -38,13 +41,6 @@
             "hide": "Hide Classifications",
             "brilliant": "Brilliant",
             "theory": "Theory"
-        },
-        "other": {
-            "title": "Other",
-            "simpleNotation": "Simple Move Notation",
-            "descriptions": {
-                "simpleNotation": "Show simple descriptions of Chess moves instead of standard notation. Example: Kxf4 -> King on e3 takes f4"
-            }
         }
     },
     "gameSelector": {
@@ -55,8 +51,10 @@
             "chessCom": "Chess.com username...",
             "lichess": "Lichess username..."
         },
-        "searchGamesButton": "Search Games",
+        "chooseGameButton": "Choose game",
         "uploadPGNButton": "Upload PGN File",
+        "selectedGame": "Selected game: {{white}} vs {{black}}",
+        "unknownPlayer": "Unknown player",
         "statusMessages": {
             "fetchingLatest": "Loading the latest game..."
         },
@@ -74,7 +72,10 @@
         "unknownError": "Unknown error while searching games.",
         "selectedToast": "Game selected!"
     },
-    "analyseButton": "Analyse",
+    "analyzeButton": "Analyze",
+    "analyzeGameButton": "Analyze game",
+    "analyzeLatestGameButton": "Analyze latest game",
+    "analyzeSelectedGameButton": "Analyze selected game",
     "analysisError": "Analysis failed; your device or browser could be outdated.",
     "realtimeEngine": {
         "depth": "Depth:",
@@ -91,8 +92,6 @@
     "stateTreeTraverser": {
         "beginning": "Go to beginning",
         "back": "Last move",
-        "play": "Play",
-        "pause": "Pause",
         "next": "Next move",
         "end": "Go to end"
     },
@@ -115,7 +114,12 @@
     "accuraciesCard": {
         "title": "Accuracies"
     },
+    "brilliantInfo": "The only winning move on a high-depth modern engine, and one that a low-depth older engine doesn't see. Unlike Chess.com, a sacrifice is not required.",
     "classifiedMoveCard": {
+        "fork": "This fork puts two targets under pressure. Best defense: {{defense}}.",
+        "forkThreat": "This threatens a knight fork with {{followUp}}. The best defense is {{defense}}.",
+        "sacrifice": "The material offer demands a precise reply. Best defense: {{defense}}.",
+        "mate": "This threatens mate in one. Best defense: {{defense}}.",
         "unknownError": "A classification could not be loaded.",
         "insufficientLines": "Make sure the previous move is fully evaluated for a classification.",
         "classifications": {
@@ -124,12 +128,12 @@
             "best": "is the best move",
             "excellent": "is excellent",
             "okay": "is an okay move",
+            "tricky": "is tricky",
             "inaccuracy": "is an inaccuracy",
             "mistake": "is a mistake",
             "blunder": "is a blunder",
             "forced": "is forced",
-            "theory": "is theory",
-            "risky": "is a risky idea"
+            "theory": "is theory"
         },
         "alternative": "The best move was"
     },
@@ -139,11 +143,11 @@
         "best": "Best",
         "excellent": "Excellent",
         "okay": "Okay",
+        "tricky": "Tricky",
         "inaccuracy": "Inaccuracy",
         "mistake": "Mistake",
         "blunder": "Blunder",
         "forced": "Forced",
-        "theory": "Theory",
-        "risky": "Risky"
+        "theory": "Theory"
     }
 }

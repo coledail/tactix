@@ -10,7 +10,8 @@ import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useRealtimeEngineStore from "@analysis/stores/RealtimeEngineStore";
 
-const arrowColour = classificationColours[Classification.BEST];
+const continuationArrowColour = "var(--color-continuation-arrow)";
+const alternativeArrowColour = classificationColours[Classification.BEST];
 
 function useSuggestionArrows(): Arrow[] {
     const settings = useSettingsStore(state => state.settings.analysis);
@@ -28,7 +29,7 @@ function useSuggestionArrows(): Arrow[] {
 
             const topMove = parseUciMove(uciMove);
 
-            return [[topMove.from, topMove.to, arrowColour]];
+            return [[topMove.from, topMove.to, continuationArrowColour]];
         }
 
         if (arrowsType == EngineArrowType.TOP_ALTERNATIVE) {
@@ -41,7 +42,7 @@ function useSuggestionArrows(): Arrow[] {
 
             const previousTopMove = parseUciMove(previousTopUci);
 
-            return [[previousTopMove.from, previousTopMove.to, arrowColour]];
+            return [[previousTopMove.from, previousTopMove.to, alternativeArrowColour]];
         }
 
         return [];

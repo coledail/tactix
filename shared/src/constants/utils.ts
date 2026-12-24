@@ -3,7 +3,7 @@ import {
     PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING
 } from "chess.js";
 
-import AnalysedGame from "@/types/game/AnalysedGame";
+import AnalyzedGame from "@/types/game/AnalyzedGame";
 import { StateTreeNode } from "@/types/game/position/StateTreeNode";
 import { EngineLine } from "@/types/game/position/EngineLine";
 import Evaluation from "@/types/game/position/Evaluation";
@@ -24,7 +24,7 @@ export const defaultRootNode: StateTreeNode = {
     }
 };
 
-export const defaultAnalysedGame: AnalysedGame = {
+export const defaultAnalyzedGame: AnalyzedGame = {
     pgn: "*",
     initialPosition: STARTING_FEN,
     players: {

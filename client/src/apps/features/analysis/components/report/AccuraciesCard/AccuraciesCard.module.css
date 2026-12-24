@@ -5,7 +5,7 @@
     padding-bottom: 10px;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-raised);
 }
 
 .accuraciesTitle {
@@ -13,7 +13,7 @@
     text-align: center;
 
     font-size: 1.4rem;
-    color: white;
+    color: var(--color-text);
 }
 
 .accuracies {
@@ -31,11 +31,11 @@
 }
 
 .whiteAccuracy {
-    background-color: whitesmoke;
-    color: #0a0a0a;
+    background-color: var(--color-evaluation-light);
+    color: var(--color-evaluation-dark);
 }
 
 .blackAccuracy {
-    background-color: #0a0a0a;
-    color: whitesmoke;
+    background-color: var(--color-evaluation-dark);
+    color: var(--color-evaluation-light);
 }

@@ -7,6 +7,9 @@ import { defaultRootNode } from "shared/constants/utils";
 import { isMovePromotion } from "shared/lib/utils/chess";
 import useResizeObserver from "@/hooks/useResizeObserver";
 import PlayerProfile from "@/components/chess/PlayerProfile";
+import { defaultPieceTheme } from "@/constants/PieceTheme";
+import { isTactixBoard } from "@/constants/TactixBoard";
+import { customPiecesFor, usePieceTheme } from "@/lib/pieceThemes";
 import EvaluationBar from "../EvaluationBar";
 
 import { useSquares } from "./squares/useSquares";
@@ -39,6 +42,8 @@ function Board({
     onAddMove
 }: BoardProps) {
     const squares = useSquares();
+    const tactixBoard = isTactixBoard(theme);
+    const { resolvedTheme } = usePieceTheme(theme?.pieceSet ?? defaultPieceTheme);
 
     const squareRenderer = useMemo(() => (
         createSquareRenderer(node, enableClassifications)
@@ -122,7 +127,10 @@ function Board({
             <PlayerProfile profile={topProfile} />
         </div>}
 
-        <div className={styles.boardContainer} ref={boardContainerRef}>
+        <div
+            className={`${styles.boardContainer} ${tactixBoard ? styles.tactixBoard : ""}`}
+            ref={boardContainerRef}
+        >
             {evaluation && <EvaluationBar
                 evaluation={evaluation}
                 moveColour={node.state.moveColour}
@@ -147,7 +155,13 @@ function Board({
                     }}
                     onPromotionPieceSelect={onPromotionPieceSelect}
                     customSquare={squareRenderer}
+                    customPieces={customPiecesFor(resolvedTheme)}
                     customArrows={arrows}
+                    customArrowColor="var(--color-drawn-arrow)"
+                    customNotationStyle={tactixBoard
+                        ? { color: "var(--color-text-muted)" }
+                        : undefined
+                    }
                     arePiecesDraggable={piecesDraggable}
                     customLightSquareStyle={theme?.lightSquareColour
                         ? { backgroundColor: theme.lightSquareColour }
@@ -161,7 +175,7 @@ function Board({
                     showPromotionDialog={!!heldPromotion}
                     promotionToSquare={heldPromotion?.to}
                     promotionDialogVariant="vertical"
-                    boardWidth={boardWidth - (evaluation ? 40 : 0)}
+                    boardWidth={Math.max(1, boardWidth - (evaluation ? 34 : 0))}
                 />
             </SquaresContext.Provider>
         </div>

@@ -1,6 +1,7 @@
 import { Chess } from "chess.js";
 
 import { EngineLine } from "shared/types/game/position/EngineLine";
+import { assetRoot } from "@/lib/staticSite";
 import EngineVersion from "shared/constants/EngineVersion";
 import { STARTING_FEN } from "shared/constants/utils";
 
@@ -18,7 +19,7 @@ class Engine {
     private evaluating = false;
 
     constructor(version: EngineVersion) {
-        this.worker = new Worker("/engines/" + version);
+        this.worker = new Worker(assetRoot + "engines/" + version);
         this.version = version;
 
         this.worker.postMessage("uci");
@@ -30,8 +31,6 @@ class Engine {
         endCondition: (logMessage: string) => boolean,
         onLogReceived?: (logMessage: string) => void
     ): Promise<string[]> {
-        this.worker.postMessage(command);
-
         const worker = this.worker;
         const logMessages: string[] = [];
 
@@ -53,6 +52,7 @@ class Engine {
 
             this.worker.addEventListener("message", onMessageReceived);
             this.worker.addEventListener("error", rej);
+            if (command) worker.postMessage(command);
         });
     }
 
@@ -73,7 +73,8 @@ class Engine {
     }
 
     terminate() {
-        this.worker.postMessage("quit");
+        // A synchronous WASM search can keep a queued "quit" waiting.
+        this.worker.terminate();
     }
 
     setOption(option: string, value: string) {
@@ -200,11 +201,9 @@ class Engine {
     }
 
     async stopEvaluation() {
-        this.worker.postMessage("stop");
-
         if (this.evaluating) {
             await this.consumeLogs(
-                "", log => log.includes("bestmove")
+                "stop", log => log.startsWith("bestmove")
             );
         }
 

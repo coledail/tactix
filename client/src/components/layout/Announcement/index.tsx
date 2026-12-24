@@ -27,7 +27,7 @@ function Announcement({
                 icon={iconInterfaceClose}
                 iconSize="40px"
                 style={{
-                    backgroundColor: colour || "#ff3535",
+                    backgroundColor: colour || "var(--color-danger)",
                     padding: "0"
                 }}
                 onClick={() => setOpen(false)}

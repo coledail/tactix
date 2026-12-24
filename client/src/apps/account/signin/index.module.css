@@ -18,11 +18,11 @@
     width: min(400px, 100%);
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface-raised);
 }
 
 .title {
-    color: white;
+    color: var(--color-text);
     font-size: 1.2rem;
 }
 
@@ -43,19 +43,19 @@
 }
 
 .switchFlowButton {
-    border: 1px solid var(--ui-shade-6);
+    border: 1px solid var(--color-border);
     background-color: transparent;
 
     transition: background-color 0.3s ease;
 }
 
 .switchFlowButton:hover {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: var(--color-hover-faint);
 }
 
 .legalMessage {
     text-align: center;
 
-    color: gray;
+    color: var(--color-text-muted);
     font-size: 0.7rem;
 }

@@ -1,0 +1,23 @@
+.analyzeButton {
+    width: 100%;
+    margin-bottom: 4px;
+
+    background-color: var(--color-primary);
+    box-shadow: 0 4px 0 var(--color-primary-shadow);
+    font-size: 1.1rem;
+
+    transform: translateY(0px);
+
+    transition: all 0.3s ease;
+}
+
+.analyzeButton:hover {
+    filter: brightness(1.1) !important;
+}
+
+.analyzeButton:active {
+    transform: translateY(4px);
+
+    box-shadow: 0 0 0 var(--color-primary-shadow);
+    filter: brightness(0.85) !important;
+}

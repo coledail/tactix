@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import AnalysedGame from "shared/types/game/AnalysedGame";
+import AnalyzedGame from "shared/types/game/AnalyzedGame";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -24,7 +24,8 @@ function useEvaluateGame() {
         setAnalysisError
     } = useAnalysisProgressStore();
 
-    async function evaluateGame(analysisGame: AnalysedGame) {
+    async function evaluateGame(analysisGame: AnalyzedGame) {
+        setAnalysisError(undefined);
         setAnalysisStatus(AnalysisStatus.EVALUATING);
 
         const evaluator = createGameEvaluator(analysisGame, {

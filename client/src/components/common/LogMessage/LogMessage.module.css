@@ -5,7 +5,7 @@
     text-align: center;
 
     border-radius: 10px;    
-    color: white;
+    color: var(--color-text);
 }
 
 .message {

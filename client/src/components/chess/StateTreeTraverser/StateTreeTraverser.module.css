@@ -1,12 +1,12 @@
 .wrapper {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     box-sizing: border-box;
-    padding: 5px;
+    padding: 2px;
     z-index: 2;
 
-    background-color: #0f1114;
+    background-color: var(--color-background);
 }
 
 .wrapper img {
@@ -17,16 +17,11 @@
 }
 
 .wrapper img:hover {
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: var(--color-overlay-medium);
 }
 
 @media (max-width: 350px) {
     .wrapper img {
         width: 30px !important;
     }
-}
-
-.autoplayContainer {
-    display: flex;
-    align-items: center;
 }

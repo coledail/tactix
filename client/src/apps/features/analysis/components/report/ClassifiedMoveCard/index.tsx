@@ -9,7 +9,6 @@ import {
     findNodeRecursively
 } from "shared/types/game/position/StateTreeNode";
 import { Classification } from "shared/constants/Classification";
-import { getSimpleNotation } from "shared/lib/utils/chess";
 import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import {
     classificationColours,
@@ -18,22 +17,12 @@ import {
     errorClassificationIcon,
     inalterableClassifications
 } from "@analysis/constants/classifications";
-import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import LogMessage from "@/components/common/LogMessage";
 import playBoardSound from "@/lib/boardSounds";
 
 import * as styles from "./ClassifiedMoveCard.module.css";
-
-function getPlayedMove(currentNode: StateTreeNode) {
-    if (!currentNode.parent) return;
-    if (!currentNode.state.move) return;
-
-    const previousBoard = new Chess(currentNode.parent.state.fen);
-
-    return previousBoard.move(currentNode.state.move.san);
-}
 
 function getTopAlternativeMove(currentNode: StateTreeNode) {
     if (!currentNode.parent) return;
@@ -55,8 +44,6 @@ function getTopAlternativeMove(currentNode: StateTreeNode) {
 
 function ClassifiedMoveCard() {
     const { t } = useTranslation(["common", "analysis"]);
-
-    const { settings } = useSettingsStore();
 
     const {
         currentStateTreeNode: node,
@@ -81,12 +68,8 @@ function ClassifiedMoveCard() {
         true
     )?.state.opening;
 
-    const playedMove = getPlayedMove(node);
     const playedMoveMessage = (
-        (settings.analysis.simpleNotation && playedMove
-            ? getSimpleNotation(playedMove)
-            : node.state.move?.san
-        )
+        node.state.move?.san
         + " "
         + t(
             "classifiedMoveCard.classifications."
@@ -131,7 +114,7 @@ function ClassifiedMoveCard() {
                             ? classificationColours[node.state.classification]
                             : (realtimeClassifyError
                                 ? classificationColours[Classification.BLUNDER]
-                                : "white"
+                                : "var(--color-text)"
                             )
                     }}
                 >
@@ -143,6 +126,17 @@ function ClassifiedMoveCard() {
                     }
                 </span>
             </div>
+
+            {node.state.classification == Classification.TRICKY
+                && node.state.trickyDetails?.motif
+                && <span style={{ color: "var(--color-text)", fontSize: "0.9rem" }}>
+                    {t("classifiedMoveCard." + node.state.trickyDetails.motif, {
+                        ns: "analysis",
+                        followUp: node.state.trickyDetails.followUp,
+                        defense: node.state.trickyDetails.bestDefense
+                    })}
+                </span>
+            }
 
             {realtimeClassifyError
                 && <LogMessage style={{ marginTop: "5px" }}>
@@ -163,10 +157,7 @@ function ClassifiedMoveCard() {
                         className={styles.bestAlternativeMove}
                         onClick={playTopAlternative}
                     >
-                        {settings.analysis.simpleNotation
-                            ? getSimpleNotation(topAlternativeMove)
-                            : topAlternativeMove.san
-                        }
+                        {topAlternativeMove.san}
                     </span>
                 </span>
             }

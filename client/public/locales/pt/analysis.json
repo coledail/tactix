@@ -25,13 +25,6 @@
             "hide": "Ocultar Classificações",
             "brilliant": "Brilhante",
             "theory": "Livro"
-        },
-        "other": {
-            "title": "Outros",
-            "simpleNotation": "Notação simples de movimentos",
-            "descriptions": {
-                "simpleNotation": "Mostra descrições simples dos movimentos de xadrez ao invés da notação padrão. Exemplo Kxf4 -> Rei em e3 captura f4"
-            }
         }
     },
     "gameSelector": {
@@ -42,8 +35,10 @@
             "chessCom": "Nome de usuário Chess.com...",
             "lichess": "Nome de usuário Lichess..."
         },
-        "searchGamesButton": "Pesquisar Jogos",
+        "chooseGameButton": "Escolher jogo",
         "uploadPGNButton": "Carregar arquivo PGN",
+        "selectedGame": "Jogo selecionado: {{white}} vs {{black}}",
+        "unknownPlayer": "Jogador desconhecido",
         "statusMessages": {
             "fetchingLatest": "Carregando o jogo mais recente..."
         },
@@ -61,7 +56,10 @@
         "unknownError": "Erro desconhecido enquanto procurava jogos.",
         "selectedToast": "Jogo selecionado!"
     },
-    "analyseButton": "Analisar",
+    "analyzeButton": "Analisar",
+    "analyzeGameButton": "Analisar jogo",
+    "analyzeLatestGameButton": "Analisar jogo mais recente",
+    "analyzeSelectedGameButton": "Analisar jogo selecionado",
     "analysisError": "A análise falhou; seu dispositivo ou navegador pode estar desatualizado.",
     "stateTreeEditor": {
         "moveContextMenu": {
@@ -73,8 +71,6 @@
     "stateTreeTraverser": {
         "beginning": "Ir para o início",
         "back": "Último movimento",
-        "play": "Reproduzir",
-        "pause": "Pausar",
         "next": "Próximo lance",
         "end": "Ir para o fim"
     },
@@ -108,8 +104,7 @@
             "mistake": "é um erro",
             "blunder": "é uma gafe",
             "forced": " é forçado",
-            "theory": "é um lance de livro",
-            "risky": "é uma ideia arriscada"
+            "theory": "é um lance de livro"
         },
         "alternative": "O melhor lance era"
     }
