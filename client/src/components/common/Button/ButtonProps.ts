@@ -8,6 +8,7 @@ interface ButtonProps {
     iconSize?: string;
     highlighted?: boolean;
     tooltipId?: string;
+    tooltipContent?: string;
     disabled?: boolean;
     onClick?: MouseEventHandler<HTMLButtonElement>;
 }

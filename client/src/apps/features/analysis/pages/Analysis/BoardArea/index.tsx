@@ -1,7 +1,7 @@
 import React from "react";
 import { Move } from "chess.js";
 
-import { addChildMove } from "shared/types/game/position/StateTreeNode";
+import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
@@ -42,12 +42,9 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
             setActiveTab(AnalysisTab.ANALYSIS);
         }
 
-        setCurrentStateTreeNode(prev => {
-            const createdNode = addChildMove(prev, move.san);
-            playBoardSound(createdNode);
-
-            return createdNode;
-        });
+        const createdNode = addAnalysisMove(currentStateTreeNode, move.san);
+        setCurrentStateTreeNode(createdNode);
+        playBoardSound(createdNode);
 
         dispatchCurrentNodeUpdate();
 
@@ -58,10 +55,11 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         className={styles.board}
         style={{
             "--available-height": availableHeight ? `${availableHeight}px` : "100dvh",
-            "--profile-height": `${44 * (Number(!!analysisGame.players.white) + Number(!!analysisGame.players.black))}px`,
+            "--profile-count": Number(!!analysisGame.players.white) + Number(!!analysisGame.players.black),
             "--evaluation-width": evaluation ? "34px" : "0px"
         } as React.CSSProperties}
         profileClassName={styles.boardProfile}
+        profileStyle={{ borderRadius: "var(--analysis-row-radius)" }}
         whiteProfile={analysisGame.players.white}
         blackProfile={analysisGame.players.black}
         theme={{

@@ -13,17 +13,17 @@ import displayToast from "@/lib/toast";
 import GameListingProps from "./GameListingProps";
 import * as styles from "./GameListing.module.css";
 
-import iconTimeControlsBullet from "@assets/img/timeControls/bullet.png";
-import iconTimeControlsBlitz from "@assets/img/timeControls/blitz.png";
-import iconTimeControlsRapid from "@assets/img/timeControls/rapid.png";
+import iconTimeControlsBullet from "@assets/img/timeControls/bullet.svg";
+import iconTimeControlsBlitz from "@assets/img/timeControls/blitz.svg";
+import iconTimeControlsRapid from "@assets/img/timeControls/rapid.svg";
 import iconTimeControlsClassical from "@assets/img/timeControls/classical.svg";
-import iconTimeControlsCorrespondence from "@assets/img/timeControls/correspondence.png";
-import iconGameResultsDraw from "@assets/img/gameResults/draw.png";
-import iconGameResultsUnopinionatedWin from "@assets/img/gameResults/unopinionated_win.png";
-import iconGameResultsUnopinionatedLose from "@assets/img/gameResults/unopinionated_lose.png";
-import iconGameResultsOpinionatedWin from "@assets/img/gameResults/opinionated_win.png";
-import iconGameResultsOpinionatedLose from "@assets/img/gameResults/opinionated_lose.png";
-import iconGameResultsUnknown from "@assets/img/gameResults/unknown.png";
+import iconTimeControlsCorrespondence from "@assets/img/timeControls/correspondence.svg";
+import iconGameResultsDraw from "@assets/img/gameResults/draw.svg";
+import iconGameResultsUnopinionatedWin from "@assets/img/gameResults/unopinionated_win.svg";
+import iconGameResultsUnopinionatedLose from "@assets/img/gameResults/unopinionated_lose.svg";
+import iconGameResultsOpinionatedWin from "@assets/img/gameResults/opinionated_win.svg";
+import iconGameResultsOpinionatedLose from "@assets/img/gameResults/opinionated_lose.svg";
+import iconGameResultsUnknown from "@assets/img/gameResults/unknown.svg";
 import iconInterfaceCopy from "@assets/img/interface/copy.svg";
 
 const timeControlIcons = {
@@ -117,6 +117,7 @@ function GameListing<T extends GameListingMetadata>({
                 className={styles.timeControlIcon}
                 src={timeControlIcons[game.timeControl]}
                 title={game.timeControl}
+                alt={game.timeControl}
             />
         </div>}
 
@@ -169,6 +170,7 @@ function GameListing<T extends GameListingMetadata>({
                     + gameResultTooltipCodes[displayResult]
                 )}
                 style={{ width: "100%" }}
+                alt=""
             />
         </div>}
 

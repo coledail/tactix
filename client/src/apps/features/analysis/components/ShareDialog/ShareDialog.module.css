@@ -7,6 +7,7 @@
     color: var(--color-text);
 
     overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 .title {

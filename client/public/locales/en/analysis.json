@@ -1,5 +1,4 @@
 {
-    "title": "Game Analysis",
     "optionsToolbar": {
         "flipBoard": "Flip Board",
         "share": "Share Game",
@@ -11,6 +10,11 @@
             "title": "Board appearance"
         },
         "engine": {
+            "workers": "Workers",
+            "workersAuto": "Auto ({{count}})",
+            "workersLimit": "Recommended maximum: {{recommended}} of {{maximum}}",
+            "workersDescription": "Parallel Stockfish instances for full-game analysis. Changes apply to the next analysis.",
+            "workersWarning": "Exceeding the recommended maximum may reduce responsiveness and increase memory usage.",
             "descriptions": {
                 "version": "Use Stockfish 19 Lite for everyday analysis or Stockfish 19 Full for a more thorough review. Full takes longer and uses more memory. Stockfish 17 Lite is also available.",
                 "depth": "The number of moves that the engine looks ahead when analyzing moves.",
@@ -107,7 +111,19 @@
     "accuraciesCard": {
         "title": "Accuracies"
     },
-    "brilliantInfo": "The only winning move on a high-depth modern engine, and one that a low-depth older engine doesn't see. Unlike Chess.com, a sacrifice is not required.",
+    "classificationDescriptions": {
+        "brilliant": "The only winning move found by a modern engine but missed by a shallow, older engine. No sacrifice is required.",
+        "critical": "A crucial best move that preserves the position when alternatives are significantly worse.",
+        "best": "A top engine move or an alternative with virtually no loss in evaluation.",
+        "excellent": "A strong move that gives up very little compared with the best move.",
+        "okay": "A reasonable move that gives up a small amount of the position's potential.",
+        "tricky": "A move other than the engine's first choice that creates a threat requiring precise defense.",
+        "inaccuracy": "A suboptimal move that noticeably worsens the position.",
+        "mistake": "A poor move that significantly reduces the chances of a good result.",
+        "blunder": "A major error that severely worsens the position.",
+        "theory": "A move that follows a recognized opening line.",
+        "forced": "The only legal move in the position."
+    },
     "classifiedMoveCard": {
         "fork": "This fork puts two targets under pressure. Best defense: {{defense}}.",
         "forkThreat": "This threatens a knight fork with {{followUp}}. The best defense is {{defense}}.",
@@ -117,18 +133,18 @@
         "insufficientLines": "Make sure the previous move is fully evaluated for a classification.",
         "classifications": {
             "brilliant": "is brilliant",
-            "critical": "is the only good move",
-            "best": "is the best move",
+            "critical": "is critical",
+            "best": "is best",
             "excellent": "is excellent",
-            "okay": "is an okay move",
+            "okay": "is okay",
             "tricky": "is tricky",
-            "inaccuracy": "is an inaccuracy",
+            "inaccuracy": "is inaccurate",
             "mistake": "is a mistake",
             "blunder": "is a blunder",
             "forced": "is forced",
             "theory": "is theory"
         },
-        "alternative": "The best move was"
+        "alternative": "Best:"
     },
     "classifications": {
         "brilliant": "Brilliant",

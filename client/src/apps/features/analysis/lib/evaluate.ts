@@ -74,19 +74,19 @@ function createGameEvaluator(
                         ? options.engineTimeLimit * 1000
                         : undefined,
                     onEngineLine: line => {
+                        if (controller.signal.aborted) return;
                         // Depth 0 is given for states with no legal moves
                         const localProgress = line.depth == 0
                             ? 1 : line.depth / options.engineDepth;
                         
                         // Progress value will already exist for cutoff node
-                        progresses[currentStateTreeNodeIndex] = Math.max(
-                            progresses[currentStateTreeNodeIndex] || 0,
-                            localProgress
-                        );
-
-                        options.onProgress?.(getProgress());
+                        if (localProgress > (progresses[currentStateTreeNodeIndex] || 0)) {
+                            progresses[currentStateTreeNodeIndex] = localProgress;
+                            options.onProgress?.(getProgress());
+                        }
                     }
                 }).then(lines => {
+                    if (controller.signal.aborted) return;
                     progresses[currentStateTreeNodeIndex] = 1;
 
                     currentStateTreeNode.state.engineLines = [
@@ -94,6 +94,7 @@ function createGameEvaluator(
                         ...lines
                     ];
 
+                    options.onProgress?.(getProgress());
                     evaluateNextPosition(engine);
                 }).catch(rej);
 

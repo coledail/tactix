@@ -116,6 +116,10 @@ function DropdownSetting<Option extends BaseDropdownOption>(
                 left: getMenuOffset(),
                 ...props.menuStyle
             }),
+            menuList: baseStyles => ({
+                ...baseStyles,
+                scrollbarGutter: "stable"
+            }),
             option: (baseStyles, state) => ({
                 ...baseStyles,
                 ...defaultStyles.option,

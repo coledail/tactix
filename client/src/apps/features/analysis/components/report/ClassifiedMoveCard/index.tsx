@@ -5,9 +5,9 @@ import { Chess } from "chess.js";
 
 import {
     StateTreeNode,
-    addChildMove,
     findNodeRecursively
 } from "shared/types/game/position/StateTreeNode";
+import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import { Classification } from "shared/constants/Classification";
 import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import {
@@ -84,7 +84,7 @@ function ClassifiedMoveCard() {
         if (!node.parent) return;
         if (!topAlternativeMove) return;
 
-        const createdNode = addChildMove(node.parent, topAlternativeMove.san);
+        const createdNode = addAnalysisMove(node.parent, topAlternativeMove.san);
 
         setCurrentStateTreeNode(createdNode);
         playBoardSound(createdNode);
@@ -125,6 +125,24 @@ function ClassifiedMoveCard() {
                         )
                     }
                 </span>
+
+                {topAlternativeMove
+                    && node.state.classification
+                    && topAlternativeMove.san != node.state.move?.san
+                    && !inalterableClassifications.includes(node.state.classification)
+                    && <div className={styles.bestAlternativeComment}>
+                        <span>
+                            {t("classifiedMoveCard.alternative", { ns: "analysis" })}
+                        </span>
+
+                        <span
+                            className={styles.bestAlternativeMove}
+                            onClick={playTopAlternative}
+                        >
+                            {topAlternativeMove.san}
+                        </span>
+                    </div>
+                }
             </div>
 
             {node.state.classification == Classification.TRICKY
@@ -142,24 +160,6 @@ function ClassifiedMoveCard() {
                 && <LogMessage style={{ marginTop: "5px" }}>
                     {t(realtimeClassifyError, { ns: "analysis" })}
                 </LogMessage>
-            }
-
-            {topAlternativeMove
-                && node.state.classification
-                && topAlternativeMove.san != node.state.move?.san
-                && !inalterableClassifications.includes(node.state.classification)
-                && <span className={styles.bestAlternativeComment}>
-                    <span>
-                        {t("classifiedMoveCard.alternative", { ns: "analysis" })}
-                    </span>
-
-                    <span
-                        className={styles.bestAlternativeMove}
-                        onClick={playTopAlternative}
-                    >
-                        {topAlternativeMove.san}
-                    </span>
-                </span>
             }
         </div>
 

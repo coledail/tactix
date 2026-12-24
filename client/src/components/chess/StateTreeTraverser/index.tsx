@@ -11,7 +11,7 @@ import StateTreeTraverserProps from "./StateTreeTraverserProps";
 import * as styles from "./StateTreeTraverser.module.css";
 
 import iconInterfaceStart from "@assets/img/interface/start.svg";
-import iconInterfaceBack from "@assets/img/interface/back.svg";
+import iconInterfaceBack from "@assets/img/interface/previous.svg";
 import iconInterfaceNext from "@assets/img/interface/next.svg";
 import iconInterfaceEnd from "@assets/img/interface/end.svg";
 
@@ -67,33 +67,23 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
     useHotkeys("right", traverseForwards, hotkeyConfig);
 
     return <div className={`${styles.wrapper} ${className}`} style={style}>
-        <img
-            src={iconInterfaceStart}
-            width={50}
-            onClick={traverseToBeginning}
-            title={t("stateTreeTraverser.beginning")}
-        />
-
-        <img
-            src={iconInterfaceBack}
-            width={50}
-            onClick={traverseBackwards}
-            title={t("stateTreeTraverser.back")}
-        />
-
-        <img
-            src={iconInterfaceNext}
-            width={50}
-            onClick={traverseForwards}
-            title={t("stateTreeTraverser.next")}
-        />
-
-        <img
-            src={iconInterfaceEnd}
-            width={50}
-            onClick={traverseToEnd}
-            title={t("stateTreeTraverser.end")}
-        />
+        {[
+            { icon: iconInterfaceStart, label: t("stateTreeTraverser.beginning"), onClick: traverseToBeginning },
+            { icon: iconInterfaceBack, label: t("stateTreeTraverser.back"), onClick: traverseBackwards },
+            { icon: iconInterfaceNext, label: t("stateTreeTraverser.next"), onClick: traverseForwards },
+            { icon: iconInterfaceEnd, label: t("stateTreeTraverser.end"), onClick: traverseToEnd }
+        ].map(({ icon, label, onClick }) => <button
+            key={icon}
+            type="button"
+            className={styles.moveButton}
+            onClick={onClick}
+            aria-label={label}
+            data-tooltip-id="analysis-controls"
+            data-tooltip-content={label}
+            data-tooltip-place="top"
+        >
+            <img src={icon} width={26} alt="" />
+        </button>)}
     </div>;
 }
 

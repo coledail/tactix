@@ -6,7 +6,6 @@
     color: var(--color-text);
 
     cursor: pointer;
-    transition: background-color 0.3s;
 }
 
 .wrapper:hover {

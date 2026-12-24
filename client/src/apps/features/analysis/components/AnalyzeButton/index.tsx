@@ -19,7 +19,7 @@ function AnalyzeButton({
         className={styles.analyzeButton}
         style={style}
         icon={iconAnalysis}
-        iconSize="30px"
+        iconSize="26px"
         onClick={onClick}
     >
         {t(labelKey)}

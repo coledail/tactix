@@ -1,8 +1,12 @@
 {
-    "title": "Relatório da Partida",
     "settings": {
         "title": "Configurações de análise",
         "engine": {
+            "workers": "Processos de análise",
+            "workersAuto": "Auto ({{count}})",
+            "workersLimit": "Máximo recomendado: {{recommended}} de {{maximum}}",
+            "workersDescription": "Instâncias paralelas do Stockfish para analisar partidas completas. As alterações valem para a próxima análise.",
+            "workersWarning": "Ultrapassar o máximo recomendado pode reduzir a capacidade de resposta e aumentar o uso de memória.",
             "descriptions": {
                 "version": "O motor de xadrez que vai analisar os seus movimentos.",
                 "depth": "O número de movimentos que o motor olhará no futuro quando analisa os movimentos.",
@@ -101,6 +105,6 @@
             "forced": " é forçado",
             "theory": "é um lance de livro"
         },
-        "alternative": "O melhor lance era"
+        "alternative": "Melhor:"
     }
 }

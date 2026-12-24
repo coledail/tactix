@@ -19,7 +19,7 @@
 }
 
 .card button:disabled { opacity: 0.5; }
-.moves { margin: 12px 0; max-height: 240px; overflow: auto; }
+.moves { margin: 12px 0; max-height: 240px; overflow: auto; scrollbar-gutter: stable; }
 .moves > div {
     display: grid;
     grid-template-columns: minmax(82px, 1fr) 108px 1fr;

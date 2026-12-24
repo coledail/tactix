@@ -74,6 +74,8 @@
     /* Third-party control themes */
     --rt-color-dark: var(--color-surface-raised) !important;
     --rt-color-white: var(--color-text) !important;
+    --rt-opacity: 1 !important;
+    --rt-transition-show-delay: 0.08s !important;
     --toastify-color-dark: var(--color-surface-raised);
     --toastify-text-color-dark: var(--color-text);
     --toastify-color-info: var(--color-link);
@@ -121,14 +123,28 @@ input::placeholder, textarea::placeholder {
     opacity: 1;
 }
 
+/* Use a thin native scrollbar with a transparent track. */
 * {
-    scrollbar-color: var(--color-border-strong) var(--color-surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Use thumb pseudo-elements where supported for precise sizing and hover. */
+@supports selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
 }
 
 ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-    background-color: var(--color-surface);
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -141,5 +157,16 @@ input::placeholder, textarea::placeholder {
 }
 
 ::-webkit-scrollbar-corner {
-    background-color: var(--color-surface);
+    background-color: transparent;
+}
+
+textarea {
+    scrollbar-gutter: stable;
+}
+
+/* The page itself can scroll on mobile, including when a dialog opens. */
+@media (max-width: 900px) {
+    html {
+        scrollbar-gutter: stable;
+    }
 }

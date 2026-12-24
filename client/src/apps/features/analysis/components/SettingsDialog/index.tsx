@@ -11,7 +11,7 @@ import BoardAndPieces from "@/components/settings/BoardAndPieces";
 import SettingsDialogProps from "./SettingsDialogProps";
 import * as styles from "./SettingsDialog.module.css";
 
-import iconIconsEngine from "@assets/img/icons/engine.png";
+import iconIconsEngine from "@assets/img/icons/engine.svg";
 
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t } = useTranslation("analysis");

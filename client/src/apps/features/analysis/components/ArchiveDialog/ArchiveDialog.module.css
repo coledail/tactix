@@ -2,6 +2,7 @@
     width: min(680px, 94vw);
     max-height: 88dvh;
     overflow: auto;
+    scrollbar-gutter: stable;
     padding: 24px;
     color: var(--color-text);
 }

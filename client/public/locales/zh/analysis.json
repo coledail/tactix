@@ -1,8 +1,12 @@
 {
-    "title": "棋局报告",
     "settings": {
         "title": "复盘分析设置",
         "engine": {
+            "workers": "分析工作线程",
+            "workersAuto": "自动（{{count}}）",
+            "workersLimit": "建议上限：{{recommended}} / {{maximum}}",
+            "workersDescription": "用于整局分析的并行 Stockfish 实例。更改将在下次分析时生效。",
+            "workersWarning": "超过建议上限可能降低界面响应速度并增加内存占用。",
             "descriptions": {
                 "version": "将会复盘分析您的着法的国际象棋引擎。",
                 "depth": "引擎复盘分析时推演的着法数。",
@@ -109,7 +113,7 @@
             "forced": "别无选择",
             "theory": "是理论着法"
         },
-        "alternative": "最佳着法是"
+        "alternative": "最佳："
     },
     "classifications": {
         "brilliant": "精彩",

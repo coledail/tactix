@@ -1,25 +1,29 @@
 .board {
+    --profile-space: calc(var(--profile-count) * (var(--analysis-row-height) + var(--analysis-panel-inset)));
+
     flex: 0 1 auto;
-    width: min(100%, calc(var(--available-height) - var(--profile-height) + var(--evaluation-width)));
+    width: min(100%, calc(var(--available-height) - var(--profile-space) + var(--evaluation-width)));
     min-width: 0;
     height: 100%;
+    box-sizing: border-box;
+    padding: var(--analysis-panel-inset);
+    gap: var(--analysis-panel-inset);
+    border-radius: var(--analysis-panel-radius);
+    background-color: var(--color-surface);
 }
 
-.boardProfile {
+.board .boardProfile {
     width: 100%;
+    height: var(--analysis-row-height);
+    min-height: var(--analysis-row-height);
+    flex-shrink: 0;
     justify-content: flex-start;
     padding-left: 16px;
 }
 
 @media (max-width: 900px) {
     .board {
-        width: min(100%, calc(100dvh - var(--profile-height) - 70px + var(--evaluation-width)));
+        width: min(100%, calc(100dvh - var(--profile-space) - 70px + var(--evaluation-width)));
         height: auto;
-    }
-}
-
-@media (max-width: 500px) {
-    .boardProfile {
-        border-radius: 0 !important;
     }
 }

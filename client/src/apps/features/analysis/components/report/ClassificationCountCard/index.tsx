@@ -1,10 +1,10 @@
 import React from "react";
+import arrowUpRight from "@assets/img/interface/arrow_up_right.svg";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
 import { sumBy } from "lodash-es";
 
 import { Classification } from "shared/constants/Classification";
-import { classicalDepth } from "shared/lib/reporter/classification/brilliant";
 import PieceColour from "shared/constants/PieceColour";
 import {
     StateTreeNode,
@@ -24,18 +24,17 @@ const excludedClassifications = [
     Classification.FORCED
 ];
 
+const jumpClassifications = [
+    Classification.BRILLIANT,
+    Classification.CRITICAL,
+    Classification.TRICKY
+];
+
 function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps) {
     const { t } = useTranslation("analysis");
 
-    const { currentStateTreeNode, setCurrentStateTreeNode } = useAnalysisBoardStore();
+    const setCurrentStateTreeNode = useAnalysisBoardStore(state => state.setCurrentStateTreeNode);
     const nodeChain = getNodeChain(analysisGame.stateTree);
-
-    function nextTricky() {
-        const index = nodeChain.indexOf(currentStateTreeNode);
-        const ordered = nodeChain.slice(index + 1).concat(nodeChain.slice(0, index + 1));
-        const target = ordered.find(node => node.state.classification == Classification.TRICKY);
-        if (target) setCurrentStateTreeNode(target);
-    }
 
     function getClassificationCount(
         chain: StateTreeNode[],
@@ -66,48 +65,56 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
 
             <tbody>{Object.values(Classification)
                 .filter(classif => !excludedClassifications.includes(classif))
-                .map(classif => (
-                    <tr key={classif} style={{ color: classificationColours[classif] }}>
-                        <td className={styles.classificationNameCell}>
-                            {classif == Classification.TRICKY && nodeChain.some(
-                                node => node.state.classification == Classification.TRICKY
-                            ) ? <button type="button" className={styles.jump} onClick={nextTricky}>
-                                {t(classificationNames[classif])} ↗
-                            </button> : t(classificationNames[classif])}
-                            {classif == Classification.BRILLIANT && <button
-                                type="button"
-                                className={styles.info}
-                                data-tooltip-id="brilliant-info"
-                                aria-label={t("brilliantInfo", { depth: classicalDepth })}
-                            >i</button>}
-                        </td>
-    
-                        <td className={styles.classificationCountCell}>
-                            {getClassificationCount(
-                                nodeChain, PieceColour.WHITE, classif
-                            )}
-                        </td>
-    
-                        <td>
-                            <img
-                                src={classificationImages[classif]}
-                                width={25}
-                                height={25}
-                            />
-                        </td>
-    
-                        <td className={styles.classificationCountCell}>
-                            {getClassificationCount(
-                                nodeChain, PieceColour.BLACK, classif
-                            )}
-                        </td>
-                    </tr>
-                ))
+                .map(classif => {
+                    const target = jumpClassifications.includes(classif)
+                        ? nodeChain.find(node => node.state.classification == classif)
+                        : undefined;
+
+                    return (
+                        <tr key={classif} style={{ color: classificationColours[classif] }}>
+                            <td className={styles.classificationNameCell}>
+                                {target ? <button
+                                    type="button"
+                                    className={styles.jump}
+                                    onClick={() => setCurrentStateTreeNode(target)}
+                                    data-tooltip-id="classification-info"
+                                    data-tooltip-content={t(`classificationDescriptions.${classif}`)}
+                                >
+                                    {t(classificationNames[classif])} <img src={arrowUpRight} width={14} height={14} alt="" style={{ verticalAlign: "middle" }}/>
+                                </button> : <span
+                                    className={styles.classificationLabel}
+                                    tabIndex={0}
+                                    data-tooltip-id="classification-info"
+                                    data-tooltip-content={t(`classificationDescriptions.${classif}`)}
+                                >{t(classificationNames[classif])}</span>}
+                            </td>
+
+                            <td className={styles.classificationCountCell}>
+                                {getClassificationCount(
+                                    nodeChain, PieceColour.WHITE, classif
+                                )}
+                            </td>
+
+                            <td>
+                                <img
+                                    src={classificationImages[classif]}
+                                    width={25}
+                                    height={25}
+                                />
+                            </td>
+
+                            <td className={styles.classificationCountCell}>
+                                {getClassificationCount(
+                                    nodeChain, PieceColour.BLACK, classif
+                                )}
+                            </td>
+                        </tr>
+                    );
+                })
             }</tbody>
         </table>
         <Tooltip
-            id="brilliant-info"
-            content={t("brilliantInfo", { depth: classicalDepth })}
+            id="classification-info"
             className={styles.infoTooltip}
             positionStrategy="fixed"
             openEvents={{ mouseenter: true, focus: true, click: true }}

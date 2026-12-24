@@ -20,20 +20,28 @@
 }
 
 .classification > img {
+    flex-shrink: 0;
     width: 30px;
     height: 30px;
 }
 
 .classificationName {
+    min-width: 0;
     font-size: 1.4rem;
+    overflow-wrap: anywhere;
 }
 
 .bestAlternativeComment {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 2px;
+    margin-left: auto;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    white-space: nowrap;
 
-    color: var(--color-success-text);
+    color: var(--color-accent);
 }
 
 .bestAlternativeMove {

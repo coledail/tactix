@@ -6,7 +6,7 @@ import Button from "../../common/Button";
 import MonthSelectorProps from "./MonthSelectorProps";
 import * as styles from "./MonthSelector.module.css";
 
-import iconInterfaceBack from "@assets/img/interface/back.svg";
+import iconInterfaceBack from "@assets/img/interface/previous.svg";
 import iconInterfaceNext from "@assets/img/interface/next.svg";
 
 function MonthSelector({ 

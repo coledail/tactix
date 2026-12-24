@@ -11,6 +11,7 @@ function Button({
     iconSize,
     highlighted,
     tooltipId,
+    tooltipContent,
     disabled,
     onClick
 }: ButtonProps) {
@@ -26,6 +27,8 @@ function Button({
         disabled={disabled}
         onClick={onClick}
         data-tooltip-id={tooltipId}
+        data-tooltip-content={tooltipContent}
+        aria-label={tooltipContent}
     >
         {icon && <img
             src={icon}

@@ -1,8 +1,14 @@
 {
-    "title": "गेम की रिपोर्ट",
     "settings": {
         "title": "विश्लेषण सेटिंग्स",
-        "engine": "इंजन"
+        "engine": {
+            "title": "इंजन",
+            "workers": "विश्लेषण वर्कर",
+            "workersAuto": "स्वचालित ({{count}})",
+            "workersLimit": "अनुशंसित अधिकतम: {{maximum}} में से {{recommended}}",
+            "workersDescription": "पूरे खेल के विश्लेषण के लिए समानांतर Stockfish इंस्टेंस। बदलाव अगले विश्लेषण पर लागू होंगे।",
+            "workersWarning": "अनुशंसित अधिकतम से अधिक वर्कर ऐप की प्रतिक्रिया धीमी कर सकते हैं और मेमोरी का उपयोग बढ़ा सकते हैं।"
+        }
     },
     "gameSelector": {
         "sourceLabel": "गेम लोड करें यहाँ से",
@@ -61,6 +67,7 @@
         "title": "सटीकताएँ"
     },
     "classifiedMoveCard": {
+        "alternative": "सर्वश्रेष्ठ:",
         "unknownError": "क्लासिफिकेशन को लोड नहीं किया जा सका",
         "insufficientLines": "यह सुनिश्चित करें कि पिछले चाल का पूरी तरह से वर्गीकरण के लिए मूल्यांकन किया गया है।",
         "classifications": {

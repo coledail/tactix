@@ -26,6 +26,7 @@ const settingsSchema = z.object({
             timeLimit: z.number().min(0.01),
             lines: z.number().min(1).max(5),
             threads: z.number().min(1).max(64),
+            workers: z.number().int().min(1).nullable(),
             suggestionArrows: z.enum(EngineArrowType)
         }),
         classifications: z.object({
@@ -61,6 +62,7 @@ export const defaultSettings: Settings = {
             timeLimitEnabled: false,
             timeLimit: 1,
             threads: 4,
+            workers: null,
             suggestionArrows: EngineArrowType.TOP_CONTINUATION
         },
         classifications: {
@@ -108,6 +110,9 @@ function fetchSettings() {
             merged.themes.board = { ...tactixBoardColours };
         }
         const engine = merged.analysis.engine;
+        // Null means automatic. Old thread preferences are not worker overrides.
+        const workers = settingsSchema.shape.analysis.shape.engine.shape.workers.safeParse(engine.workers);
+        engine.workers = workers.success ? workers.data : null;
 
         // The store persisted the old default even when only an unrelated option changed.
         const previous = stored.engineDefaultsVersion ?? 0;

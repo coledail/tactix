@@ -1,7 +1,13 @@
 {
-    "title": "Informe de la Partida",
     "settings": {
-        "title": "Configuración de Análisis"
+        "title": "Configuración de Análisis",
+        "engine": {
+            "workers": "Procesos de análisis",
+            "workersAuto": "Auto ({{count}})",
+            "workersLimit": "Máximo recomendado: {{recommended}} de {{maximum}}",
+            "workersDescription": "Instancias de Stockfish en paralelo para analizar partidas completas. Los cambios se aplican al próximo análisis.",
+            "workersWarning": "Superar el máximo recomendado puede reducir la capacidad de respuesta y aumentar el uso de memoria."
+        }
     },
     "gameSelector": {
         "sourceLabel": "Cargar partida desde",
@@ -72,6 +78,7 @@
             "blunder": " es un error grave",
             "forced": " es forzado",
             "theory": "es teórica"
-        }
+        },
+        "alternative": "Mejor:"
     }
 }

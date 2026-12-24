@@ -63,6 +63,13 @@
     resize: none;
 }
 
+.gameSourceSelector:focus,
+.selectorField:focus {
+    /* Keep the focus ring inside the controls in the clipped analysis panel. */
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+}
+
 .expandedSelectorField {
     flex: 1 1 0;
     min-height: 100px;

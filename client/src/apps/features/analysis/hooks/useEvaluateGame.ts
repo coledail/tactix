@@ -7,6 +7,11 @@ import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import createGameEvaluator from "../lib/evaluate";
+import {
+    createAnalysisPublisher,
+    getAnalysisWorkerCount,
+    progressUpdateInterval
+} from "@analysis/lib/analysisResponsiveness";
 
 function useEvaluateGame() {
     const { t } = useTranslation("analysis");
@@ -28,27 +33,41 @@ function useEvaluateGame() {
     async function evaluateGame(analysisGame: AnalyzedGame) {
         useAnalysisGameStore.getState().setAnalysisSettings(structuredClone(useSettingsStore.getState().settings.analysis));
         setAnalysisError(undefined);
+        setEvaluationProgress(0);
         setAnalysisStatus(AnalysisStatus.EVALUATING);
+
+        let lastDisplayedLines = useAnalysisBoardStore.getState().currentStateTreeNode.state.engineLines;
+        const progressPublisher = createAnalysisPublisher<number>(progressUpdateInterval, progress => {
+            if (useAnalysisProgressStore.getState().evaluationProgress !== progress)
+                setEvaluationProgress(progress);
+            const lines = useAnalysisBoardStore.getState().currentStateTreeNode.state.engineLines;
+            // The board only needs a refresh if its current data changed.
+            if (lines !== lastDisplayedLines) {
+                lastDisplayedLines = lines;
+                dispatchCurrentNodeUpdate();
+            }
+        });
 
         const evaluator = createGameEvaluator(analysisGame, {
             engineVersion: settings.version,
             engineDepth: settings.depth,
             engineTimeLimit: settings.timeLimitEnabled
                 ? settings.timeLimit : undefined,
-            maxEngineCount: 4,
+            maxEngineCount: getAnalysisWorkerCount(navigator.hardwareConcurrency, settings.workers),
             engineConfig: engine => engine.setLineCount(settings.lines),
-            onProgress: progress => {
-                setEvaluationProgress(progress);
-                dispatchCurrentNodeUpdate();
-            }
+            onProgress: progress => progressPublisher.push(progress)
         });
 
+        evaluator.controller.signal.addEventListener("abort", progressPublisher.cancel, { once: true });
         evaluator.evaluate()
-            .then(() => setAnalysisStatus(
-                AnalysisStatus.CLASSIFYING
-            ))
+            .then(() => {
+                if (evaluator.controller.signal.aborted) return;
+                progressPublisher.flush(1);
+                setAnalysisStatus(AnalysisStatus.CLASSIFYING);
+            })
             .catch(err => {
-                if (err == "abort") return;
+                progressPublisher.cancel();
+                if (err == "abort" || evaluator.controller.signal.aborted) return;
 
                 console.error(err);
                 setAnalysisError(t("analysisError"));

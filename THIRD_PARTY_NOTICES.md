@@ -39,9 +39,14 @@ See `client/public/img/pieces/merida/README.txt`.
 Third-party code and assets retain their own applicable license and copyright notices.
 Package dependencies and exact versions are recorded in package-lock.json.
 
+## Interface icons
+
+Tactix's rounded-outline interface, time-control, and game-result SVGs are
+locally drawn assets; no external icon package is bundled.
+
 ## Other bundled dependencies and inherited assets
 
 The production build includes DEPENDENCY_LICENSES.txt generated from the actual
-bundled packages. Inherited game sounds and remaining interface assets are retained
+bundled packages. Inherited game sounds and remaining artwork are retained
 from WintrChess; their original individual provenance has not been independently
 verified. Review upstream asset-specific terms before public distribution.

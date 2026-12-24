@@ -14,6 +14,11 @@
 }
 
 .analysisSection {
+    --analysis-panel-inset: 6px;
+    --analysis-panel-radius: 8px;
+    --analysis-row-height: 48px;
+    --analysis-row-radius: 10px;
+
     display: flex;
     flex: 1 1 auto;
     justify-content: center;
@@ -21,6 +26,12 @@
     gap: 10px;
     min-height: 0;
     width: 100%;
+}
+
+@media (max-width: 380px) {
+    .analysisSection {
+        --analysis-row-height: 44px;
+    }
 }
 
 .panel {

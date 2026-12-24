@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-import { addChildMove } from "shared/types/game/position/StateTreeNode";
+import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import playBoardSound from "@/lib/boardSounds";
 
@@ -31,7 +31,7 @@ function EngineLine({ line }: EngineLineProps) {
         let currentNode = currentStateTreeNode;
 
         for (let moveIndex = 0; moveIndex <= targetIndex; moveIndex++) {
-            currentNode = addChildMove(currentNode, line.moves[moveIndex].san);
+            currentNode = addAnalysisMove(currentNode, line.moves[moveIndex].san);
         }
 
         setCurrentStateTreeNode(currentNode);

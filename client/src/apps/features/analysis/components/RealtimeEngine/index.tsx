@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Chess } from "chess.js";
 import { range } from "lodash-es";
@@ -7,6 +7,7 @@ import { EngineLine } from "shared/types/game/position/EngineLine";
 import { pickEngineLines } from "shared/types/game/position/EngineLine";
 import LogMessage from "@/components/common/LogMessage";
 import Engine from "@analysis/lib/engine";
+import { createAnalysisPublisher, liveUpdateInterval } from "@analysis/lib/analysisResponsiveness";
 
 import EngineLineInfo from "./EngineLine";
 import SkeletonLine from "./SkeletonLine";
@@ -14,6 +15,7 @@ import RealtimeEngineProps from "./RealtimeEngineProps";
 import * as styles from "./RealtimeEngine.module.css";
 
 type Timeout = ReturnType<typeof setTimeout>;
+const emptyLines: EngineLine[] = [];
 
 function RealtimeEngine({
     className,
@@ -33,9 +35,9 @@ function RealtimeEngine({
     const engineRef = useRef<Engine>();
 
     const [
-        realtimeEngineLines,
-        setRealtimeEngineLines
-    ] = useState<EngineLine[]>([]);
+        realtimeResult,
+        setRealtimeResult
+    ] = useState<{ key: string; lines: EngineLine[] }>();
 
     const [ evaluationError, setEvaluationError ] = useState<string>();
 
@@ -53,6 +55,12 @@ function RealtimeEngine({
 
         return board.fen();
     }, [initialPosition, playedUciMoves]);
+
+    const searchKey = JSON.stringify([
+        position, hydratedConfig.version, hydratedConfig.depth, hydratedConfig.lines, hydratedConfig.timeLimit
+    ]);
+    const realtimeEngineLines = realtimeResult?.key === searchKey
+        ? realtimeResult.lines : emptyLines;
 
     // Keep a warm worker only while this engine is visible.
     useEffect(() => () => {
@@ -90,7 +98,7 @@ function RealtimeEngine({
             count: hydratedConfig.lines,
             source: hydratedConfig.version
         }
-    ) || [], [position, realtimeEngineLines, hydratedConfig.lines, hydratedConfig.version]);
+    ) || emptyLines, [position, realtimeEngineLines, hydratedConfig.lines, hydratedConfig.version]);
 
     const displayedLines = displayedCacheLines || displayedLocalLines;
 
@@ -102,7 +110,12 @@ function RealtimeEngine({
     useEffect(() => {
         let cancelled = false;
         let timer: Timeout | undefined;
-        setRealtimeEngineLines([]);
+        const receivedLines: EngineLine[] = [];
+        const linePublisher = createAnalysisPublisher<EngineLine[]>(liveUpdateInterval, lines => {
+            const snapshot = { key: searchKey, lines: [...lines] };
+            startTransition(() => setRealtimeResult(snapshot));
+        });
+        setRealtimeResult(undefined);
         setEvaluationError(undefined);
 
         async function evaluatePosition() {
@@ -118,11 +131,18 @@ function RealtimeEngine({
                     depth: hydratedConfig.depth,
                     timeLimit: hydratedConfig.timeLimit && hydratedConfig.timeLimit * 1000,
                     onEngineLine: line => {
-                        if (!cancelled) setRealtimeEngineLines(prev => [...prev, line]);
+                        if (cancelled) return;
+                        receivedLines.push(line);
+                        linePublisher.push(receivedLines);
                     }
                 });
-                if (!cancelled) onEvaluationComplete?.(lines);
+                if (!cancelled) {
+                    linePublisher.cancel();
+                    setRealtimeResult({ key: searchKey, lines });
+                    onEvaluationComplete?.(lines);
+                }
             } catch {
+                linePublisher.cancel();
                 if (!cancelled) setEvaluationError(t("realtimeEngine.error"));
             }
         }
@@ -138,6 +158,7 @@ function RealtimeEngine({
         return () => {
             cancelled = true;
             clearTimeout(timer);
+            linePublisher.cancel();
         };
     }, [
         position,

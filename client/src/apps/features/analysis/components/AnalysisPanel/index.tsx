@@ -1,5 +1,6 @@
 import React, { lazy } from "react";
-import { useTranslation } from "react-i18next";
+import { createPortal } from "react-dom";
+import { Tooltip } from "react-tooltip";
 
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useSettingsStore from "@/stores/SettingsStore";
@@ -26,8 +27,6 @@ function AnalysisPanel({
     className,
     style
 }: AnalysisPanelProps) {
-    const { t } = useTranslation("analysis");
-
     const settings = useSettingsStore(state => state.settings.analysis);
 
     const gameAnalysisOpen = useAnalysisGameStore(
@@ -45,10 +44,6 @@ function AnalysisPanel({
         style={style}
     >
         <div className={styles.components}>
-            <div className={styles.title}>
-                {t("title")}
-            </div>
-
             <OptionsToolbar/>
 
             {gameAnalysisOpen && <TabBar/>}
@@ -59,20 +54,11 @@ function AnalysisPanel({
                 {(gameAnalysisOpen && settings.engine.enabled)
                     && <RealtimeEngineArea/>
                 }
-
-                {gameAnalysisOpen
-                    && currentNode.state.move
-                    && !settings.classifications.hide
-                    && (
-                        settings.engine.enabled
-                        || currentNode.state.classification
-                    )
-                    && <ClassifiedMoveCard/>
-                }
             </div>
 
             <div className={`${styles.body} ${
-                !gameAnalysisOpen ? styles.gameSelectionBody : ""
+                !gameAnalysisOpen ? styles.gameSelectionBody
+                    : activeTab == AnalysisTab.ANALYSIS ? styles.analysisBody : ""
             }`}>
                 {gameAnalysisOpen
                     ? (activeTab == AnalysisTab.REPORT
@@ -82,11 +68,31 @@ function AnalysisPanel({
                     : <GameSelection/>
                 }
             </div>
+
+            {gameAnalysisOpen
+                && currentNode.state.move
+                && !settings.classifications.hide
+                && (
+                    settings.engine.enabled
+                    || currentNode.state.classification
+                )
+                && <ClassifiedMoveCard/>
+            }
         </div>
 
         <div className={styles.traverserContainer}>
             <StateTreeTraverser className={styles.traverser} />
         </div>
+
+        {createPortal(<Tooltip
+            id="analysis-controls"
+            positionStrategy="fixed"
+            place="bottom"
+            delayShow={100}
+            opacity={1}
+            style={{ zIndex: 20 }}
+            globalCloseEvents={{ escape: true, clickOutsideAnchor: true, scroll: true }}
+        />, document.body)}
     </div>;
 }
 

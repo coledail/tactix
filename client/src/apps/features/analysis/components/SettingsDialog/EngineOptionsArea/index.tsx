@@ -10,6 +10,8 @@ import LogMessage from "@/components/common/LogMessage";
 import DropdownSetting from "@/components/settings/DropdownSetting";
 import NumberSetting from "@/components/settings/NumberSetting";
 import SwitchSetting from "@/components/settings/SwitchSetting";
+import Button from "@/components/common/Button";
+import { getAnalysisWorkerCount, getAnalysisWorkerLimits } from "@analysis/lib/analysisResponsiveness";
 
 import * as styles from "../SettingsDialog.module.css";
 
@@ -32,6 +34,17 @@ function EngineOptionsArea() {
     const { t, i18n } = useTranslation(["analysis", "common"]);
 
     const { settings, setSettings } = useSettingsStore();
+    const logicalProcessors = navigator.hardwareConcurrency;
+    const workerLimits = getAnalysisWorkerLimits(logicalProcessors);
+    const workerCount = getAnalysisWorkerCount(logicalProcessors, settings.analysis.engine.workers);
+    const automaticWorkers = settings.analysis.engine.workers === null;
+
+    function setWorkers(workers: number | null) {
+        setSettings(draft => {
+            draft.analysis.engine.workers = workers;
+            return draft;
+        });
+    }
 
     const engineArrowsOptions = useMemo(() => [
         {
@@ -156,6 +169,46 @@ function EngineOptionsArea() {
                 {t("settings.engine.linesWarning")}
             </LogMessage>
         }
+
+        <div className={styles.workerSetting}>
+            <div className={styles.setting}>
+                <label htmlFor="settings-engine-workers" data-tooltip-id="settings-engine-workers-info">
+                    {t("settings.engine.workers")}
+                </label>
+                <Tooltip
+                    id="settings-engine-workers-info"
+                    content={t("settings.engine.workersDescription")}
+                    delayShow={500}
+                    className={styles.settingDescription}
+                />
+                <div className={styles.subsetting}>
+                    <output htmlFor="settings-engine-workers" className={styles.workerCount}>
+                        {automaticWorkers ? t("settings.engine.workersAuto", { count: workerCount }) : workerCount}
+                    </output>
+                    {!automaticWorkers && <Button onClick={() => setWorkers(null)}>
+                        {t("reset", { ns: "common" })}
+                    </Button>}
+                </div>
+            </div>
+            <input
+                id="settings-engine-workers"
+                className={styles.workerSlider}
+                type="range"
+                min={1}
+                max={workerLimits.maximum}
+                step={1}
+                value={workerCount}
+                disabled={workerLimits.maximum === 1}
+                aria-describedby="settings-engine-workers-limit"
+                onChange={event => setWorkers(Number(event.target.value))}
+            />
+            <div className={styles.workerLimit} id="settings-engine-workers-limit">
+                {t("settings.engine.workersLimit", workerLimits)}
+            </div>
+            {workerCount > workerLimits.recommended && <LogMessage theme="warn">
+                {t("settings.engine.workersWarning")}
+            </LogMessage>}
+        </div>
 
         <div className={styles.setting}>
             <span data-tooltip-id="settings-engine-time-limit">

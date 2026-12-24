@@ -4,7 +4,7 @@
     gap: 4px;
     position: relative;
 
-    border-radius: 10px;
+    border-radius: var(--analysis-row-radius);
     background-color: var(--color-surface-raised);
 }
 
@@ -12,7 +12,7 @@
     padding: 3px;
     box-sizing: border-box;
     width: 48px;
-    height: 48px;
+    height: var(--analysis-row-height);
     flex: 0 0 auto;
 
     background-color: var(--color-control);
@@ -21,11 +21,11 @@
 .optionButton {
     padding: 6px;
     width: 48px;
-    height: 48px;
+    height: var(--analysis-row-height);
 
     background-color: var(--color-surface-raised);
 }
 @media (max-width: 380px) {
-    .optionButton, .backButton { width: 42px; height: 44px; }
+    .optionButton, .backButton { width: 42px; }
     .optionButton img, .backButton img { max-width: 34px; max-height: 34px; }
 }

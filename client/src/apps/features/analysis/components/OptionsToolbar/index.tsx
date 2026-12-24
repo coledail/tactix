@@ -1,6 +1,5 @@
-import React, { startTransition, useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "react-tooltip";
 import { useShallow } from "zustand/react/shallow";
 import { cloneDeep } from "lodash-es";
 
@@ -20,6 +19,7 @@ import { reviews } from "@analysis/lib/comparisonReview";
 import ArchiveDialog from "../ArchiveDialog";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
+import { deferAnalysisWhileDialogOpen } from "@analysis/lib/analysisResponsiveness";
 
 import * as styles from "./OptionsToolbar.module.css";
 
@@ -27,7 +27,7 @@ import iconBack from "@assets/img/interface/back.svg";
 import iconFlip from "@assets/img/interface/flip.svg";
 import iconSettings from "@assets/img/interface/settings.svg";
 import iconShare from "@assets/img/interface/share.svg";
-import iconArchive from "@assets/img/icons/archive.png";
+import iconArchive from "@assets/img/icons/archive.svg";
 import iconSave from "@assets/img/interface/save.svg";
 
 function OptionsToolbar() {
@@ -76,6 +76,11 @@ function OptionsToolbar() {
     const [ archiveOpen, setArchiveOpen ] = useState(false);
     const busy = useAnalysisProgressStore(state => state.analysisStatus !== AnalysisStatus.INACTIVE);
     const archiveId = useAnalysisGameStore(state => state.archiveId);
+
+    const dialogOpen = settingsOpen || shareOpen || archiveOpen;
+    useLayoutEffect(() => {
+        if (dialogOpen) return deferAnalysisWhileDialogOpen();
+    }, [dialogOpen]);
 
     function back() {
         useAnalysisGameStore.getState().setArchiveId(undefined);
@@ -135,77 +140,53 @@ function OptionsToolbar() {
         <div className={styles.wrapper}>
             {gameAnalysisOpen && <Button
                 icon={iconBack}
-                iconSize={"40px"}
+                iconSize="26px"
                 className={styles.backButton}
-                tooltipId={"options-toolbar-back"}
+                tooltipId="analysis-controls"
+                tooltipContent={t("back", { ns: "common" })}
                 onClick={back}
             />}
-
-            <Tooltip
-                id="options-toolbar-back"
-                content={t("back", { ns: "common" })}
-                delayShow={500}
-            />
 
             <Button
                 className={styles.optionButton}
                 icon={iconFlip}
-                iconSize={"40px"}
-                tooltipId={"options-toolbar-flip"}
+                iconSize="26px"
+                tooltipId="analysis-controls"
+                tooltipContent={t("optionsToolbar.flipBoard")}
                 onClick={() => setBoardFlipped(!boardFlipped)}
-            />
-
-            <Tooltip
-                id="options-toolbar-flip"
-                content={t("optionsToolbar.flipBoard")}
-                delayShow={500}
             />
 
             <Button
                 className={styles.optionButton}
                 icon={iconSettings}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-settings"}
-                onClick={() => startTransition(() => setSettingsOpen(true))}
-            />
-
-            <Tooltip
-                id="options-toolbar-settings"
-                content={t("settings", { ns: "common" })}
-                delayShow={500}
+                iconSize="26px"
+                tooltipId="analysis-controls"
+                tooltipContent={t("settings", { ns: "common" })}
+                onClick={() => setSettingsOpen(true)}
             />
 
             <Button
                 className={styles.optionButton}
                 icon={iconShare}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-share"}
+                iconSize="26px"
+                tooltipId="analysis-controls"
+                tooltipContent={t("optionsToolbar.share")}
                 onClick={() => setShareOpen(true)}
-            />
-
-            <Tooltip
-                id="options-toolbar-share"
-                content={t("optionsToolbar.share")}
-                delayShow={500}
             />
 
             {gameAnalysisOpen && <Button
                 className={styles.optionButton}
                 icon={iconSave}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-save"}
+                iconSize="26px"
+                tooltipId="analysis-controls"
+                tooltipContent={t("optionsToolbar.save")}
                 disabled={saving || busy}
                 onClick={saveToArchive}
             />}
 
-            <Button className={styles.optionButton} icon={iconArchive} iconSize="30px"
-                tooltipId="options-toolbar-archive" disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
-            <Tooltip id="options-toolbar-archive" content="Saved analyses" delayShow={500}/>
-            <Tooltip
-                id="options-toolbar-save"
-                content={t("optionsToolbar.save")}
-                delayShow={500}
-            />
+            <Button className={styles.optionButton} icon={iconArchive} iconSize="26px"
+                tooltipId="analysis-controls" tooltipContent="Saved analyses"
+                disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
         </div>
 
         {archiveOpen && <ArchiveDialog onClose={() => setArchiveOpen(false)} onOpen={openArchived}
