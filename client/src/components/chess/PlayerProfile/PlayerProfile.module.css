@@ -3,7 +3,7 @@
     align-items: center;
     gap: 10px;
 
-    color: white;
+    color: var(--color-text);
 }
 
 .profileImage {
@@ -11,20 +11,20 @@
     height: 40px;
 
     border-radius: 5px;
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-hover);
 }
 
 .title {
     padding: 0 3px;
 
     border-radius: 5px;
-    background-color: rgb(180, 20, 20);
+    background-color: var(--color-danger);
 }
 
 .username {
-    color: white;
+    color: var(--color-text);
 }
 
 .rating {
-    color: grey;
+    color: var(--color-text-muted);
 }

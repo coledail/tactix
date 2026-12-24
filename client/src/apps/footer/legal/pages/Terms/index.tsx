@@ -167,7 +167,7 @@ function Terms() {
             </h2>
 
             <span>
-                5.1 You can upload content ("Content") to the Services by analysing a Chess game, storing
+                5.1 You can upload content ("Content") to the Services by analyzing a Chess game, storing
                 games in your Game Archive, or by using other available tools. By uploading Content to
                 the Website, you confirm automatically that you have the necessary rights over such
                 Content, and that in no way does it infringe any third-party rights. If you believe that

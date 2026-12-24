@@ -11,8 +11,10 @@
             "chessCom": "Nombre de usuario de Chess.com",
             "lichess": "Nombre de usuario de Lichess. com..."
         },
-        "searchGamesButton": "Buscar Partida",
+        "chooseGameButton": "Elegir partida",
         "uploadPGNButton": "Subir Archivo PGN",
+        "selectedGame": "Partida seleccionada: {{white}} contra {{black}}",
+        "unknownPlayer": "Jugador desconocido",
         "errors": {
             "noGameSelected": "Por favor, selecciona una partida de Ajedrez.",
             "invalidGame": "Error al analizar juego inválido."
@@ -26,7 +28,10 @@
         "noGamesFound": "No pudimos encontrar ninguna partida para este mes.",
         "selectedToast": "¡Partida seleccionada!"
     },
-    "analyseButton": "Analizar",
+    "analyzeButton": "Analizar",
+    "analyzeGameButton": "Analizar partida",
+    "analyzeLatestGameButton": "Analizar la última partida",
+    "analyzeSelectedGameButton": "Analizar partida seleccionada",
     "stateTreeEditor": {
         "moveContextMenu": {
             "delete": "Eliminar movimiento",
@@ -37,8 +42,6 @@
     "stateTreeTraverser": {
         "beginning": "Ir al inicio",
         "back": "Última jugada",
-        "play": "Jugar",
-        "pause": "Pausa",
         "next": "Siguiente jugada",
         "end": "Ir al final"
     },
@@ -60,6 +63,7 @@
     "accuraciesCard": {
         "title": "Precisiones"
     },
+    "brilliantInfo": "La única jugada ganadora según un motor moderno con gran profundidad de cálculo, y que un motor antiguo de menor profundidad no llega a detectar. A diferencia de lo que ocurre en Chess.com, no es necesario realizar ningún sacrificio.",
     "classifiedMoveCard": {
         "unknownError": "No se ha podido cargar la clasificación.",
         "insufficientLines": "Asegúrese de que la jugada anterior sea evaluada completamente para una clasificación.",
@@ -72,8 +76,7 @@
             "mistake": " es un error",
             "blunder": " es un error grave",
             "forced": " es forzado",
-            "theory": "es teórica",
-            "risky": "es una idea arriesgada"
+            "theory": "es teórica"
         }
     }
 }

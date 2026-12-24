@@ -14,7 +14,7 @@ router.get("/archived-game", async (req, res) => {
     const archivedGame = await ArchivedGame.findById(gameId).lean();
     if (!archivedGame) return res.sendStatus(StatusCodes.NOT_FOUND);
 
-    const game = await Archive.unarchiveAnalysedGame({
+    const game = await Archive.unarchiveAnalyzedGame({
         ...omit(archivedGame, ["_id", "__v"]),
         userId: archivedGame.userId.toString(),
         gzippedStateTree: Buffer.copyBytesFrom(

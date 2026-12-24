@@ -1,19 +1,19 @@
 import { create } from "zustand";
 import { cloneDeep } from "lodash-es";
 
-import AnalysedGame from "shared/types/game/AnalysedGame";
-import { defaultAnalysedGame } from "shared/constants/utils";
+import AnalyzedGame from "shared/types/game/AnalyzedGame";
+import { defaultAnalyzedGame } from "shared/constants/utils";
 
 interface AnalysisGameStore {
-    analysisGame: AnalysedGame;
+    analysisGame: AnalyzedGame;
     gameAnalysisOpen: boolean;
 
-    setAnalysisGame: (game: AnalysedGame) => void;
+    setAnalysisGame: (game: AnalyzedGame) => void;
     setGameAnalysisOpen: (open: boolean) => void;
 }
 
 export const useAnalysisGameStore = create<AnalysisGameStore>(set => ({
-    analysisGame: cloneDeep(defaultAnalysedGame),
+    analysisGame: cloneDeep(defaultAnalyzedGame),
 
     gameAnalysisOpen: false,
 

@@ -15,8 +15,9 @@ function CategoryTab({
         style={{
             ...style,
             backgroundColor: active
-                ? "rgba(255, 255, 255, 0.1)"
-                : undefined
+                ? "var(--color-primary)"
+                : undefined,
+            boxShadow: active ? "inset 3px 0 0 var(--color-accent)" : undefined
         }}
         onClick={onClick}
     >

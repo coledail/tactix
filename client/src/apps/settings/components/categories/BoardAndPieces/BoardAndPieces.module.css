@@ -1,3 +1,9 @@
+.row {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
 .presets {
     display: flex;
     flex-wrap: wrap;

@@ -1,0 +1,9 @@
+Stockfish.js 19.0.2 — Stockfish 19 compiled to WebAssembly
+License: GNU General Public License, version 3.
+See LICENSE.txt in the Tactix distribution.
+
+Corresponding source and build instructions:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+
+Prebuilt single-threaded engine files:
+https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2

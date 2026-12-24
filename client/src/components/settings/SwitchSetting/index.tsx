@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Switch from "react-switch";
 
+import { getThemeColour } from "@/lib/theme";
+
 import SwitchSettingProps from "./SwitchSettingProps";
 
 function SwitchSetting({
@@ -17,8 +19,11 @@ function SwitchSetting({
             onChange(newChecked);
         }}
         height={25}
-        onColor="#467de8"
-        offColor="#2c2f35"
+        onColor={getThemeColour("accent")}
+        offColor={getThemeColour("border-strong")}
+        onHandleColor={getThemeColour("on-accent")}
+        offHandleColor={getThemeColour("text")}
+        activeBoxShadow="0 0 0 2px var(--color-focus)"
         uncheckedIcon={false}
         checkedIcon={false}
         disabled={disabled}

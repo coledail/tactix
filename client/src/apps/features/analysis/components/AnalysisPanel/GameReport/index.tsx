@@ -6,6 +6,7 @@ import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import AccuraciesCard from "@analysis/components/report/AccuraciesCard";
 import ClassificationCountCard from "@analysis/components/report/ClassificationCountCard";
 
+import Comparison from "@analysis/components/report/Comparison";
 import EvaluationGraphArea from "./EvaluationGraphArea";
 
 function GameReport() {
@@ -21,6 +22,7 @@ function GameReport() {
         <AccuraciesCard accuracies={accuracies} />
 
         <ClassificationCountCard analysisGame={analysisGame} />
+        <Comparison key={analysisGame.stateTree.id}/>
     </>;
 }
 

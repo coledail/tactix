@@ -99,6 +99,7 @@ function Move({ node, children }: MoveProps) {
                 styles.wrapper
                 + ` ${currentStateTreeNode == node && styles.current}`
             }
+            data-current-move={currentStateTreeNode == node}
             onClick={() => {
                 if (node) onMoveClick?.(node);
             }}

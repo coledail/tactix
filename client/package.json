@@ -1,5 +1,12 @@
 {
     "scripts": {
+        "prepare:engine": "node ../scripts/prepare-stockfish.mjs",
+        "prepare:pieces": "node ../scripts/prepare-merida.mjs",
+        "predev:pages": "npm run prepare:engine && node ../scripts/prepare-merida.mjs --optional",
+        "dev:pages": "webpack serve --config webpack.dev.js --mode development",
+        "prebuild:pages": "npm run prepare:engine && node ../scripts/prepare-merida.mjs --optional",
+        "build:pages": "webpack --config webpack.static.js",
+        "prebuild": "npm run prepare:engine && node ../scripts/prepare-merida.mjs --optional",
         "build": "webpack",
         "check": "tsc --noEmit"
     },
@@ -10,6 +17,7 @@
         "@babel/preset-typescript": "^7.24.6",
         "@lichess-org/types": "^2.0.48",
         "@mliebelt/pgn-parser": "^1.4.15",
+        "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
         "@tanstack/react-query": "^5.50.1",
         "@types/lodash-es": "^4.17.12",
         "@types/react": "^18.3.3",
@@ -35,6 +43,7 @@
         "react-hotkeys-hook": "^4.6.1",
         "react-i18next": "^14.1.2",
         "react-markdown": "^9.0.1",
+        "react-refresh": "^0.19.0",
         "react-router-dom": "^6.30.1",
         "react-select": "^5.10.0",
         "react-switch": "^7.1.0",
@@ -45,6 +54,7 @@
         "style-loader": "^4.0.0",
         "webpack": "^5.91.0",
         "webpack-cli": "^5.1.4",
+        "webpack-dev-server": "^5.2.7",
         "zod": "^4.0.10",
         "zustand": "^4.5.4"
     }

@@ -54,7 +54,7 @@ A connection string for a MongoDB database. Collections, indexes etc. will be cr
 ANALYSIS_SESSION_ACTIONS=80
 ```
 
-The number of actions that a user can take during an analysis session, before they have to solve a CAPTCHA again. Each request to the server using the analysis session to authorize oneself uses an action; this may be analysing a game or a single move added to the board. Defaults to `80`.
+The number of actions that a user can take during an analysis session, before they have to solve a CAPTCHA again. Each request to the server using the analysis session to authorize oneself uses an action; this may be analyzing a game or a single move added to the board. Defaults to `80`.
 
 ```toml
 MAXIMUM_ARCHIVE_SIZE=50

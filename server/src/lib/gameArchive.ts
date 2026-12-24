@@ -4,14 +4,14 @@ import { Compressed, compress, decompress } from "compress-json";
 import { Buffer } from "buffer";
 import { omit } from "lodash-es";
 
-import { SerializedAnalysedGame } from "shared/types/game/AnalysedGame";
+import { SerializedAnalyzedGame } from "shared/types/game/AnalyzedGame";
 import { ArchivedGame, ArchivedGameMetadata } from "shared/types/game/ArchivedGame";
 import { SerializedStateTreeNode } from "shared/types/game/position/StateTreeNode";
 import renderStateTree from "shared/lib/stateTree/render";
 import ArchivedGameModel from "@/database/models/ArchivedGame";
 
-export async function archiveAnalysedGame(
-    game: SerializedAnalysedGame,
+export async function archiveAnalyzedGame(
+    game: SerializedAnalyzedGame,
     userId: string
 ): Promise<ArchivedGame> {
     const packedStateTree = JSON.stringify(
@@ -25,9 +25,9 @@ export async function archiveAnalysedGame(
     };
 }
 
-export async function unarchiveAnalysedGame(
+export async function unarchiveAnalyzedGame(
     archivedGame: ArchivedGame
-): Promise<SerializedAnalysedGame> {
+): Promise<SerializedAnalyzedGame> {
     const packedStateTree: Compressed = JSON.parse(
         gunzipSync(archivedGame.gzippedStateTree).toString()
     );

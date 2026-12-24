@@ -13,11 +13,9 @@ I think I've left the project in an *okay...* state, but there are still a lot o
 - The news article editor in the internal dashboard kind of sucks. The system for adding images is super duct tape.
 - Some actual piece themes for the settings page, since we only have the default one right now.
 - Performance metrics (accuracies etc.) for each stage of the game; opening, middlegame, endgame...
-- Ability to explore a Chess masters database when analysing opening moves.
+- Ability to explore a Chess masters database when analyzing opening moves.
 - Flipping the board to match the viewpoint of the user, when selecting games from Chess.com / Lichess.
 - More documentational content for the Help Center page. Currently, the only tutorial is on loading a game for analysis.
-
-One thing that I left in the code but never had time to implement is the "Risky" classification, which is given to moves that have good win rates in the database, but are objectively dubious according to the engine. The icon and constant values are already there, but the classifier does not distribute it.
 
 There were also a bunch of larger systems on the roadmap; hopefully we can all work together on building these ☕
 

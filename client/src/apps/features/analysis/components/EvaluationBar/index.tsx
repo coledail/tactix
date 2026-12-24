@@ -39,14 +39,14 @@ function EvaluationBar({
     return <div
         className={`${styles.evaluationBar} ${className}`}
         style={{
-            backgroundColor: flipped ? "#0c0c0c" : "#fff",
+            backgroundColor: flipped ? "var(--color-evaluation-dark)" : "var(--color-evaluation-light)",
             ...style
         }}
     >
         <div
             className={styles.overBar}
             style={{
-                backgroundColor: flipped ? "#fff" : "#0c0c0c",
+                backgroundColor: flipped ? "var(--color-evaluation-light)" : "var(--color-evaluation-dark)",
                 height: flipped
                     ? `calc(100% - ${overBarHeight}%)`
                     : `${overBarHeight}%`
@@ -56,8 +56,8 @@ function EvaluationBar({
         <span
             className={styles.evaluationText}
             style={{
-                [textBottom ? "bottom" : "top"]: "7px",
-                color: overBarHeight > 50 ? "#fff" : "#000"
+                [textBottom ? "bottom" : "top"]: "3px",
+                color: overBarHeight > 50 ? "var(--color-evaluation-light)" : "var(--color-evaluation-dark)"
             }}
         >
             {evaluationText}

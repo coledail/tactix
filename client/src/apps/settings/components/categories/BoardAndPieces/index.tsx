@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import useSettingsStore, { defaultSettings } from "@/stores/SettingsStore";
+import { tactixBoardColours } from "@/constants/TactixBoard";
 import BoardColourPreset from "@/apps/settings/components/BoardColourPreset";
 import ColourSwatch from "@/components/settings/ColourSwatch";
 import Button from "@/components/common/Button";
 import Separator from "@/components/common/Separator";
+import PieceThemeSetting from "@/components/settings/PieceThemeSetting";
 
 import * as categoryStyles from "../Category.module.css";
 import * as styles from "./BoardAndPieces.module.css";
@@ -23,6 +25,14 @@ const boardColourPresets = [
 
 function BoardAndPieces() {
     const { t } = useTranslation(["settings", "common"]);
+    const presets = [
+        ...boardColourPresets,
+        {
+            light: tactixBoardColours.lightSquareColour,
+            dark: tactixBoardColours.darkSquareColour,
+            name: "tactix"
+        }
+    ];
 
     const { settings, setSettings } = useSettingsStore();
 
@@ -54,13 +64,20 @@ function BoardAndPieces() {
             event.stopPropagation();
         }}
     >
+        <b className={categoryStyles.header}>{t("boardAndPieces.pieces")}</b>
+        <Separator className={categoryStyles.separator} />
+        <div className={`${categoryStyles.setting} ${styles.row}`}>
+            <span>{t("boardAndPieces.pieceTheme")}</span>
+            <PieceThemeSetting/>
+        </div>
+
         <b className={categoryStyles.header}>
             {t("boardAndPieces.boardColour")}
         </b>
 
         <Separator className={categoryStyles.separator} />
 
-        <div className={categoryStyles.setting}>
+        <div className={`${categoryStyles.setting} ${styles.row}`}>
             <span>
                 {t("boardAndPieces.lightSquareColour")}
             </span>
@@ -78,7 +95,7 @@ function BoardAndPieces() {
             />
         </div>
 
-        <div className={categoryStyles.setting}>
+        <div className={`${categoryStyles.setting} ${styles.row}`}>
             <span>
                 {t("boardAndPieces.darkSquareColour")}
             </span>
@@ -111,11 +128,12 @@ function BoardAndPieces() {
         </b>
 
         <div className={styles.presets}>
-            {boardColourPresets.map(preset => <BoardColourPreset
+            {presets.map(preset => <BoardColourPreset
                 key={preset.name}
                 lightSquareColour={preset.light}
                 darkSquareColour={preset.dark}
-                title={t(
+                pieceTheme={settings.themes.piece}
+                title={preset.name === "tactix" ? "Tactix" : t(
                     `boardAndPieces.presets.${preset.name}`
                 )}
                 selected={

@@ -1,6 +1,6 @@
 .announcementMarkdown * {
     margin: 0;
-    color: white;
+    color: var(--color-text);
 }
 
 .content {

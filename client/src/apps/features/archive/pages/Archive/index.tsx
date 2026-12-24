@@ -119,7 +119,7 @@ function Archive() {
             }}
             dangerAction
         >
-            <span style={{ color: "white" }}>
+            <span style={{ color: "var(--color-text)" }}>
                 {t("archive.deleteConfirm", {
                     amount: selectedGameIds.length
                 })}

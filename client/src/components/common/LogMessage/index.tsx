@@ -7,10 +7,10 @@ import * as styles from "./LogMessage.module.css";
 import iconInterfaceError from "@assets/img/interface/error.svg";
 
 const themeColours: Record<LogMessageTheme, string> = {
-    info: "#2c94ff66",
-    success: "#54ff7366",
-    warn: "#ffeb5466",
-    error: "#ef414666"
+    info: "var(--color-info-background)",
+    success: "var(--color-success-background)",
+    warn: "var(--color-warning-background)",
+    error: "var(--color-danger-background)"
 };
 
 function LogMessage({

@@ -1,7 +1,6 @@
-import React from "react";
+import React, { useRef } from "react";
 
-import ads from "@/constants/advertisements";
-import Advertisement from "@/components/Advertisement";
+import useResizeObserver from "@/hooks/useResizeObserver";
 import useGameLoader from "@analysis/hooks/useGameLoader";
 import AnalysisPanel from "@analysis/components/AnalysisPanel";
 
@@ -10,24 +9,14 @@ import * as styles from "./Analysis.module.css";
 
 function Analysis() {
     useGameLoader();
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const { innerHeight } = useResizeObserver(sectionRef);
 
     return <div className={styles.wrapper}>
-        <div className={styles.advertisement}>
-            <Advertisement adUnitId={ads.analysis.top} style={{
-                width: "100%", height: "100px"
-            }}/>
-        </div>
-
-        <div className={styles.analysisSection}>
-            <BoardArea/>
+        <div className={styles.analysisSection} ref={sectionRef}>
+            <BoardArea availableHeight={innerHeight}/>
 
             <AnalysisPanel className={styles.panel} />
-        </div>
-
-        <div className={styles.advertisement}>
-            <Advertisement adUnitId={ads.analysis.bottom} style={{
-                width: "100%", height: "100px"
-            }}/>
         </div>
     </div>;
 }

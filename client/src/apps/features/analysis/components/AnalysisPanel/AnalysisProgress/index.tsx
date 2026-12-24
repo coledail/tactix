@@ -1,17 +1,19 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
+import { staticSite } from "@/lib/staticSite";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import useAnalysisSessionStore from "@analysis/stores/AnalysisSessionStore";
 import ProgressReporter from "@/components/common/ProgressReporter";
 
-import useAnalyseGame from "@analysis/hooks/useAnalyseGame";
+import useAnalyzeGame from "@analysis/hooks/useAnalyzeGame";
 
 function getStatusTitle(status: AnalysisStatus) {
     const statusTitles: Record<string, string | undefined> = {
         [AnalysisStatus.EVALUATING]: "progressReporter.evaluating",
-        [AnalysisStatus.AWAITING_CAPTCHA]: "progressReporter.awaitingCaptcha"
+        [AnalysisStatus.AWAITING_CAPTCHA]: staticSite
+            ? "progressReporter.classifying" : "progressReporter.awaitingCaptcha"
     };
 
     return statusTitles[status];
@@ -32,7 +34,7 @@ function AnalysisProgress() {
         analysisCaptchaError
     } = useAnalysisSessionStore();
 
-    const analyseGame = useAnalyseGame();
+    const analyzeGame = useAnalyzeGame(setAnalysisError);
 
     // Tab notification for complete analysis
     useEffect(() => {
@@ -43,7 +45,7 @@ function AnalysisProgress() {
         }
 
         function focusListener() {
-            document.title = "WintrChess";
+            document.title = staticSite ? "Tactix | Chess analysis" : "WintrChess";
             removeEventListener("focus", focusListener);
         }
 
@@ -58,7 +60,7 @@ function AnalysisProgress() {
             return setAnalysisError(analysisCaptchaError);
         }
 
-        analyseGame();
+        analyzeGame().catch(() => setAnalysisError(t("progressReporter.reportFailed")));
     }, [
         analysisSessionToken,
         analysisStatus,
@@ -74,7 +76,7 @@ function AnalysisProgress() {
         title={statusTitle ? t(statusTitle) : undefined}
         tooltip={analysisStatus == AnalysisStatus.EVALUATING
             ? t("progressReporter.evaluatingTooltip")
-            : t("progressReporter.captchaTooltip")
+            : t(staticSite ? "progressReporter.classifying" : "progressReporter.captchaTooltip")
         }
         error={analysisError}
     />;

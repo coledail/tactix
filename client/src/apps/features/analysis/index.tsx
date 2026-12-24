@@ -28,6 +28,7 @@ function App() {
     return <BrowserRouter>
         <PageWrapper
             className={styles.wrapper}
+            contentClassName={styles.content}
             footerClassName={styles.footer}
         >
             <Routes>

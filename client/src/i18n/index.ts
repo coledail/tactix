@@ -2,16 +2,19 @@ import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
 import httpApi from "i18next-http-backend";
 
+import { assetRoot } from "@/lib/staticSite";
 import LocalStorageKey from "@/constants/LocalStorageKey";
 
-import languages from "./languages";
+import supportedLanguages from "./supportedLanguages.json";
 
 i18next
     .use(initReactI18next)
     .use(httpApi)
     .init({
         fallbackLng: "en",
-        backend: { loadPath: "/locales/{{lng}}/{{ns}}.json" }
+        supportedLngs: supportedLanguages,
+        nonExplicitSupportedLngs: true,
+        backend: { loadPath: assetRoot + "locales/{{lng}}/{{ns}}.json" }
     })
     .then(() => {
         const preferredLanguage = localStorage.getItem(
@@ -19,7 +22,8 @@ i18next
         );
 
         if (!preferredLanguage) return;
-        if (!languages.find(lang => lang.id == preferredLanguage)) return;
+        const baseLanguage = preferredLanguage.split("-")[0].toLowerCase();
+        if (!supportedLanguages.includes(baseLanguage)) return;
 
         i18next.changeLanguage(preferredLanguage);
     });

@@ -132,7 +132,7 @@ function GameListing<T extends GameListingMetadata>({
                     
                     <div className={styles.usersColour} style={{
                         backgroundColor: player === game.players.white
-                            ? "whitesmoke" : "black"
+                            ? "var(--color-evaluation-light)" : "var(--color-evaluation-dark)"
                     }}/>
 
                     <span>
@@ -142,7 +142,7 @@ function GameListing<T extends GameListingMetadata>({
                         })}
                     </span>
     
-                    <span style={{ color: "grey" }}>
+                    <span style={{ color: "var(--color-text-muted)" }}>
                         ({player.rating || "?"})
                     </span>
                 </div>)

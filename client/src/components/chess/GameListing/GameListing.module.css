@@ -9,7 +9,7 @@
     padding: 10px;
 
     border-radius: 10px;
-    color: white;
+    color: var(--color-text);
 }
 
 .selector {
@@ -46,6 +46,7 @@
 }
 
 .usersColour {
+    border: 1px solid var(--color-border);
     aspect-ratio: 1 / 1;
     height: 15px;
 
@@ -55,10 +56,10 @@
 .playerTitle {
     padding: 2px;
 
-    background-color: #b54040;
+    background-color: var(--color-danger);
     border-radius: 5px;
 }
 
 .copyButton {
-    background-color: var(--ui-shade-4);
+    background-color: var(--color-surface-hover);
 }

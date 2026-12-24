@@ -1,13 +1,15 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { uniqWith } from "lodash-es";
 
 import { getNodeParentChain } from "shared/types/game/position/StateTreeNode";
-import { isEngineLineEqual } from "shared/types/game/position/EngineLine";
+import { isEngineLineEqual, pickEngineLines } from "shared/types/game/position/EngineLine";
+import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
-import useRealtimeAnalyser from "@analysis/hooks/useRealtimeAnalyser";
+import useRealtimeAnalyzer from "@analysis/hooks/useRealtimeAnalyzer";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
+import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useRealtimeEngineStore from "@analysis/stores/RealtimeEngineStore";
@@ -17,6 +19,10 @@ function RealtimeEngineArea() {
     const { settings } = useSettingsStore();
 
     const { activeTab } = useAnalysisTabStore();
+    const busy = useAnalysisProgressStore(state =>
+        state.analysisStatus !== AnalysisStatus.INACTIVE && !state.analysisError
+    );
+    const paused = activeTab === AnalysisTab.REPORT || busy;
 
     const initialPosition = useAnalysisGameStore(
         state => state.analysisGame.initialPosition
@@ -36,14 +42,28 @@ function RealtimeEngineArea() {
         state => state.setDisplayedEngineLines
     );
 
-    const considerRealtimeAnalyse = useRealtimeAnalyser();
+    const considerRealtimeAnalyze = useRealtimeAnalyzer();
+
+    // Keep board arrows and the evaluation bar working without a live search.
+    const { version } = settings.analysis.engine;
+    useEffect(() => {
+        if (!paused) return;
+        const fen = currentStateTreeNode.state.fen;
+        setDisplayedEngineLines(
+            pickEngineLines(fen, currentEngineLines, { source: version, count: 1 })
+            ?? pickEngineLines(fen, currentEngineLines, { count: 1 })
+            ?? []
+        );
+    }, [paused, currentStateTreeNode, currentEngineLines, version, setDisplayedEngineLines]);
 
     const playedUciMoves = useMemo(() => (
-        getNodeParentChain(currentStateTreeNode)
+        paused ? [] : getNodeParentChain(currentStateTreeNode)
             .reverse()
             .filter(node => node.state.move)
             .map(node => node.state.move!.uci)
-    ), [currentStateTreeNode]);
+    ), [paused, currentStateTreeNode]);
+
+    if (paused) return null;
 
     return <RealtimeEngine
         initialPosition={initialPosition}
@@ -62,13 +82,7 @@ function RealtimeEngineArea() {
                 isEngineLineEqual
             );
 
-            considerRealtimeAnalyse();
-        }}
-        style={{
-            display: (
-                activeTab == AnalysisTab.REPORT
-                || !settings.analysis.engine.enabled
-            ) ? "none" : undefined
+            considerRealtimeAnalyze();
         }}
     />;
 }

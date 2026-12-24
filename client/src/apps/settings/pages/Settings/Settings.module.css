@@ -11,7 +11,7 @@
 .separator {
     width: 100%;
 
-    border: 1px solid var(--ui-shade-6);
+    border: 1px solid var(--color-border);
     border-radius: 5px;
 }
 
@@ -30,7 +30,7 @@
     font-family: "Nunito";
     font-size: 1.7rem;
     font-weight: 700;
-    color: white;
+    color: var(--color-text);
 }
 
 .settingsContainer {
@@ -40,7 +40,7 @@
     box-sizing: border-box;
     width: 100%;
 
-    color: white;
+    color: var(--color-text);
 }
 
 @media (max-width: 900px) {
@@ -70,9 +70,9 @@
     width: 340px;
     height: fit-content;
     
-    border: 2px solid var(--ui-shade-4);
+    border: 2px solid var(--color-surface-hover);
     border-radius: 10px;
-    background-color: var(--ui-shade-2);
+    background-color: var(--color-surface);
 
     overflow: hidden;
 }

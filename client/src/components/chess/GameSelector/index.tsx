@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { trim } from "lodash-es";
 
 import { Game, getColourPlayed } from "shared/types/game/Game";
+import { formatDate } from "shared/lib/utils/date";
 import PieceColour from "shared/constants/PieceColour";
 import {
     GameSource,
@@ -31,7 +32,8 @@ const sourcePlaceholderKeys: Record<GameSourceType, string> = {
 function GameSelector({
     style,
     saveLocalStorage,
-    onGameSelect
+    onGameSelect,
+    onGameSourceChange
 }: GameSelectorProps) {
     const { t } = useTranslation("analysis");
 
@@ -72,11 +74,14 @@ function GameSelector({
     // Emit selected game when it updates
     useEffect(() => {
         if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
-            return onGameSelect?.(serviceGames[gameSource.key]);
+            return onGameSelect?.(
+                serviceGames[gameSource.key],
+                gameSource.key
+            );
         }
 
-        onGameSelect?.(currentFieldInput || null);
-    }, [currentFieldInput, serviceGames]);
+        onGameSelect?.(currentFieldInput || null, gameSource.key);
+    }, [currentFieldInput, gameSource, serviceGames]);
 
     function updateFieldInput(value: string) {
         const updatedFieldInputs = {
@@ -85,6 +90,13 @@ function GameSelector({
         };
 
         setFieldInputs(updatedFieldInputs);
+
+        if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
+            setServiceGames(current => ({
+                ...current,
+                [gameSource.key]: null
+            }));
+        }
 
         if (!saveLocalStorage) return;
         setSavedFieldInput(gameSource.key, value);
@@ -95,6 +107,12 @@ function GameSelector({
 
         setSearchMenuOpen(true);
     }
+
+    const selectedServiceGame = (
+        gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES
+            ? serviceGames[gameSource.key]
+            : null
+    );
 
     return <div className={styles.wrapper} style={style}>
         <div className={styles.gameSourceSection}>
@@ -110,6 +128,7 @@ function GameSelector({
                     ) || GameSource.PGN;
 
                     setGameSource(newGameSource);
+                    onGameSourceChange?.(newGameSource.key);
 
                     if (!saveLocalStorage) return;
                     setSavedGameSource(newGameSource.key);
@@ -124,16 +143,40 @@ function GameSelector({
             </select>
         </div>
 
+        {gameSource.selectorButton == GameSelectorButton.UPLOAD_FILE
+            && <div className={styles.uploadToolbar}>
+                <FileUploader
+                    className={styles.uploadFileTrigger}
+                    extensions={[".pgn"]}
+                    onFilesUpload={async files => {
+                        const pgn = await files.item(0)?.text();
+                        if (!pgn) return;
+
+                        updateFieldInput(pgn);
+                    }}
+                >
+                    <Button
+                        className={styles.uploadButton}
+                        icon={iconInterfaceUpload}
+                        iconSize="20px"
+                    >
+                        {t("gameSelector.uploadPGNButton")}
+                    </Button>
+                </FileUploader>
+            </div>
+        }
+
         <textarea
-            className={styles.selectorField}
+            className={[
+                styles.selectorField,
+                gameSource.expandField && styles.expandedSelectorField
+            ].filter(Boolean).join(" ")}
             placeholder={t(
                 "gameSelector.sourcePlaceholders."
                 + sourcePlaceholderKeys[gameSource.key]
             )}
             style={{
-                height: gameSource.expandField ? "170px" : "70px",
-                borderRadius: gameSource.selectorButton != undefined
-                    ? undefined : "0 0 10px 10px"
+                height: gameSource.expandField ? undefined : "70px"
             }}
             value={currentFieldInput}
             onChange={event => updateFieldInput(event.target.value)}
@@ -150,35 +193,43 @@ function GameSelector({
         />
 
         {gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES
-            && <Button
-                className={styles.selectorButton}
-                icon={iconInterfaceSearch}
-                iconSize="25px"
-                onClick={openGameSearchMenu}
-            >
-                {t("gameSelector.searchGamesButton")}
-            </Button>
-        }
-
-        {gameSource.selectorButton == GameSelectorButton.UPLOAD_FILE
-            && <FileUploader
-                extensions={[".pgn"]}
-                onFilesUpload={async files => {
-                    const pgn = await files.item(0)?.text();
-                    if (!pgn) return;
-
-                    updateFieldInput(pgn);
-                }}
-            >
+            && <div className={styles.searchAction}>
                 <Button
-                    className={styles.selectorButton}
-                    icon={iconInterfaceUpload}
-                    iconSize="25px"
+                    className={styles.searchButton}
+                    icon={iconInterfaceSearch}
+                    iconSize="20px"
+                    onClick={openGameSearchMenu}
                 >
-                    {t("gameSelector.uploadPGNButton")}
+                    {t("gameSelector.chooseGameButton")}
                 </Button>
-            </FileUploader>
+            </div>
         }
+
+        {selectedServiceGame && <div
+            className={styles.selectedGamePreview}
+            aria-live="polite"
+        >
+            <span>
+                {t("gameSelector.selectedGame", {
+                    white: selectedServiceGame.players.white.username
+                        || t("gameSelector.unknownPlayer"),
+                    black: selectedServiceGame.players.black.username
+                        || t("gameSelector.unknownPlayer")
+                })}
+            </span>
+            <span className={styles.selectedGameDetails}>
+                {selectedServiceGame.date && <span>
+                    {formatDate(new Date(selectedServiceGame.date))}
+                </span>}
+                <span>
+                    {t(
+                        "gameListing.gameResults.unopinionated."
+                        + selectedServiceGame.players.white.result,
+                        { ns: "common" }
+                    )}
+                </span>
+            </span>
+        </div>}
         
         {searchMenuOpen && <GameSearchMenu
             username={trim(currentFieldInput)}

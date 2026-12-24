@@ -23,8 +23,8 @@ function SidebarTab({
         }}
         style={{
             ...style,
-            backdropFilter: isTabActive ? "brightness(1.2)" : "",
-            boxShadow: isTabActive ? "inset 0 -2px 0 0 var(--ui-blue)" : undefined
+            backgroundColor: isTabActive ? "var(--color-primary)" : style?.backgroundColor,
+            boxShadow: isTabActive ? "inset 0 -2px 0 0 var(--color-accent)" : undefined
         }}
     >
         {icon && <img

@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import GameSelector from "@/components/chess/GameSelector";
-import AnalyseButton from "@analysis/components/AnalyseButton";
+import AnalyzeButton from "@analysis/components/AnalyzeButton";
 
 import Header from "../../components/Header";
 import * as styles from "./HelpCenter.module.css";
@@ -74,7 +74,7 @@ function HelpCenter() {
                 {t("analysis.part5")}
             </span>
 
-            <AnalyseButton style={{ width: "min(365px, 100%)" }} />
+            <AnalyzeButton style={{ width: "min(365px, 100%)" }} />
         </div>
     </div>;
 }

@@ -5,7 +5,7 @@
     width: 140px;
     height: 140px;
 
-    border: 2px solid var(--ui-shade-5);
+    border: 2px solid var(--color-control);
     border-radius: 10px;
     
     cursor: pointer;
@@ -14,5 +14,5 @@
 }
 
 .wrapper:hover {
-    border: 2px solid var(--ui-shade-7);
+    border: 2px solid var(--color-border-strong);
 }

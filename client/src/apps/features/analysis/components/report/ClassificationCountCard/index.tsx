@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Tooltip } from "react-tooltip";
 import { sumBy } from "lodash-es";
 
 import { Classification } from "shared/constants/Classification";
+import { classicalDepth } from "shared/lib/reporter/classification/brilliant";
 import PieceColour from "shared/constants/PieceColour";
 import {
     StateTreeNode,
@@ -19,16 +21,21 @@ import ClassificationCountCardProps from "./ClassificationCountCardProps";
 import * as styles from "./ClassificationCountCard.module.css";
 
 const excludedClassifications = [
-    Classification.FORCED,
-    Classification.RISKY
+    Classification.FORCED
 ];
 
 function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps) {
     const { t } = useTranslation("analysis");
 
-    useAnalysisBoardStore(state => state.currentStateTreeNodeUpdate);
-
+    const { currentStateTreeNode, setCurrentStateTreeNode } = useAnalysisBoardStore();
     const nodeChain = getNodeChain(analysisGame.stateTree);
+
+    function nextTricky() {
+        const index = nodeChain.indexOf(currentStateTreeNode);
+        const ordered = nodeChain.slice(index + 1).concat(nodeChain.slice(0, index + 1));
+        const target = ordered.find(node => node.state.classification == Classification.TRICKY);
+        if (target) setCurrentStateTreeNode(target);
+    }
 
     function getClassificationCount(
         chain: StateTreeNode[],
@@ -46,7 +53,7 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
 
     return <div className={styles.wrapper}>
         <table className={styles.classificationTable}>
-            <thead>
+            <thead><tr>
                 <th/>
                 <th className={styles.username}>
                     {analysisGame.players.white.username || "White"}
@@ -55,14 +62,24 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
                 <th className={styles.username}>
                     {analysisGame.players.black.username || "Black"}
                 </th>
-            </thead>
+            </tr></thead>
 
-            {Object.values(Classification)
+            <tbody>{Object.values(Classification)
                 .filter(classif => !excludedClassifications.includes(classif))
                 .map(classif => (
-                    <tr style={{ color: classificationColours[classif] }}>
+                    <tr key={classif} style={{ color: classificationColours[classif] }}>
                         <td className={styles.classificationNameCell}>
-                            {t(classificationNames[classif])}
+                            {classif == Classification.TRICKY && nodeChain.some(
+                                node => node.state.classification == Classification.TRICKY
+                            ) ? <button type="button" className={styles.jump} onClick={nextTricky}>
+                                {t(classificationNames[classif])} ↗
+                            </button> : t(classificationNames[classif])}
+                            {classif == Classification.BRILLIANT && <button
+                                type="button"
+                                className={styles.info}
+                                data-tooltip-id="brilliant-info"
+                                aria-label={t("brilliantInfo", { depth: classicalDepth })}
+                            >i</button>}
                         </td>
     
                         <td className={styles.classificationCountCell}>
@@ -86,8 +103,17 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
                         </td>
                     </tr>
                 ))
-            }
+            }</tbody>
         </table>
+        <Tooltip
+            id="brilliant-info"
+            content={t("brilliantInfo", { depth: classicalDepth })}
+            className={styles.infoTooltip}
+            positionStrategy="fixed"
+            openEvents={{ mouseenter: true, focus: true, click: true }}
+            closeEvents={{ mouseleave: true, blur: true }}
+            globalCloseEvents={{ escape: true, clickOutsideAnchor: true, scroll: true }}
+        />
     </div>;
 }
 

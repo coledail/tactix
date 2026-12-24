@@ -1,7 +1,3 @@
-.optionDefault:hover {
-    background-color: var(--ui-shade-3);
-}
-
-.optionDefault:active {
-    background-color: var(--ui-blue) !important;
+.optionDefault[aria-selected="true"] {
+    box-shadow: inset 3px 0 0 var(--color-accent);
 }

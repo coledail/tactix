@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { startTransition, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
@@ -7,7 +7,7 @@ import { StatusCodes } from "http-status-codes";
 import { FetchStatus } from "@tanstack/react-query";
 import { cloneDeep, omit } from "lodash-es";
 
-import { defaultAnalysedGame } from "shared/constants/utils";
+import { defaultAnalyzedGame } from "shared/constants/utils";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useAnalysisProgressStore from "../../stores/AnalysisProgressStore";
 import { useAnalysisGameStore } from "@analysis/stores/AnalysisGameStore";
@@ -29,7 +29,13 @@ import iconShare from "@assets/img/interface/share.svg";
 import iconSave from "@assets/img/interface/save.svg";
 
 function OptionsToolbar() {
-    const { t } = useTranslation(["analysis", "common"]);
+    const { t, i18n } = useTranslation(["analysis", "common"]);
+
+    // The appearance controls use the settings namespace. Load it in the
+    // background before the settings button is clicked.
+    useEffect(() => {
+        void i18n.loadNamespaces("settings");
+    }, [i18n, i18n.language]);
 
     const [ searchParams, setSearchParams ] = useSearchParams();
 
@@ -83,7 +89,7 @@ function OptionsToolbar() {
         setAnalysisError();
 
         // Reset analysis game & evaluation bar
-        const freshAnalysisGame = cloneDeep(defaultAnalysedGame);
+        const freshAnalysisGame = cloneDeep(defaultAnalyzedGame);
 
         setGameAnalysisOpen(false);
         setAnalysisGame(freshAnalysisGame);
@@ -160,7 +166,7 @@ function OptionsToolbar() {
                 icon={iconSettings}
                 iconSize={"35px"}
                 tooltipId={"options-toolbar-settings"}
-                onClick={() => setSettingsOpen(true)}
+                onClick={() => startTransition(() => setSettingsOpen(true))}
             />
 
             <Tooltip

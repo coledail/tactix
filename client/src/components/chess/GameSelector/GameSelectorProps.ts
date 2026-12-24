@@ -1,11 +1,13 @@
 import { CSSProperties } from "react";
 
 import Game from "shared/types/game/Game";
+import { GameSourceType } from "./GameSource";
 
 interface GameSelectorProps {
     style?: CSSProperties;
     saveLocalStorage?: boolean;
-    onGameSelect?: (game: Game | string | null) => void;
+    onGameSelect?: (game: Game | string | null, source: GameSourceType) => void;
+    onGameSourceChange?: (source: GameSourceType) => void;
 }
 
 export default GameSelectorProps;

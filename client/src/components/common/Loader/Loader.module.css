@@ -14,8 +14,8 @@
     height: 48px;
 
     border-radius: 100%;
-    border: 10px solid var(--ui-shade-5);
-    border-bottom-color: #47acff;
+    border: 10px solid var(--color-control);
+    border-bottom-color: var(--color-accent);
 
     animation: spin 1s linear infinite;
 }

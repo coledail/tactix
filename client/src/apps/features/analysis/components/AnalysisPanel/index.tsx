@@ -53,29 +53,35 @@ function AnalysisPanel({
 
             {gameAnalysisOpen && <TabBar/>}
 
-            <AnalysisProgress/>
+            <div className={styles.details}>
+                <AnalysisProgress/>
 
-            {(gameAnalysisOpen && settings.engine.enabled)
-                && <RealtimeEngineArea/>
-            }
+                {(gameAnalysisOpen && settings.engine.enabled)
+                    && <RealtimeEngineArea/>
+                }
 
-            {gameAnalysisOpen
-                && currentNode.state.move
-                && !settings.classifications.hide
-                && (
-                    settings.engine.enabled
-                    || currentNode.state.classification
-                )
-                && <ClassifiedMoveCard/>
-            }
+                {gameAnalysisOpen
+                    && currentNode.state.move
+                    && !settings.classifications.hide
+                    && (
+                        settings.engine.enabled
+                        || currentNode.state.classification
+                    )
+                    && <ClassifiedMoveCard/>
+                }
+            </div>
 
-            {gameAnalysisOpen
-                ? (activeTab == AnalysisTab.REPORT
-                    ? <GameReport/>
-                    : <GameAnalysis/>
-                )
-                : <GameSelection/>
-            }
+            <div className={`${styles.body} ${
+                !gameAnalysisOpen ? styles.gameSelectionBody : ""
+            }`}>
+                {gameAnalysisOpen
+                    ? (activeTab == AnalysisTab.REPORT
+                        ? <GameReport/>
+                        : <GameAnalysis/>
+                    )
+                    : <GameSelection/>
+                }
+            </div>
         </div>
 
         <div className={styles.traverserContainer}>

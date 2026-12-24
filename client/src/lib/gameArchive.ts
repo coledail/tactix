@@ -1,6 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 
-import { AnalysedGame, SerializedAnalysedGame } from "shared/types/game/AnalysedGame";
+import { AnalyzedGame, SerializedAnalyzedGame } from "shared/types/game/AnalyzedGame";
 import { GameArchive } from "shared/types/game/ArchivedGame";
 import { deserializeNode, serializeNode } from "shared/types/game/position/StateTreeNode";
 import APIResponse from "@/types/APIResponse";
@@ -20,14 +20,14 @@ export async function getArchivedGames(): APIResponse<{ games: GameArchive }> {
 
 export async function getArchivedGame(
     gameId: string
-): APIResponse<{ game: AnalysedGame }> {
+): APIResponse<{ game: AnalyzedGame }> {
     const response = await fetch(`/api/public/archived-game?id=${gameId}`);
 
     if (!response.ok) return { status: response.status };
 
-    const serializedGame: SerializedAnalysedGame = await response.json();
+    const serializedGame: SerializedAnalyzedGame = await response.json();
 
-    const game: AnalysedGame = {
+    const game: AnalyzedGame = {
         ...serializedGame,
         stateTree: deserializeNode(serializedGame.stateTree)
     };
@@ -36,7 +36,7 @@ export async function getArchivedGame(
 }
 
 export async function archiveGame(
-    game: AnalysedGame,
+    game: AnalyzedGame,
     gameId?: string
 ): APIResponse<{ id: string }> {
     const url = gameId

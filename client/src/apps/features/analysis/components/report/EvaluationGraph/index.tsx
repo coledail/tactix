@@ -9,7 +9,6 @@ import {
     ReferenceLine,
     ReferenceDot
 } from "recharts";
-import { max } from "lodash-es";
 
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import Evaluation from "shared/types/game/position/Evaluation";
@@ -27,30 +26,34 @@ import * as styles from "./EvaluationGraph.module.css";
 const highlightedClassifications: Classification[] = [
     Classification.BRILLIANT,
     Classification.CRITICAL,
+    Classification.TRICKY,
     Classification.INACCURACY,
     Classification.MISTAKE,
     Classification.BLUNDER
 ];
 
+const centipawnWinChanceGradient = 0.00368208;
+
 function getGraphY(
     node: StateTreeNode,
-    evaluation: Evaluation,
-    graphHeight: number
+    evaluation: Evaluation
 ) {
     if (evaluation.type == "mate") {
         if (evaluation.value == 0) {
             if (node.state.moveColour == undefined) {
-                return graphHeight / 2;
+                return 50;
             }
 
             return node.state.moveColour == PieceColour.WHITE
-                ? graphHeight : 0;
+                ? 100 : 0;
         }
 
-        return evaluation.value >= 0 ? graphHeight : 0;
+        return evaluation.value >= 0 ? 100 : 0;
     }
 
-    return evaluation.value + (graphHeight / 2);
+    return 100 / (
+        1 + Math.exp(-centipawnWinChanceGradient * evaluation.value)
+    );
 }
 
 function EvaluationGraph({
@@ -60,26 +63,16 @@ function EvaluationGraph({
     selectedIndex,
     onPointClick
 }: EvaluationGraphProps) {
-    const absoluteHighestValue = max(
-        nodes.map(node => Math.abs(
-            getTopEngineLine(node.state.engineLines)?.evaluation.value || 0
-        ))
-    ) || 0;
-
-    const yAxisPadding = absoluteHighestValue * 0.2;
-
     const dataPoints = nodes.map((node, index) => {
         const evaluation = getTopEngineLine(node.state.engineLines)?.evaluation
             || defaultEvaluation;
-
-        const graphHeight = (absoluteHighestValue + yAxisPadding) * 2;
 
         return {
             nodeId: node.id,
             state: node.state,
             evaluation: evaluation,
             x: index,
-            y: getGraphY(node, evaluation, graphHeight)
+            y: getGraphY(node, evaluation)
         } as EvaluationGraphPoint;
     });
 
@@ -94,7 +87,7 @@ function EvaluationGraph({
 
     const selectedPointColour = selectedPoint?.state.classification
         ? classificationColours[selectedPoint.state.classification]
-        : "gray";
+        : "var(--color-accent)";
 
     return <div className={styles.wrapper}>
         <ResponsiveContainer
@@ -113,22 +106,20 @@ function EvaluationGraph({
                 }}
             >
                 <XAxis hide dataKey="x"/>
-                <YAxis hide domain={[
-                    0, absoluteHighestValue * 2 + (yAxisPadding * 2)
-                ]}/>
+                <YAxis hide domain={[0, 100]}/>
 
                 <Area
                     dataKey="y"
                     type="monotone"
-                    fill="#fff"
+                    fill="var(--color-evaluation-light)"
                     fillOpacity={1}
                     strokeWidth={0}
                     isAnimationActive={false}
                 />
 
                 <ReferenceLine
-                    y={absoluteHighestValue + yAxisPadding}
-                    stroke="gray"
+                    y={50}
+                    stroke="var(--color-border-strong)"
                     strokeOpacity={0.5}
                     strokeWidth={2}
                 />

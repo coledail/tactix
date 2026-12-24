@@ -10,6 +10,7 @@ import ButtonColour from "@/components/common/Button/Colour";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import TextField from "@/components/common/TextField";
 import displayToast from "@/lib/toast";
+import { getThemeColour } from "@/lib/theme";
 
 import * as styles from "./AnnouncementEditor.module.css";
 
@@ -19,7 +20,7 @@ import iconInterfaceDelete from "@assets/img/interface/delete.svg";
 function AnnouncementEditor() {
     const { announcement: liveAnnouncement } = useAnnouncement();
 
-    const [ bannerColour, setBannerColour ] = useState("#000");
+    const [ bannerColour, setBannerColour ] = useState(() => getThemeColour("background"));
     const [ bannerColourPickerOpen, setBannerColourPickerOpen ] = useState(false);
 
     const [ bannerContent, setBannerContent ] = useState("");
@@ -73,7 +74,7 @@ function AnnouncementEditor() {
                 wrapperClassName={styles.editorField}
                 style={{
                     borderRadius: "10px",
-                    border: "3px solid #242424"
+                    border: "3px solid var(--color-border)"
                 }}
             />
 

@@ -12,8 +12,10 @@
             "chessCom": "चेस.कॉम उपयोगकर्ता नाम...",
             "lichess": "लिचेस उपयोगकर्ता नाम..."
         },
-        "searchGamesButton": "गेम्स खोजें",
+        "chooseGameButton": "गेम चुनें",
         "uploadPGNButton": "पीजीएन फ़ाइल अपलोड करें",
+        "selectedGame": "चुना गया गेम: {{white}} बनाम {{black}}",
+        "unknownPlayer": "अज्ञात खिलाड़ी",
         "errors": {
             "noGameSelected": "कृपया एक शतरंज का गेम चुनें",
             "invalidGame": "अमान्य खेल का विश्लेषण करने में नाकामी"
@@ -27,7 +29,10 @@
         "noGamesFound": "हम इस महीने कोई गेम्स नहीं ढूंढ सके",
         "selectedToast": "गेम चुना गया!"
     },
-    "analyseButton": "विश्लेषण करें",
+    "analyzeButton": "विश्लेषण करें",
+    "analyzeGameButton": "गेम का विश्लेषण करें",
+    "analyzeLatestGameButton": "नवीनतम गेम का विश्लेषण करें",
+    "analyzeSelectedGameButton": "चुने गए गेम का विश्लेषण करें",
     "analysisError": "विश्लेषण फेल हो गया; शायद आपके ब्राउज़र की समस्या है।",
     "stateTreeEditor": {
         "moveContextMenu": {
@@ -39,8 +44,6 @@
     "stateTreeTraverser": {
         "beginning": "शुरुआत पर जाएँ",
         "back": "आखिरी चाल",
-        "play": "खेलें",
-        "pause": "रोकें",
         "next": "अगली चाल",
         "end": "अंत तक जाएं"
     },
@@ -74,8 +77,7 @@
             "mistake": "एक गलती है",
             "blunder": "एक गलती है",
             "forced": "जबरदस्ती किया जाता है",
-            "theory": "यह सिद्धांत है",
-            "risky": "ये एक जोखिम भरा आइडिया है"
+            "theory": "यह सिद्धांत है"
         }
     }
 }

@@ -50,9 +50,9 @@ function EngineLine({ line }: EngineLineProps) {
             className={styles.evaluation}
             style={{
                 backgroundColor: line.evaluation.value >= 0
-                    ? "#fff" : "#0c0c0c",
+                    ? "var(--color-evaluation-light)" : "var(--color-evaluation-dark)",
                 color: line.evaluation.value >= 0
-                    ? "#0c0c0c" : "#fff"
+                    ? "var(--color-evaluation-dark)" : "var(--color-evaluation-light)"
             }}
         >
             {

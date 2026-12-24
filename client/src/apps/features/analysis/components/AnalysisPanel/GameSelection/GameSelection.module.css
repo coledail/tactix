@@ -1,6 +1,22 @@
+.wrapper {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+}
+
+.actionFooter {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+}
+
 .statusMessage {
     text-align: center;
     width: 100%;
     
-    color: grey;
+    color: var(--color-text-muted);
 }

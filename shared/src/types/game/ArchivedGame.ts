@@ -1,7 +1,7 @@
-import AnalysedGame from "./AnalysedGame";
+import AnalyzedGame from "./AnalyzedGame";
 
 export type ArchivedGameMetadata = (
-    Omit<AnalysedGame, "stateTree" | "pgn">
+    Omit<AnalyzedGame, "stateTree" | "pgn">
 );
 
 export type ArchivedGame = (

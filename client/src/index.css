@@ -14,41 +14,132 @@
 }
 
 :root {
-    --ui-blue: #467de8;
-    --ui-lavender: #625eb1;
-    --ui-shade-1: #101216;
-    --ui-shade-2: #17191e;
-    --ui-shade-3: #1f2125;
-    --ui-shade-4: #2c2f35;
-    --ui-shade-5: #3b3e43;
-    --ui-shade-6: #3e4349;
-    --ui-shade-7: #50575f;
+    color-scheme: dark;
 
-    --rt-color-dark: #111 !important;
+    /* Tactix brand palette */
+    --color-black: #111314;
+    --color-blue: #1c4286;
+    --color-violet: #a36aa5;
+    --color-cinnamon: #fdc57e;
+
+    /* Surfaces and controls */
+    --color-background: var(--color-black);
+    --color-surface: #1b1e20;
+    --color-surface-raised: #232729;
+    --color-surface-hover: #2d3235;
+    --color-control: var(--color-surface-hover);
+    --color-border: #3c4246;
+    --color-border-strong: #626b70;
+    --color-button-shadow: var(--color-background);
+
+    /* Text and interaction */
+    --color-text: #f3f0eb;
+    --color-text-muted: #b0b5b8;
+    --color-primary: var(--color-blue);
+    --color-primary-shadow: #142e5d;
+    --color-accent: var(--color-cinnamon);
+    --color-on-accent: var(--color-black);
+    --color-link-on-background: var(--color-violet);
+    --color-link: #c393c5;
+    --color-focus: var(--color-cinnamon);
+
+    /* Semantic feedback and chess side colors */
+    --color-danger: #a93338;
+    --color-danger-text: #ff9999;
+    --color-success: #28683f;
+    --color-success-text: #80ca97;
+    --color-warning: var(--color-accent);
+    --color-evaluation-light: var(--color-text);
+    --color-evaluation-dark: var(--color-black);
+    --color-board-mark: #eb6150;
+    --color-drawn-arrow: var(--color-cinnamon);
+    --color-continuation-arrow: var(--color-blue);
+
+    /* Transparent surface treatments */
+    --color-overlay-faint: rgba(0, 0, 0, 0.05);
+    --color-overlay-light: rgba(0, 0, 0, 0.1);
+    --color-overlay-subtle: rgba(0, 0, 0, 0.15);
+    --color-overlay-medium: rgba(0, 0, 0, 0.25);
+    --color-shadow: rgba(0, 0, 0, 0.5);
+    --color-overlay-strong: rgba(0, 0, 0, 0.6);
+    --color-overlay-heavy: rgba(0, 0, 0, 0.7);
+    --color-hover-faint: color-mix(in srgb, var(--color-text) 5%, transparent);
+    --color-hover-overlay: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --color-surface-translucent: color-mix(in srgb, var(--color-surface-raised) 60%, transparent);
+    --color-info-background: var(--color-primary);
+    --color-success-background: color-mix(in srgb, var(--color-success) 45%, var(--color-surface));
+    --color-warning-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-surface));
+    --color-danger-background: color-mix(in srgb, var(--color-danger) 45%, var(--color-surface));
+
+    /* Third-party control themes */
+    --rt-color-dark: var(--color-surface-raised) !important;
+    --rt-color-white: var(--color-text) !important;
+    --toastify-color-dark: var(--color-surface-raised);
+    --toastify-text-color-dark: var(--color-text);
+    --toastify-color-info: var(--color-link);
+    --toastify-color-success: var(--color-success-text);
+    --toastify-color-warning: var(--color-warning);
+    --toastify-color-error: var(--color-danger-text);
+    --toastify-color-progress-dark: var(--color-accent);
 }
 
 body {
     margin: 0;
     overflow-x: hidden;
-
-    background-color: var(--ui-shade-1);
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
 * {
     font-family: "Noto Sans";
 }
 
+a {
+    color: var(--color-link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+input, select, textarea, progress {
+    accent-color: var(--color-accent);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+* {
+    scrollbar-color: var(--color-border-strong) var(--color-surface);
+}
+
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
-
-    background-color: #424242;
+    background-color: var(--color-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: white;
+    background-color: var(--color-border-strong);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
 }
 
 ::-webkit-scrollbar-corner {
-    background-color: #919191;
+    background-color: var(--color-surface);
 }

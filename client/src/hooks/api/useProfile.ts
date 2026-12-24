@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { staticSite } from "@/lib/staticSite";
 import { UserProfile, AuthedUserProfile } from "shared/types/UserProfile";
 
 type PageShowListener = Parameters<typeof addEventListener<"pageshow">>[1];
@@ -28,6 +29,7 @@ export function usePublicProfile(username: string) {
 export function useAuthedProfile() {
     const { data: profile, status, refetch } = useQuery({
         queryKey: ["profile"],
+        enabled: !staticSite,
         queryFn: async () => {
             const profileResponse = await fetch("/api/account/profile");
             if (!profileResponse.ok) throw new Error();
@@ -42,7 +44,7 @@ export function useAuthedProfile() {
 
     useEffect(() => {
         const refetchPersisted: PageShowListener = event => {
-            if (event.persisted) refetch();
+            if (!staticSite && event.persisted) refetch();
         };
 
         addEventListener("pageshow", refetchPersisted);

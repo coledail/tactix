@@ -1,6 +1,6 @@
 {
     "scripts": {
-        "build": "tsc && tsc-alias -f",
+        "build": "tsc && tsc-alias -f --outDir dist",
         "check": "tsc --noEmit"
     },
     "dependencies": {

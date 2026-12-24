@@ -3,5 +3,5 @@
     width: 2px;
     height: 32px;
     
-    background-color: gray;
+    background-color: var(--color-text-muted);
 }

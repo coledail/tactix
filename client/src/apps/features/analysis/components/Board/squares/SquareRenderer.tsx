@@ -55,7 +55,7 @@ function createSquareRenderer(
 
         const highlightColour = node.state.classification
             ? classificationColours[node.state.classification]
-            : "#ffff33";
+            : "var(--color-accent)";
 
         const [ piece, ...notations ] = getSquareElements(children);
 

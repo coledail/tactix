@@ -5,6 +5,7 @@ import { Move } from "chess.js";
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import PlayerProfile from "shared/types/game/PlayerProfile";
 import Evaluation from "shared/types/game/position/Evaluation";
+import type { PieceTheme } from "@/constants/PieceTheme";
 
 interface BoardProps {
     className?: string;
@@ -20,7 +21,7 @@ interface BoardProps {
     theme?: {
         lightSquareColour?: string;
         darkSquareColour?: string;
-        pieceSet?: string;
+        pieceSet?: PieceTheme;
     };
     piecesDraggable?: boolean;
     enableClassifications?: boolean;

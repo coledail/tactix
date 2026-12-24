@@ -1,3 +1,9 @@
+# Tactix
+
+[Standalone build, Tricky move analysis and comparison guide](docs/tactix.md)
+
+This fork builds on WintrChess. The upstream project information follows.
+
 > [!IMPORTANT]
 > Looking for maintainers! Please join [the Discord server](https://discord.com/invite/XxtsAzPyCb) and open a ticket to apply :)
 
@@ -8,7 +14,7 @@
 </h1>
 
 <p align="center">
-    A website that analyses Chess games with move classifications, for free.
+    A website that analyzes Chess games with move classifications, for free.
 </p>
 
 <p align="center">

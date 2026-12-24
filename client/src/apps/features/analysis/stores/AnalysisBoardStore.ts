@@ -9,7 +9,6 @@ interface AnalysisBoardStore {
     currentStateTreeNode: StateTreeNode;
     currentStateTreeNodeUpdate: boolean;
     boardFlipped: boolean;
-    autoplayEnabled: boolean;
 
     selectedSourceSquare?: Square;
     playableSquares: Square[];
@@ -19,7 +18,6 @@ interface AnalysisBoardStore {
     setCurrentStateTreeNode: Dispatch<SetStateAction<StateTreeNode>>;
     dispatchCurrentNodeUpdate: () => void;
     setBoardFlipped: (flipped: boolean) => void;
-    setAutoplayEnabled: (enabled: boolean) => void;
 
     setSelectedSourceSquare: (square?: Square) => void;
     setPlayableSquares: (squares: Square[]) => void;
@@ -33,7 +31,6 @@ const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
     ),
     currentStateTreeNodeUpdate: false,
     boardFlipped: false,
-    autoplayEnabled: false,
 
     playableSquares: [],
     capturableSquares: [],
@@ -57,10 +54,6 @@ const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
 
     setBoardFlipped(flipped) {
         set({ boardFlipped: flipped });
-    },
-
-    setAutoplayEnabled(enabled) {
-        set({ autoplayEnabled: enabled });
     },
 
     setSelectedSourceSquare(square) {

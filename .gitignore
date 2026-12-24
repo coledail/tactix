@@ -4,3 +4,11 @@ node_modules
 .vs
 .VSCodeCounter
 .vscode
+/comparisons/
+tactix-comparison*.json
+/client/public/engines/stockfish-19-single.js
+/client/public/engines/stockfish-19-single.wasm
+/client/public/engines/stockfish-19-single.*.download
+/client/public/engines/stockfish-19-lite-single.js
+/client/public/engines/stockfish-19-lite-single.wasm
+/client/public/engines/stockfish-19-lite-single.*.download

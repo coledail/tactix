@@ -10,7 +10,7 @@
     height: 100vh;
     z-index: 1000;
 
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--color-overlay-strong);
     cursor: default;
 }
 
@@ -19,7 +19,8 @@
     box-sizing: border-box;
 
     border-radius: 10px;
-    background-color: var(--ui-shade-3);
+    background-color: var(--color-surface);
+    box-shadow: 0 8px 30px var(--color-shadow);
 }
 
 .closeButton {
@@ -28,5 +29,5 @@
     top: 5px;
     right: 5px;
 
-    background-color: var(--ui-shade-2);
+    background-color: var(--color-control);
 }

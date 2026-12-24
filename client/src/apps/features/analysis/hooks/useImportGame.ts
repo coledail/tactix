@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import AnalysedGame from "shared/types/game/AnalysedGame";
+import AnalyzedGame from "shared/types/game/AnalyzedGame";
 import { GameSelectorButton, GameSource } from "@/components/chess/GameSelector/GameSource";
 import useGameSelector, { SelectedGame } from "@/hooks/useGameSelector";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
@@ -12,6 +12,7 @@ import {
 } from "@/lib/profileImages";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
+import { staticSite } from "@/lib/staticSite";
 import parsePgn from "@/lib/games/pgn";
 import parseFenString from "@/lib/games/fen";
 
@@ -98,7 +99,7 @@ function useImportGame() {
         }
 
         // Set analysis game to the selected one
-        const analysisGame: AnalysedGame = {
+        const analysisGame: AnalyzedGame = {
             ...importedGame!,
             stateTree: parseStateTree(importedGame!)
         };
@@ -108,7 +109,7 @@ function useImportGame() {
         setGameAnalysisOpen(true);
 
         // Load profile images from Chess.com if it is possible
-        if (isGameFromChessCom(importedGame!)) {
+        if (!staticSite && isGameFromChessCom(importedGame!)) {
             getChessComProfileImages(importedGame!).then(images => {
                 analysisGame.players.white.image = images.white;
                 analysisGame.players.black.image = images.black;

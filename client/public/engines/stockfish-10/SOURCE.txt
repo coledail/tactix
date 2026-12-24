@@ -1,0 +1,6 @@
+Stockfish 10, multi-variant build by Niklas Fiekas, GPLv3 (see Copying.txt).
+Unmodified browser builds from stockfish.js 10.0.2
+https://registry.npmjs.org/stockfish.js/-/stockfish.js-10.0.2.tgz
+
+Corresponding source and build instructions
+https://github.com/niklasf/stockfish.js/tree/e105072e84cf8ee5dd5219e2c5be29c3b8bf8a5a

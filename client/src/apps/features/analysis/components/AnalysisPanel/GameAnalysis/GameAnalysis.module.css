@@ -1,5 +1,21 @@
-.stateTreeEditor {
-    background-color: var(--ui-shade-2);
-    border-radius: 10px;
-    padding: 7px 10px;
+.moveList {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--color-surface-raised);
+    border-radius: 6px;
+    padding: 6px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+
+@media (max-width: 900px) {
+    .moveList {
+        flex: auto;
+        max-height: 45dvh;
+        min-height: 100px;
+    }
 }
