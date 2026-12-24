@@ -1,5 +1,3 @@
-import { Chess } from "chess.js";
-
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import { parseSanMove } from "shared/lib/utils/chess";
 
@@ -8,26 +6,18 @@ import iconCheck from "@assets/audio/check.mp3";
 import iconCapture from "@assets/audio/capture.mp3";
 import iconCastle from "@assets/audio/castle.mp3";
 import iconPromote from "@assets/audio/promote.mp3";
-import iconGameend from "@assets/audio/gameend.mp3";
 
 const moveSounds = {
     move: iconMove,
     check: iconCheck,
     capture: iconCapture,
     castle: iconCastle,
-    promote: iconPromote,
-    gameEnd: iconGameend
+    promote: iconPromote
 };
 
 function playBoardSound(node: StateTreeNode) {
     const move = node.state.move;
     if (!move) return;
-
-    const board = new Chess(node.state.fen);
-
-    if (board.isGameOver()) {
-        new Audio(moveSounds.gameEnd).play();
-    }
 
     const parsedMove = parseSanMove(move.san);
 
