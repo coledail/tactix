@@ -19,12 +19,12 @@
     padding: 6px;
     border: none;
     border-radius: var(--analysis-row-radius, 10px);
-    background-color: var(--color-surface-raised);
+    background-color: transparent;
 
     cursor: pointer;
-    transition: filter 0.3s ease;
+    transition: background-color 120ms ease;
 }
 
 .moveButton:hover {
-    filter: brightness(1.12);
+    background-color: var(--color-surface-hover);
 }

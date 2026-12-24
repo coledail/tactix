@@ -1,19 +1,20 @@
-.button {
+:where(.button) {
     display: inline-flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
     padding: 10px;
 
-    border: none;
-    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
     background-color: var(--color-control);
     color: var(--color-text);
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
 
     cursor: pointer;
 
-    transition: filter 0.3s ease;
+    transition: filter 120ms ease, background-color 120ms ease, color 120ms ease;
 }
 
 .button:hover {

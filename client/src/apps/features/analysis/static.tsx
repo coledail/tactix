@@ -1,7 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ToastContainer } from "react-toastify";
 
 import Analysis from "./pages/Analysis";
 import "@/i18n";
@@ -36,7 +35,6 @@ function App() {
             </header>
             <Analysis/>
         </main>
-        <ToastContainer/>
     </QueryClientProvider>;
 }
 

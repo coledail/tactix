@@ -13,6 +13,8 @@ import SwitchSetting from "@/components/settings/SwitchSetting";
 import Button from "@/components/common/Button";
 import { getAnalysisWorkerCount, getAnalysisWorkerLimits } from "@analysis/lib/analysisResponsiveness";
 
+import Separator from "@/components/common/Separator";
+import * as categoryStyles from "@/components/settings/Category.module.css";
 import * as styles from "../SettingsDialog.module.css";
 
 const engineVersionOptions = [
@@ -61,10 +63,11 @@ function EngineOptionsArea() {
         }
     ], [i18n.language]);
 
-    return <>
-        <span className={styles.header}>
+    return <div className={categoryStyles.wrapper}>
+        <b className={categoryStyles.header}>
             {t("settings.engine.title")}
-        </span>
+        </b>
+        <Separator className={categoryStyles.separator} />
 
         <span className={styles.setting}>
             <span>{t("enabled", { ns: "common" })}</span>
@@ -281,7 +284,7 @@ function EngineOptionsArea() {
                 }}
             />
         </div>
-    </>;
+    </div>;
 }
 
 export default EngineOptionsArea;

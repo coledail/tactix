@@ -12,7 +12,6 @@ import useRealtimeEngineStore from "@analysis/stores/RealtimeEngineStore";
 import Button from "@/components/common/Button";
 import SettingsDialog from "../SettingsDialog";
 import ShareDialog from "../ShareDialog";
-import displayToast from "@/lib/toast";
 import { saveArchivedGame } from "@/lib/gameArchive";
 import { ArchiveRecord, makeArchiveRecord, restoreArchiveRecord } from "shared/lib/archive";
 import { reviews } from "@analysis/lib/comparisonReview";
@@ -28,6 +27,7 @@ import iconFlip from "@assets/img/interface/flip.svg";
 import iconSettings from "@assets/img/interface/settings.svg";
 import iconShare from "@assets/img/interface/share.svg";
 import iconArchive from "@assets/img/icons/archive.svg";
+import iconCheck from "@assets/img/interface/check.svg";
 import iconSave from "@assets/img/interface/save.svg";
 
 function OptionsToolbar() {
@@ -73,6 +73,18 @@ function OptionsToolbar() {
     const [ shareOpen, setShareOpen ] = useState(false);
 
     const [ saving, setSaving ] = useState(false);
+    const [ saveResult, setSaveResult ] = useState<"saved" | "failed">();
+
+    useEffect(() => {
+        setSaveResult(undefined);
+    }, [analysisGame.stateTree]);
+
+    useEffect(() => {
+        if (saveResult != "saved") return;
+        const timer = setTimeout(() => setSaveResult(undefined), 2000);
+        return () => clearTimeout(timer);
+    }, [saveResult]);
+
     const [ archiveOpen, setArchiveOpen ] = useState(false);
     const busy = useAnalysisProgressStore(state => state.analysisStatus !== AnalysisStatus.INACTIVE);
     const archiveId = useAnalysisGameStore(state => state.archiveId);
@@ -102,17 +114,21 @@ function OptionsToolbar() {
     }
 
     async function saveToArchive() {
+        setSaveResult(undefined);
         setSaving(true);
         try {
             const id = archiveId || crypto.randomUUID();
             const record = makeArchiveRecord(analysisGame, id, reviews.get(analysisGame.stateTree),
                 useAnalysisGameStore.getState().analysisSettings);
             await saveArchivedGame(record);
-            if (useAnalysisGameStore.getState().analysisGame.stateTree === analysisGame.stateTree)
+            if (useAnalysisGameStore.getState().analysisGame.stateTree === analysisGame.stateTree) {
                 useAnalysisGameStore.getState().setArchiveId(id);
-            displayToast({ message: "Analysis saved locally.", theme: "success" });
+                setSaveResult("saved");
+            }
         } catch {
-            displayToast({ message: "Unable to save analysis. Check browser storage.", theme: "error" });
+            if (useAnalysisGameStore.getState().analysisGame.stateTree === analysisGame.stateTree) {
+                setSaveResult("failed");
+            }
         } finally {
             setSaving(false);
         }
@@ -174,20 +190,24 @@ function OptionsToolbar() {
                 onClick={() => setShareOpen(true)}
             />
 
+            <Button className={styles.optionButton} icon={iconArchive} iconSize="26px"
+                tooltipId="analysis-controls" tooltipContent="Archive"
+                disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
+
             {gameAnalysisOpen && <Button
                 className={styles.optionButton}
-                icon={iconSave}
+                icon={saveResult == "saved" ? iconCheck : iconSave}
                 iconSize="26px"
                 tooltipId="analysis-controls"
-                tooltipContent={t("optionsToolbar.save")}
+                tooltipContent={saveResult == "saved" ? "Saved locally" : t("optionsToolbar.save")}
                 disabled={saving || busy}
                 onClick={saveToArchive}
             />}
-
-            <Button className={styles.optionButton} icon={iconArchive} iconSize="26px"
-                tooltipId="analysis-controls" tooltipContent="Saved analyses"
-                disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
         </div>
+
+        {saveResult == "failed" && <div role="alert" className={styles.saveError}>
+            Unable to save analysis. Check browser storage and try again.
+        </div>}
 
         {archiveOpen && <ArchiveDialog onClose={() => setArchiveOpen(false)} onOpen={openArchived}
             onDelete={id => {

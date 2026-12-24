@@ -7,7 +7,7 @@
     "settings": {
         "title": "Analysis Settings",
         "appearance": {
-            "title": "Board appearance"
+            "title": "Board Appearance"
         },
         "engine": {
             "workers": "Workers",
@@ -54,6 +54,7 @@
             "lichess": "Lichess username..."
         },
         "chooseGameButton": "Choose game",
+        "refreshGames": "Refresh",
         "uploadPGNButton": "Upload PGN File",
         "selectedGame": "Selected game: {{white}} vs {{black}}",
         "unknownPlayer": "Unknown player",
@@ -71,8 +72,7 @@
         "loadingLong": "This is taking a while, please wait...",
         "userNotFound": "We couldn't find an account with this username.",
         "noGamesFound": "We couldn't find any games for this month.",
-        "unknownError": "Unknown error while searching games.",
-        "selectedToast": "Game selected!"
+        "unknownError": "Unknown error while searching games."
     },
     "analyzeButton": "Analyze",
     "analyzeGameButton": "Analyze game",
@@ -109,6 +109,8 @@
         "analysis": "Analysis"
     },
     "accuraciesCard": {
+        "white": "White",
+        "black": "Black",
         "title": "Accuracies"
     },
     "classificationDescriptions": {

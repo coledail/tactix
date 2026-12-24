@@ -23,26 +23,3 @@
     outline-width: 2px;
     outline-color: var(--color-focus);
 }
-
-.copyWrapper {
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 5px;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-
-    background-color: var(--color-surface);
-
-    cursor: pointer;
-    transition-duration: 0.3s;
-}
-
-.copyWrapper:hover {
-    background-color: var(--color-background);
-}
-
-.copyWrapper > img {
-    width: 100%;
-}

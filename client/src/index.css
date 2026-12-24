@@ -8,11 +8,6 @@
     src: url("../public/fonts/notosans.ttf");
 }
 
-@font-face {
-    font-family: "Nunito";
-    src: url("../public/fonts/nunito.ttf")
-}
-
 :root {
     color-scheme: dark;
 
@@ -34,9 +29,9 @@
 
     /* Text and interaction */
     --color-text: #f3f0eb;
-    --color-text-muted: #b0b5b8;
+    --color-text-muted: #a2a8ac;
     --color-primary: var(--color-blue);
-    --color-primary-shadow: #142e5d;
+    --font-score: "JetBrains Mono", monospace;
     --color-accent: var(--color-cinnamon);
     --color-on-accent: var(--color-black);
     --color-link-on-background: var(--color-violet);
@@ -76,13 +71,6 @@
     --rt-color-white: var(--color-text) !important;
     --rt-opacity: 1 !important;
     --rt-transition-show-delay: 0.08s !important;
-    --toastify-color-dark: var(--color-surface-raised);
-    --toastify-text-color-dark: var(--color-text);
-    --toastify-color-info: var(--color-link);
-    --toastify-color-success: var(--color-success-text);
-    --toastify-color-warning: var(--color-warning);
-    --toastify-color-error: var(--color-danger-text);
-    --toastify-color-progress-dark: var(--color-accent);
 }
 
 body {
@@ -93,7 +81,11 @@ body {
 }
 
 * {
-    font-family: "Noto Sans";
+    font-family: "Noto Sans", Arial, sans-serif;
+}
+
+.react-tooltip {
+    border: 1px solid var(--color-border);
 }
 
 a {

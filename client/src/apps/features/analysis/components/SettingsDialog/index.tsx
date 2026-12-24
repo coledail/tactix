@@ -5,6 +5,7 @@ import Dialog from "@/components/common/Dialog";
 import LoadingPlaceholder from "@/components/layout/LoadingPlaceholder";
 import LocalStorageKey from "@/constants/LocalStorageKey";
 import languages from "@/i18n/languages";
+import DropdownSetting from "@/components/settings/DropdownSetting";
 
 import EngineOptionsArea from "./EngineOptionsArea";
 import ClassificationOptionsArea from "./ClassificationOptionsArea";
@@ -13,16 +14,16 @@ import BoardAndPieces from "@/components/settings/BoardAndPieces";
 import SettingsDialogProps from "./SettingsDialogProps";
 import * as styles from "./SettingsDialog.module.css";
 
-import iconIconsEngine from "@assets/img/icons/engine.svg";
+const languageOptions = languages.map(({ id, label }) => ({ value: id, label }));
 
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t, i18n } = useTranslation(["analysis", "common"]);
     const [ appearanceOpen, setAppearanceOpen ] = useState(false);
     const selectedLanguage = i18n.language?.split("-")[0].toLowerCase();
-    const language = languages.find(option => option.id === selectedLanguage)?.id ?? "en";
+    const language = languageOptions.find(option => option.value === selectedLanguage)
+        ?? languageOptions.find(option => option.value === "en");
 
-    function changeLanguage(event: React.ChangeEvent<HTMLSelectElement>) {
-        const id = event.target.value;
+    function changeLanguage(id: string) {
         void i18n.changeLanguage(id);
         localStorage.setItem(LocalStorageKey.PREFERRED_LANGUAGE, id);
     }
@@ -32,11 +33,6 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
         onClose={onClose}
     >
         <div className={styles.header} style={{ paddingRight: "50px" }}>
-            <img
-                src={iconIconsEngine}
-                height={30}
-            />
-
             <button
                 className={styles.tab}
                 aria-pressed={!appearanceOpen}
@@ -59,14 +55,17 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
                     <BoardAndPieces/>
                 </Suspense>
             ) : <>
-                <label className={styles.setting}>
-                    {t("language", { ns: "common" })}
-                    <select className={styles.languageSelect} value={language} onChange={changeLanguage}>
-                        {languages.map(option => <option key={option.id} value={option.id} lang={option.id}>
-                            {option.label}
-                        </option>)}
-                    </select>
-                </label>
+                <div className={styles.setting}>
+                    <span>{t("language", { ns: "common" })}</span>
+                    <DropdownSetting
+                        ariaLabel={t("language", { ns: "common" })}
+                        options={languageOptions}
+                        value={language}
+                        onSelect={option => {
+                            if (option) changeLanguage(option.value);
+                        }}
+                    />
+                </div>
                 <EngineOptionsArea/>
                 <ClassificationOptionsArea/>
             </>}

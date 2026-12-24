@@ -19,9 +19,9 @@ function SwitchSetting({
             onChange(newChecked);
         }}
         height={25}
-        onColor={getThemeColour("accent")}
+        onColor={getThemeColour("primary")}
         offColor={getThemeColour("border-strong")}
-        onHandleColor={getThemeColour("on-accent")}
+        onHandleColor={getThemeColour("text")}
         offHandleColor={getThemeColour("text")}
         activeBoxShadow="0 0 0 2px var(--color-focus)"
         uncheckedIcon={false}

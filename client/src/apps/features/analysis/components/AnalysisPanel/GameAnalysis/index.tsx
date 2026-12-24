@@ -19,7 +19,7 @@ function GameAnalysis() {
 
     useEffect(() => {
         const list = moveListRef.current;
-        const activeMove = list?.querySelector<HTMLElement>('[data-current-move="true"]');
+        const activeMove = list?.querySelector<HTMLElement>("[data-current-move=true]");
         if (!list || !activeMove) return;
 
         const bounds = list.getBoundingClientRect();

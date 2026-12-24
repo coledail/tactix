@@ -3,14 +3,14 @@
     flex: 1 1 auto;
     flex-direction: column;
     min-height: 0;
-    gap: 6px;
+    gap: 8px;
 }
 
 .actionFooter {
     display: flex;
     flex-shrink: 0;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin-top: auto;
 }
 

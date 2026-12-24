@@ -21,10 +21,11 @@
         "no": "No"
     },
     "shareGame": {
+        "copy": "Copy",
         "copyFEN": "Copy FEN",
-        "copyFENToast": "Copied FEN!",
+        "copied": "Copied",
         "copyPGN": "Copy PGN",
-        "copyPGNToast": "Copied PGN!"
+        "failed": "Copy failed. Check clipboard permissions."
     },
     "gameListing": {
         "gameResults": {

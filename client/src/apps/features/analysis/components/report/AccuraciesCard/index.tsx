@@ -13,19 +13,25 @@ function AccuraciesCard({ accuracies }: AccuraciesCardProps) {
         </div>
 
         <div className={styles.accuracies}>
-            <div className={`${styles.accuracy} ${styles.whiteAccuracy}`}>
-                {accuracies.white
-                    ? accuracies.white.toFixed(1) + "%"
-                    : "N/A"
-                }
-            </div>
-
-            <div className={`${styles.accuracy} ${styles.blackAccuracy}`}>
-                {accuracies.black
-                    ? accuracies.black.toFixed(1) + "%"
-                    : "N/A"
-                }
-            </div>
+            {(["white", "black"] as const).map(side => <div
+                key={side}
+                className={styles.accuracy}
+            >
+                <span className={styles.side} title={t("accuraciesCard." + side)}>
+                    <span
+                        className={styles.sideMarker}
+                        data-side={side}
+                        aria-hidden="true"
+                    />
+                    <span className={styles.sideLabel}>{t("accuraciesCard." + side)}</span>
+                </span>
+                <span className={styles.value}>
+                    {Number.isFinite(accuracies[side])
+                        ? accuracies[side].toFixed(1) + "%"
+                        : "N/A"
+                    }
+                </span>
+            </div>)}
         </div>
     </div>;
 }

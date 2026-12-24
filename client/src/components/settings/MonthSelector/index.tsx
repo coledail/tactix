@@ -14,41 +14,24 @@ function MonthSelector({
     allowFuture, 
     locked
 }: MonthSelectorProps) {
-    const [ year, setYear ] = useState(new Date().getFullYear());
-    const [ month, setMonth ] = useState(new Date().getMonth());
+    const [ date, setDate ] = useState(() => new Date());
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const nextDisabled = locked || (!allowFuture && new Date(year, month + 1, 1) > new Date());
 
     function incrementMonth(offset: number) {
-        if (locked) return;
-
-        let newMonth = month + offset;
-        let newYear = year;
-
-        const currentDate = new Date();
-        if (
-            newMonth > currentDate.getMonth() 
-            && newYear >= currentDate.getFullYear()
-            && !allowFuture
-        ) return;
-
-        if (newMonth >= 12) {
-            newYear += Math.floor(newMonth / 12);
-            newMonth %= 12;
-        } else if (newMonth < 0) {
-            newYear += Math.floor(newMonth / 12);
-            newMonth = 12 + newMonth;
-        }
-
-        setMonth(newMonth);
-        setYear(newYear);
-
-        onMonthChange?.(newMonth + 1, newYear);
+        const next = new Date(year, month + offset, 1);
+        setDate(next);
+        onMonthChange?.(next.getMonth() + 1, next.getFullYear());
     }
 
     return <div className={styles.wrapper}>
         <Button
             className={styles.selectorButton}
             icon={iconInterfaceBack}
-            iconSize="30px"
+            disabled={locked}
+            tooltipContent="Previous month"
+            iconSize="22px"
             onClick={() => incrementMonth(-1)}
         />
 
@@ -57,7 +40,9 @@ function MonthSelector({
         <Button
             className={styles.selectorButton}
             icon={iconInterfaceNext}
-            iconSize="30px"
+            disabled={nextDisabled}
+            tooltipContent="Next month"
+            iconSize="22px"
             onClick={() => incrementMonth(1)}
         />
     </div>;

@@ -34,7 +34,8 @@ function Button({
     >
         {icon && <img
             src={icon}
-            height={iconSize || "22px"}
+            alt=""
+            style={{ width: iconSize || "22px", height: iconSize || "22px", flexShrink: 0 }}
         />}
 
         {children}

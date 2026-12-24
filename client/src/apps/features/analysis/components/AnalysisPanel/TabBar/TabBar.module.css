@@ -1,53 +1,36 @@
 .wrapper {
     display: flex;
-    padding: 5px;
-    box-sizing: border-box;
-
-    border-radius: 10px;
-
-    background-color: var(--color-surface-raised);
+    border-bottom: 1px solid var(--color-border);
 }
 
-.button {
-    margin-bottom: 3px;
-    width: 50%;
-
-    background-color: color-mix(in srgb, var(--tab-color) 50%, var(--color-surface));
+.wrapper .button {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    padding: 8px 4px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
     color: var(--color-text-muted);
-    box-shadow: 0 3px 0 var(--color-button-shadow);
-
-    transform: translateY(0px);
     overflow-wrap: anywhere;
+}
 
-    transition: transform 0.3s ease, filter 0.3s ease;
+.button img {
+    opacity: 0.65;
 }
 
 .button:hover {
-
-    filter: brightness(1.1) !important;
-}
-
-.button:active {
-    box-shadow: 0 0 0 var(--color-button-shadow);
-    transform: translateY(3px);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    filter: none;
 }
 
 .button[aria-pressed="true"] {
-    background-color: var(--tab-color);
+    border-bottom-color: var(--color-accent);
     color: var(--color-text);
-    box-shadow: inset 0 -2px 0 var(--color-accent), 0 3px 0 var(--color-button-shadow);
 }
 
-.reportButton {
-    --tab-color: var(--color-primary);
-
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid var(--color-surface-hover);
-}
-
-.analysisButton {
-    --tab-color: color-mix(in srgb, var(--color-violet) 72%, var(--color-background));
-
-    border-radius: 0 10px 10px 0;
-    border-left: 1px solid var(--color-surface-hover);
+.button:hover img, .button[aria-pressed="true"] img {
+    opacity: 1;
 }

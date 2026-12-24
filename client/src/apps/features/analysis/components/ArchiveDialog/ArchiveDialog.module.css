@@ -1,16 +1,125 @@
 .dialog {
+    display: flex;
+    flex-direction: column;
     width: min(680px, 94vw);
     max-height: 88dvh;
-    overflow: auto;
-    scrollbar-gutter: stable;
-    padding: 24px;
+    overflow: hidden;
+    padding: 20px;
     color: var(--color-text);
 }
-.dialog h2 { margin: 0 42px 8px 0; }
-.dialog p { color: var(--color-text-muted); margin: 8px 0 16px; }
-.import { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.import input { max-width: 100%; }
-.list { display: grid; gap: 12px; margin-top: 16px; }
-.record { background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
-.meta { font-size: .8rem; color: var(--color-text-muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.dialog h2 {
+    flex-shrink: 0;
+    margin: 0 42px 8px 0;
+}
+
+.content {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+.dialog p {
+    color: var(--color-text-muted);
+    margin: 8px 0 16px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.toolbar p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.import {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+.list {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.record {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "game actions"
+        "meta meta";
+    align-items: center;
+    gap: 2px 8px;
+    min-width: 0;
+    padding: 8px;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.record .game {
+    grid-area: game;
+    padding-block: 4px;
+}
+
+.record .game:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.meta {
+    grid-area: meta;
+    padding-inline: 8px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    grid-area: actions;
+    display: flex;
+    gap: 4px;
+}
+
+.action {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.action:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.action[aria-pressed="true"] {
+    background-color: var(--color-danger);
+}
+
+@media (max-width: 520px) {
+    .dialog {
+    display: flex;
+    flex-direction: column;
+        padding: 14px;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .record {
+        grid-template-areas:
+            "game game"
+            "meta actions";
+    }
+
+    .meta {
+        padding-inline: 4px;
+    }
+}

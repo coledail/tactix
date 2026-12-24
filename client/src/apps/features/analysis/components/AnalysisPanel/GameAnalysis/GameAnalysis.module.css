@@ -6,9 +6,13 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     background-color: var(--color-surface-raised);
-    border-radius: 6px;
+    border-radius: 10px;
     padding: 6px 8px;
     scrollbar-gutter: stable;
+}
+
+.moveList:focus-visible {
+    outline-offset: -2px;
 }
 
 @media (max-width: 900px) {

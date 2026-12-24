@@ -1,11 +1,27 @@
 .wrapper {
-    display: flex;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
     align-items: center;
-    gap: 15px;
+    width: min(100%, 260px);
+    text-align: center;
+    font-weight: 600;
 }
 
 .selectorButton {
-    padding: 5px;
-    
-    background-color: var(--color-surface);
+    height: 36px;
+    padding: 0;
+    background-color: var(--color-border);
+}
+
+.selectorButton:enabled:hover {
+    background-color: var(--color-border-strong);
+}
+
+.selectorButton:disabled {
+    background-color: var(--color-surface-hover);
+    border-color: transparent;
+}
+
+.selectorButton:disabled img {
+    opacity: 0.55;
 }

@@ -6,6 +6,8 @@ import { classificationNames } from "@analysis/constants/classifications";
 import useSettingsStore from "@/stores/SettingsStore";
 import SwitchSetting from "@/components/settings/SwitchSetting";
 
+import Separator from "@/components/common/Separator";
+import * as categoryStyles from "@/components/settings/Category.module.css";
 import * as styles from "../SettingsDialog.module.css";
 
 import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.svg";
@@ -18,10 +20,11 @@ function ClassificationOptionsArea() {
 
     const { settings, setSettings } = useSettingsStore();
 
-    return <>
-        <span className={styles.header}>
+    return <div className={categoryStyles.wrapper}>
+        <b className={categoryStyles.header}>
             {t("settings.classifications.title")}
-        </span>
+        </b>
+        <Separator className={categoryStyles.separator} />
 
         <div className={styles.setting}>
             <span>{t("settings.classifications.hide")}</span>
@@ -126,7 +129,7 @@ function ClassificationOptionsArea() {
                 )}
             />
         </div>
-    </>;
+    </div>;
 }
 
 export default ClassificationOptionsArea;

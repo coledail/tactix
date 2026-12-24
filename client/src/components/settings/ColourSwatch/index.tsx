@@ -37,7 +37,7 @@ function ColourSwatch({
                     className={styles.pickerInput}
                     color={colour}
                     onChange={onColourChange}
-                    placeholder="Colour..."
+                    placeholder="Color..."
                 />
             </div>
         }

@@ -17,15 +17,20 @@
     min-width: 0;
     padding: 6px 2px;
     border: none;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     background: transparent;
-    color: inherit;
+    color: var(--color-text-muted);
     font: inherit;
     cursor: pointer;
 }
 
-.tab:hover,
+.tab:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
 .tab[aria-pressed="true"] {
+    color: var(--color-text);
     border-bottom-color: var(--color-accent);
 }
 
@@ -38,10 +43,10 @@
     padding: 10px;
     width: 100%;
 
-    background-color: var(--color-primary);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
     color: var(--color-text);
-    font-family: "Nunito";
-    font-weight: 700;
+    font-weight: 600;
 
     overflow-wrap: anywhere;
 }
@@ -74,16 +79,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.languageSelect {
-    color: var(--color-text);
-    background: var(--color-surface-raised);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 4px;
-    padding: 4px;
-    font: inherit;
-    cursor: pointer;
 }
 
 .workerSetting {
@@ -128,8 +123,4 @@
     .setting {
         flex-wrap: wrap;
     }
-}
-
-.settingsDialog > button {
-    background-color: var(--color-primary);
 }

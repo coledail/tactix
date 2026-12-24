@@ -12,8 +12,7 @@ function Dialog({
     children,
     onClose,
     className,
-    style,
-    closeButtonStyle
+    style
 }: DialogProps) {
     useEffect(() => {
         document.body.style.overflow = "hidden";
@@ -29,7 +28,6 @@ function Dialog({
                 className={styles.closeButton}
                 icon={iconInterfaceClose}
                 iconSize="30px"
-                style={closeButtonStyle}
                 onClick={onClose}
             />
 

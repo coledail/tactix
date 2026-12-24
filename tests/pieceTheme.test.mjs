@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultPieceTheme, normalizePieceTheme, pieceThemes } from "../client/src/constants/PieceTheme.ts";
 
-test("new and legacy unset piece preferences default to Merida", () => {
-    assert.equal(defaultPieceTheme, "merida");
+test("new and legacy unset piece preferences default to Standard", () => {
+    assert.equal(defaultPieceTheme, "standard");
     for (const value of [undefined, null, ""]) {
-        assert.equal(normalizePieceTheme(value), "merida");
+        assert.equal(normalizePieceTheme(value), "standard");
     }
 });
 

@@ -2,8 +2,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 10px;
-    padding-top: 7px;
+    padding: 8px 12px;
 
     border-radius: 10px;
     background-color: var(--color-surface-raised);
@@ -13,7 +12,7 @@
     display: flex;
     gap: 5px;
 
-    color: var(--color-accent);
+    color: var(--color-link);
     font-size: 0.7rem;
 }
 
@@ -22,6 +21,6 @@
     width: 100%;
     height: 1px;
 
-    border-width: 1px 0 0 0;
-    border-color: var(--color-border);
+    border: none;
+    background-color: var(--color-border);
 }

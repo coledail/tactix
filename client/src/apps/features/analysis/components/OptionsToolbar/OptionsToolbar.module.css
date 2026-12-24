@@ -15,16 +15,31 @@
     height: var(--analysis-row-height);
     flex: 0 0 auto;
 
-    background-color: var(--color-control);
+    background-color: transparent;
+    border: none;
 }
 
 .optionButton {
-    padding: 6px;
+    padding: 4px;
     width: 48px;
+    min-width: 0;
+    box-sizing: border-box;
     height: var(--analysis-row-height);
 
-    background-color: var(--color-surface-raised);
+    background-color: transparent;
+    border: none;
 }
+
+.optionButton:hover, .backButton:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.saveError {
+    color: var(--color-danger-text);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
 @media (max-width: 380px) {
     .optionButton, .backButton { width: 42px; }
     .optionButton img, .backButton img { max-width: 34px; max-height: 34px; }

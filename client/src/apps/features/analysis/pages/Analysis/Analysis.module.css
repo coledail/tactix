@@ -9,13 +9,9 @@
     font-family: "Noto Sans", Arial, sans-serif;
 }
 
-.wrapper * {
-    font-family: inherit !important;
-}
-
 .analysisSection {
-    --analysis-panel-inset: 6px;
-    --analysis-panel-radius: 8px;
+    --analysis-panel-inset: clamp(8px, 1.4dvh, 16px);
+    --analysis-panel-radius: 14px;
     --analysis-row-height: 48px;
     --analysis-row-radius: 10px;
 
@@ -23,7 +19,7 @@
     flex: 1 1 auto;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 0;
     width: 100%;
 }

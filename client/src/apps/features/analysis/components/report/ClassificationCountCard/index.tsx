@@ -1,5 +1,4 @@
 import React from "react";
-import arrowUpRight from "@assets/img/interface/arrow_up_right.svg";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
 import { sumBy } from "lodash-es";
@@ -20,8 +19,17 @@ import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import ClassificationCountCardProps from "./ClassificationCountCardProps";
 import * as styles from "./ClassificationCountCard.module.css";
 
-const excludedClassifications = [
-    Classification.FORCED
+const reportClassifications = [
+    Classification.BRILLIANT,
+    Classification.CRITICAL,
+    Classification.TRICKY,
+    Classification.THEORY,
+    Classification.BEST,
+    Classification.EXCELLENT,
+    Classification.OKAY,
+    Classification.INACCURACY,
+    Classification.MISTAKE,
+    Classification.BLUNDER
 ];
 
 const jumpClassifications = [
@@ -54,17 +62,15 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
         <table className={styles.classificationTable}>
             <thead><tr>
                 <th/>
-                <th className={styles.username}>
+                <th scope="col" className={styles.username}>
                     {analysisGame.players.white.username || "White"}
                 </th>
-                <th/>
-                <th className={styles.username}>
+                <th scope="col" className={styles.username}>
                     {analysisGame.players.black.username || "Black"}
                 </th>
             </tr></thead>
 
-            <tbody>{Object.values(Classification)
-                .filter(classif => !excludedClassifications.includes(classif))
+            <tbody>{reportClassifications
                 .map(classif => {
                     const target = jumpClassifications.includes(classif)
                         ? nodeChain.find(node => node.state.classification == classif)
@@ -72,35 +78,37 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
 
                     return (
                         <tr key={classif} style={{ color: classificationColours[classif] }}>
-                            <td className={styles.classificationNameCell}>
-                                {target ? <button
-                                    type="button"
-                                    className={styles.jump}
-                                    onClick={() => setCurrentStateTreeNode(target)}
-                                    data-tooltip-id="classification-info"
-                                    data-tooltip-content={t(`classificationDescriptions.${classif}`)}
-                                >
-                                    {t(classificationNames[classif])} <img src={arrowUpRight} width={14} height={14} alt="" style={{ verticalAlign: "middle" }}/>
-                                </button> : <span
-                                    className={styles.classificationLabel}
-                                    tabIndex={0}
-                                    data-tooltip-id="classification-info"
-                                    data-tooltip-content={t(`classificationDescriptions.${classif}`)}
-                                >{t(classificationNames[classif])}</span>}
-                            </td>
+                            <th scope="row" className={styles.classificationNameCell}>
+                                <div className={styles.classificationName}>
+                                    <img
+                                        className={styles.classificationIcon}
+                                        src={classificationImages[classif]}
+                                        width={20}
+                                        height={20}
+                                        alt=""
+                                    />
+
+                                    {target ? <button
+                                        type="button"
+                                        className={styles.jump}
+                                        onClick={() => setCurrentStateTreeNode(target)}
+                                        data-tooltip-id="classification-info"
+                                        data-tooltip-content={t(`classificationDescriptions.${classif}`)}
+                                    >
+                                        {t(classificationNames[classif])}
+                                    </button> : <span
+                                        className={styles.classificationLabel}
+                                        tabIndex={0}
+                                        data-tooltip-id="classification-info"
+                                        data-tooltip-content={t(`classificationDescriptions.${classif}`)}
+                                    >{t(classificationNames[classif])}</span>}
+                                </div>
+                            </th>
 
                             <td className={styles.classificationCountCell}>
                                 {getClassificationCount(
                                     nodeChain, PieceColour.WHITE, classif
                                 )}
-                            </td>
-
-                            <td>
-                                <img
-                                    src={classificationImages[classif]}
-                                    width={25}
-                                    height={25}
-                                />
                             </td>
 
                             <td className={styles.classificationCountCell}>

@@ -22,15 +22,12 @@
     cursor: pointer;
 }
 
-.wrapper:hover {
+.wrapper:not(.current):hover {
     background-color: var(--color-surface-hover);
 }
 
 .current {
     z-index: 1;
-    margin-bottom: -2px;
-
-    background-color: var(--color-accent) !important;
-    color: var(--color-on-accent);
-    border-bottom: 2px solid color-mix(in srgb, var(--color-accent) 65%, var(--color-on-accent));
+    background-color: var(--color-primary);
+    color: var(--color-text);
 }

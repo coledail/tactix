@@ -93,10 +93,12 @@ function ClassifiedMoveCard() {
     return <div className={styles.wrapper}>
         <div
             className={styles.classificationSection}
-            style={nearestOpeningName
-                ? { borderRadius: "10px 10px 0 0" }
-                : undefined
-            }
+            style={{
+                borderRadius: nearestOpeningName ? "10px 10px 0 0" : undefined,
+                borderInlineStartColor: node.state.classification
+                    ? classificationColours[node.state.classification]
+                    : realtimeClassifyError ? classificationColours[Classification.BLUNDER] : undefined
+            }}
         >
             <div className={styles.classification}>
                 <img src={node.state.classification
@@ -107,17 +109,7 @@ function ClassifiedMoveCard() {
                     )
                 }/>
 
-                <span
-                    className={styles.classificationName}
-                    style={{
-                        color: node.state.classification
-                            ? classificationColours[node.state.classification]
-                            : (realtimeClassifyError
-                                ? classificationColours[Classification.BLUNDER]
-                                : "var(--color-text)"
-                            )
-                    }}
-                >
+                <span className={styles.classificationName}>
                     {node.state.classification
                         ? playedMoveMessage
                         : (realtimeClassifyError

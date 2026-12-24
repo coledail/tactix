@@ -41,6 +41,7 @@
             "lichess": "Lichess用户名……"
         },
         "chooseGameButton": "选择棋局",
+        "refreshGames": "刷新",
         "uploadPGNButton": "上传PGN文件",
         "selectedGame": "已选棋局：{{white}} 对 {{black}}",
         "unknownPlayer": "未知棋手",
@@ -58,8 +59,7 @@
         "loadingLong": "这将花费一点时间，请等待……",
         "userNotFound": "我们未能找到这个用户名的账户。",
         "noGamesFound": "我们未能找到这个月的任何棋局。",
-        "unknownError": "搜索棋局时发生未知错误。",
-        "selectedToast": "棋局已选择！"
+        "unknownError": "搜索棋局时发生未知错误。"
     },
     "analyzeButton": "复盘分析",
     "analyzeGameButton": "分析棋局",
@@ -96,6 +96,8 @@
         "analysis": "复盘分析"
     },
     "accuraciesCard": {
+        "white": "白方",
+        "black": "黑方",
         "title": "准确度"
     },
     "classifiedMoveCard": {

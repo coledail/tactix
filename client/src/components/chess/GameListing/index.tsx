@@ -1,30 +1,25 @@
 import React, { useMemo } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
 import { truncate, uniqueId } from "lodash-es";
 
-import { GameResult, getOpinionatedGameResult } from "shared/constants/game/GameResult";
+import GameResult from "shared/constants/game/GameResult";
 import TimeControl from "shared/constants/game/TimeControl";
 import { formatDate } from "shared/lib/utils/date";
 import GameListingMetadata from "./GameListingMetadata";
 import Button from "@/components/common/Button";
-import displayToast from "@/lib/toast";
+import useCopy from "@/hooks/useCopy";
 
 import GameListingProps from "./GameListingProps";
 import * as styles from "./GameListing.module.css";
 
+import iconOpen from "@assets/img/interface/arrow_up_right.svg";
 import iconTimeControlsBullet from "@assets/img/timeControls/bullet.svg";
 import iconTimeControlsBlitz from "@assets/img/timeControls/blitz.svg";
 import iconTimeControlsRapid from "@assets/img/timeControls/rapid.svg";
 import iconTimeControlsClassical from "@assets/img/timeControls/classical.svg";
 import iconTimeControlsCorrespondence from "@assets/img/timeControls/correspondence.svg";
-import iconGameResultsDraw from "@assets/img/gameResults/draw.svg";
-import iconGameResultsUnopinionatedWin from "@assets/img/gameResults/unopinionated_win.svg";
-import iconGameResultsUnopinionatedLose from "@assets/img/gameResults/unopinionated_lose.svg";
-import iconGameResultsOpinionatedWin from "@assets/img/gameResults/opinionated_win.svg";
-import iconGameResultsOpinionatedLose from "@assets/img/gameResults/opinionated_lose.svg";
-import iconGameResultsUnknown from "@assets/img/gameResults/unknown.svg";
-import iconInterfaceCopy from "@assets/img/interface/copy.svg";
 
 const timeControlIcons = {
     [TimeControl.BULLET]: iconTimeControlsBullet,
@@ -34,28 +29,11 @@ const timeControlIcons = {
     [TimeControl.CORRESPONDENCE]: iconTimeControlsCorrespondence
 };
 
-// Gets a game result icon from white's result
-const gameResultIcons = {
-    unopinionated: {
-        [GameResult.WIN]: iconGameResultsUnopinionatedWin,
-        [GameResult.DRAW]: iconGameResultsDraw,
-        [GameResult.LOSE]: iconGameResultsUnopinionatedLose,
-        [GameResult.UNKNOWN]: iconGameResultsUnknown
-    },
-    opinionated: {
-        [GameResult.WIN]: iconGameResultsOpinionatedWin,
-        [GameResult.DRAW]: iconGameResultsDraw,
-        [GameResult.LOSE]: iconGameResultsOpinionatedLose,
-        [GameResult.UNKNOWN]: iconGameResultsUnknown
-    }
-};
-
-// Map of game results to their tooltip keys in translation file
-const gameResultTooltipCodes = {
-    [GameResult.WIN]: "win",
-    [GameResult.DRAW]: "draw",
-    [GameResult.LOSE]: "lose",
-    [GameResult.UNKNOWN]: "unknown"
+const score = {
+    [GameResult.WIN]: "1",
+    [GameResult.DRAW]: "½",
+    [GameResult.LOSE]: "0",
+    [GameResult.UNKNOWN]: "–"
 };
 
 const maxProfileLength = 20;
@@ -64,44 +42,36 @@ function GameListing<T extends GameListingMetadata>({
     className,
     style,
     game,
-    perspective,
     selected,
+    compact,
+    action = "copy",
     onClick,
     onSelect
 }: GameListingProps<T>) {
-    const { t } = useTranslation("common");
+    const { t, i18n } = useTranslation("common");
 
-    const displayResult = useMemo(() => {
-        if (!game.players.white.result) return;
-
-        return perspective
-            ? getOpinionatedGameResult(
-                game.players.white.result,
-                perspective
-            )
-            : game.players.white.result;
-    }, [game, perspective]);
-
+    const resultLabel = t("gameListing.gameResults.unopinionated." + game.players.white.result);
     const listingId = useMemo(uniqueId, []);
-
-    function copyPGN() {
-        if (!game.pgn) return;
-
-        navigator.clipboard.writeText(game.pgn);
-
-        displayToast({
-            message: t("shareGame.copyPGNToast"),
-            theme: "success"
-        });
-    }
+    const clipboard = useCopy(game.pgn, t("shareGame.copy"));
+    const timeControlIcon = game.timeControl && timeControlIcons[game.timeControl];
+    const showAction = action === "open" ? !!onClick : !!game.pgn;
+    const actionTooltipId = `game-listing-action-${listingId}`;
+    const date = game.date ? new Date(game.date) : undefined;
+    const dateLabel = date
+        ? (compact
+            ? date.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "short" })
+            : formatDate(date))
+        : t("gameListing.gameResults.opinionated.unknown");
 
     return <div
         className={[
             styles.gameListing,
+            compact && styles.compact,
             onClick && styles.clickableListing,
             className
         ].join(" ")}
         style={style}
+        data-selected={selected}
         onClick={() => onClick?.(game)}
     >
         {onSelect && <input
@@ -112,16 +82,28 @@ function GameListing<T extends GameListingMetadata>({
             onClick={event => event.stopPropagation()}
         />}
         
-        {game.timeControl && <div style={{ width: "30px" }}>
-            <img
+        <div className={styles.timeControl}>
+            {timeControlIcon ? <img
                 className={styles.timeControlIcon}
-                src={timeControlIcons[game.timeControl]}
+                src={timeControlIcon}
                 title={game.timeControl}
                 alt={game.timeControl}
-            />
-        </div>}
+            /> : <span className={styles.unknownTimeControl} title="Unknown time control" aria-label="Unknown time control">?</span>}
+        </div>
 
-        <div style={{ width: "250px" }}>
+        <div
+            className={styles.players}
+            role={compact ? "button" : undefined}
+            aria-pressed={compact ? selected : undefined}
+            aria-describedby={compact ? "date-" + listingId : undefined}
+            tabIndex={compact ? 0 : undefined}
+            onKeyDown={event => {
+                if (compact && (event.key == "Enter" || event.key == " ")) {
+                    event.preventDefault();
+                    onClick?.(game);
+                }
+            }}
+        >
             {Object.entries(game.players)
                 .map(([ colour, player ]) => <div
                     className={styles.playerProfile}
@@ -143,52 +125,46 @@ function GameListing<T extends GameListingMetadata>({
                         })}
                     </span>
     
-                    <span style={{ color: "var(--color-text-muted)" }}>
+                    <span className={styles.rating}>
                         ({player.rating || "?"})
+                    </span>
+                    <span
+                        className={styles.score}
+                        data-result={player.result}
+                        title={resultLabel}
+                        aria-label={resultLabel}
+                    >
+                        {score[player.result]}
                     </span>
                 </div>)
             }
         </div>
 
-        <div style={{ width: "110px" }}>
-            <span title={game.date?.toLocaleString()}>
-                {game.date ? formatDate(new Date(game.date)) : t(
-                    "gameListing.gameResults.opinionated.unknown"
-                )}
+        <div className={styles.date} id={"date-" + listingId}>
+            <span title={date?.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "long", year: "numeric" })}>
+                {dateLabel}
             </span>
         </div>
 
-        {displayResult && <div style={{ width: "20px" }}>
-            <img
-                src={perspective
-                    ? gameResultIcons.opinionated[displayResult]
-                    : gameResultIcons.unopinionated[displayResult]
-                }
-                title={t(
-                    "gameListing.gameResults."
-                    + (perspective ? "opinionated." : "unopinionated.")
-                    + gameResultTooltipCodes[displayResult]
-                )}
-                style={{ width: "100%" }}
-                alt=""
-            />
-        </div>}
-
-        {game.pgn && <Button
-            className={styles.copyButton}
-            icon={iconInterfaceCopy}
-            tooltipId={`game-listing-copy-${listingId}`}
+        {showAction && <Button
+            className={styles.actionButton}
+            icon={action === "open" ? iconOpen : clipboard.icon}
+            tooltipContent={action === "open" ? "Open analysis" : clipboard.label}
+            tooltipId={actionTooltipId}
             onClick={event => {
                 event.stopPropagation();
-                copyPGN();
+                if (action === "open") onClick?.(game);
+                else void clipboard.copy();
             }}
         />}
 
-        <Tooltip
-            id={`game-listing-copy-${listingId}`}
-            content={t("gameListing.copyPGN")}
-            delayShow={500}
-        />
+        {showAction && createPortal(<Tooltip
+            id={actionTooltipId}
+            positionStrategy="fixed"
+            place="left"
+            delayShow={100}
+            style={{ zIndex: 1100 }}
+        />, document.body)}
     </div>;
 }
 

@@ -4,7 +4,6 @@ interface DialogProps {
     children?: ReactNode;
     style?: CSSProperties;
     className?: string;
-    closeButtonStyle?: CSSProperties;
     onClose?: () => void;
 }
 

@@ -8,9 +8,9 @@
             "standard": "Standard",
             "merida": "Merida"
         },
-        "boardColour": "Board Colour",
-        "lightSquareColour": "Light Square Colour",
-        "darkSquareColour": "Dark Square Colour",
+        "boardColour": "Board Color",
+        "lightSquareColour": "Light Square Color",
+        "darkSquareColour": "Dark Square Color",
         "presetsTitle": "Presets",
         "presets": {
             "wooden": "Wooden",

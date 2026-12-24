@@ -68,8 +68,8 @@ function Comparison() {
     }
 
     return <details className={styles.card} onToggle={event => setOpen(event.currentTarget.open)}>
-        <summary>Compare move labels</summary>
-        <p>Record verified labels only. Leave unknown moves blank.
+        <summary>Compare move labels (developer tool)</summary>
+        <p>
             Select a move to see the position. Export before closing the game.</p>
         <label>Reference{" "}
             <select value={source} onChange={event => update({ source: event.target.value })}>

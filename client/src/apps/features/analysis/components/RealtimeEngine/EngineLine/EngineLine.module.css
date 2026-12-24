@@ -1,6 +1,7 @@
 .engineLine {
     display: flex;
     align-items: center;
+    align-content: flex-start;
     flex-wrap: wrap;
     row-gap: 3px;
     width: 100%;
@@ -11,27 +12,29 @@
     color: var(--color-text);
     overflow: hidden;
 
-    transition: height 0.3s ease-out;
+    transition: height 120ms ease-out;
 }
 
 .evaluation {
     margin-right: 3px;
     padding: 2px 5px;
 
-    border-radius: 7px;
+    border-radius: 5px;
+    font: 500 0.875rem/20px var(--font-score);
 }
 
 .lineMove {
     padding: 0 3px;
+    line-height: 24px;
 
     border-radius: 5px;
 
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 120ms ease;
 }
 
 .lineMove:hover {
-    background-color: var(--color-overlay-light);
+    background-color: var(--color-surface-hover);
 }
 
 .expandArrowContainer {
@@ -43,13 +46,13 @@
     border-radius: 5px;
 
     cursor: pointer;
-    transition: background-color 0.3s ease
+    transition: background-color 120ms ease
 }
 
 .expandArrowContainer:hover {
-    background-color: var(--color-overlay-light);
+    background-color: var(--color-surface-hover);
 }
 
 .expandArrow {
-    transition: transform 0.3s ease;
+    transition: transform 120ms ease;
 }

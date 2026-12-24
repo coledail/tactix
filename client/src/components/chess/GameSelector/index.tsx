@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 import { trim } from "lodash-es";
 
 import { Game, getColourPlayed } from "shared/types/game/Game";
@@ -19,6 +20,7 @@ import GameSearchMenu from "../GameSearchMenu";
 import GameSelectorProps from "./GameSelectorProps";
 import * as styles from "./GameSelector.module.css";
 
+import iconRefresh from "@assets/img/interface/refresh.svg";
 import iconInterfaceSearch from "@assets/img/interface/search.svg";
 import iconInterfaceUpload from "@assets/img/interface/upload.svg";
 
@@ -69,6 +71,7 @@ function GameSelector({
         [GameSource.LICHESS.key]: null
     });
 
+    const queryClient = useQueryClient();
     const [ searchMenuOpen, setSearchMenuOpen ] = useState(false);
 
     // Emit selected game when it updates
@@ -90,6 +93,7 @@ function GameSelector({
         };
 
         setFieldInputs(updatedFieldInputs);
+        setSearchMenuOpen(false);
 
         if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
             setServiceGames(current => ({
@@ -103,7 +107,15 @@ function GameSelector({
     }
 
     function openGameSearchMenu() {
-        if (currentFieldInput.length == 0) return;
+        if (!trim(currentFieldInput)) return;
+
+        if (searchMenuOpen) {
+            void queryClient.refetchQueries({
+                queryKey: ["games", gameSource.key, trim(currentFieldInput)],
+                type: "active"
+            });
+            return;
+        }
 
         setSearchMenuOpen(true);
     }
@@ -114,11 +126,15 @@ function GameSelector({
             : null
     );
 
+    const placeholder = t(
+        "gameSelector.sourcePlaceholders." + sourcePlaceholderKeys[gameSource.key]
+    );
+
     return <div className={styles.wrapper} style={style}>
-        <div className={styles.gameSourceSection}>
-            <div className={styles.gameSourceLabel}>
+        <label className={styles.gameSourceSection}>
+            <span className={styles.gameSourceLabel}>
                 {t("gameSelector.sourceLabel")}
-            </div>
+            </span>
 
             <select
                 className={styles.gameSourceSelector}
@@ -127,6 +143,7 @@ function GameSelector({
                         source => source.key == event.target.value
                     ) || GameSource.PGN;
 
+                    setSearchMenuOpen(false);
                     setGameSource(newGameSource);
                     onGameSourceChange?.(newGameSource.key);
 
@@ -141,12 +158,46 @@ function GameSelector({
                     </option>)
                 }
             </select>
-        </div>
+        </label>
+
+        {gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES
+            ? <div className={styles.searchAction}>
+                <input
+                    className={styles.selectorField}
+                    aria-label={placeholder}
+                    placeholder={placeholder}
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    value={currentFieldInput}
+                    onChange={event => updateFieldInput(event.target.value)}
+                    onKeyDown={event => {
+                        if (event.key == "Enter") openGameSearchMenu();
+                    }}
+                />
+                <Button
+                    className={styles.searchButton}
+                    icon={searchMenuOpen ? iconRefresh : iconInterfaceSearch}
+                    iconSize="18px"
+                    disabled={!trim(currentFieldInput)}
+                    onClick={openGameSearchMenu}
+                >
+                    {t(searchMenuOpen ? "gameSelector.refreshGames" : "gameSelector.chooseGameButton")}
+                </Button>
+            </div>
+            : <textarea
+                className={styles.selectorField}
+                rows={gameSource.expandField ? 8 : 3}
+                aria-label={placeholder}
+                placeholder={placeholder}
+                spellCheck={false}
+                value={currentFieldInput}
+                onChange={event => updateFieldInput(event.target.value)}
+            />
+        }
 
         {gameSource.selectorButton == GameSelectorButton.UPLOAD_FILE
             && <div className={styles.uploadToolbar}>
                 <FileUploader
-                    className={styles.uploadFileTrigger}
                     extensions={[".pgn"]}
                     onFilesUpload={async files => {
                         const pgn = await files.item(0)?.text();
@@ -163,45 +214,6 @@ function GameSelector({
                         {t("gameSelector.uploadPGNButton")}
                     </Button>
                 </FileUploader>
-            </div>
-        }
-
-        <textarea
-            className={[
-                styles.selectorField,
-                gameSource.expandField && styles.expandedSelectorField
-            ].filter(Boolean).join(" ")}
-            placeholder={t(
-                "gameSelector.sourcePlaceholders."
-                + sourcePlaceholderKeys[gameSource.key]
-            )}
-            style={{
-                height: gameSource.expandField ? undefined : "70px"
-            }}
-            value={currentFieldInput}
-            onChange={event => updateFieldInput(event.target.value)}
-            onKeyDown={event => {
-                if (event.key != "Enter") return;
-                if (
-                    gameSource.selectorButton
-                    != GameSelectorButton.SEARCH_GAMES
-                ) return;
-
-                event.preventDefault();
-                openGameSearchMenu();
-            }}
-        />
-
-        {gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES
-            && <div className={styles.searchAction}>
-                <Button
-                    className={styles.searchButton}
-                    icon={iconInterfaceSearch}
-                    iconSize="20px"
-                    onClick={openGameSearchMenu}
-                >
-                    {t("gameSelector.chooseGameButton")}
-                </Button>
             </div>
         }
 
@@ -234,7 +246,7 @@ function GameSelector({
         {searchMenuOpen && <GameSearchMenu
             username={trim(currentFieldInput)}
             gameSource={gameSource}
-            onClose={() => setSearchMenuOpen(false)}
+            selectedGame={selectedServiceGame}
             onGameSelect={game => {
                 setServiceGames({
                     ...serviceGames,

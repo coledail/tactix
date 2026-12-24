@@ -2,110 +2,105 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-
+    gap: 10px;
+    overflow-y: auto;
     color: var(--color-text);
+    container-type: inline-size;
 }
 
-.gameSourceSection {
-    display: flex;  
+.gameSourceSection, .searchAction {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
+    gap: 8px;
 }
 
 .gameSourceLabel {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    padding: 10px;
-    width: 50%;
-
-    border-top-left-radius: 10px;
-    background-color: var(--color-control);
-    font-size: 1.1rem;
+    flex: 1;
+    padding-inline-start: 4px;
+    font-weight: 600;
 }
 
-@media (max-width: 375px) {
-    .gameSourceLabel {
-        font-size: 1rem;
-    }
+.gameSourceSelector, .selectorField {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border-color 120ms ease;
 }
 
 .gameSourceSelector {
-    text-align: center;
     width: 50%;
-    padding: 10px 0;
-
-    border: none;
-    border-top-right-radius: 10px;
-    background-color: var(--color-border);
-    color: var(--color-text);
-    font-size: 1.1rem;
-
-    transition-duration: 0.3s;
+    cursor: pointer;
 }
 
-.gameSourceSelector:hover {
-    filter: brightness(1.1)
+.gameSourceSelector:hover, .selectorField:hover {
+    border-color: var(--color-border-strong);
 }
 
-.selectorField {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px;
-
-    border: none;
-    border-radius: 0 0 10px 10px;
-    background-color: var(--color-surface-hover);
-    color: var(--color-text);
-    font-size: 1rem;
-
-    resize: none;
-}
-
-.gameSourceSelector:focus,
-.selectorField:focus {
-    /* Keep the focus ring inside the controls in the clipped analysis panel. */
+.wrapper :focus-visible, .selectorField:focus {
     outline: 2px solid var(--color-focus);
     outline-offset: -2px;
 }
 
-.expandedSelectorField {
-    flex: 1 1 0;
+.selectorField {
+    width: 100%;
+    resize: none;
+}
+
+textarea.selectorField {
+    flex: 0 0 auto;
+    line-height: 1.5;
+}
+
+.selectorField:has(+ .uploadToolbar) {
+    flex: 1 1 auto;
     min-height: 100px;
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
 }
 
-.uploadToolbar,
-.searchAction {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: flex-end;
-    padding: 6px 0;
-}
-
-.uploadFileTrigger {
+.uploadToolbar {
     display: flex;
     justify-content: flex-end;
+    margin-top: -10px;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background-color: var(--color-surface-raised);
 }
 
-.uploadButton,
+.uploadButton {
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.uploadButton:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
 .searchButton {
-    width: auto;
-    border-radius: 8px;
-    background-color: var(--color-surface-hover);
-    font-size: 0.95rem;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    max-width: 48%;
 }
 
 .selectedGamePreview {
     display: flex;
-    flex-shrink: 0;
     flex-direction: column;
     gap: 4px;
-    margin-top: 6px;
-    padding: 8px 10px;
-
+    padding: 10px 12px;
     border-radius: 8px;
-    background-color: var(--color-surface-hover);
+    background-color: var(--color-surface-raised);
     font-size: 0.95rem;
     overflow-wrap: anywhere;
 }
@@ -116,4 +111,15 @@
     gap: 8px;
     color: var(--color-text-muted);
     font-size: 0.85rem;
+}
+
+@container (max-width: 380px) {
+    .searchAction {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchButton {
+        max-width: none;
+    }
 }

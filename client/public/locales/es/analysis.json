@@ -18,6 +18,7 @@
             "lichess": "Nombre de usuario de Lichess. com..."
         },
         "chooseGameButton": "Elegir partida",
+        "refreshGames": "Actualizar",
         "uploadPGNButton": "Subir Archivo PGN",
         "selectedGame": "Partida seleccionada: {{white}} contra {{black}}",
         "unknownPlayer": "Jugador desconocido",
@@ -31,8 +32,7 @@
         "loading": "Buscando partidas...",
         "loadingLong": "Esto está tomando un tiempo, por favor espere...",
         "userNotFound": "No pudimos encontrar una cuenta con este usuario.",
-        "noGamesFound": "No pudimos encontrar ninguna partida para este mes.",
-        "selectedToast": "¡Partida seleccionada!"
+        "noGamesFound": "No pudimos encontrar ninguna partida para este mes."
     },
     "analyzeButton": "Analizar",
     "analyzeGameButton": "Analizar partida",
@@ -62,6 +62,8 @@
         "analysis": "Análisis"
     },
     "accuraciesCard": {
+        "white": "Blancas",
+        "black": "Negras",
         "title": "Precisiones"
     },
     "brilliantInfo": "La única jugada ganadora según un motor moderno con gran profundidad de cálculo, y que un motor antiguo de menor profundidad no llega a detectar. A diferencia de lo que ocurre en Chess.com, no es necesario realizar ningún sacrificio.",

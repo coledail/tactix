@@ -40,6 +40,16 @@
     height: 24px;
 }
 
+.unknownTimeControl {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
 .playerProfile {
     display: flex;
     align-items: center;
@@ -61,6 +71,144 @@
     border-radius: 5px;
 }
 
-.copyButton {
+.actionButton {
     background-color: var(--color-surface-hover);
+}
+
+.players { width: 250px; }
+.date { width: 110px; }
+.timeControl { width: 30px; }
+
+.score {
+    flex: 0 0 22px;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+    text-align: center;
+    font: 500 0.95rem/1.35 var(--font-score);
+}
+
+.score[data-result="win"] {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.compact {
+    display: grid;
+    grid-template-columns: minmax(44px, 54px) minmax(0, 1fr) 34px;
+    grid-template-rows: auto auto;
+    gap: 2px 8px;
+    min-width: 0;
+    padding: 10px 8px;
+    text-align: start;
+    font-size: 0.875rem;
+    transition: background-color 120ms ease;
+}
+
+.compact:hover {
+    backdrop-filter: none;
+    background-color: var(--color-surface-raised);
+}
+
+.compact[data-selected="true"] {
+    background-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-surface));
+}
+
+.compact .players, .compact .actionButton {
+    grid-row: 1 / 3;
+}
+
+.compact .timeControl {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    align-items: center;
+    width: auto;
+}
+
+.compact .timeControlIcon {
+    width: 22px;
+    height: 22px;
+}
+
+.compact .actionButton {
+    grid-column: 3;
+    justify-self: center;
+    align-self: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.compact .actionButton:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.compact .players {
+    grid-column: 2;
+    width: auto;
+    gap: 4px;
+    border-radius: 5px;
+    padding: 2px;
+    box-sizing: border-box;
+}
+
+.compact .date {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    width: auto;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+}
+
+.compact .playerProfile span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rating {
+    color: var(--color-text-muted);
+}
+
+.compact .rating, .compact .usersColour {
+    flex-shrink: 0;
+}
+
+@container (max-width: 340px) {
+    .compact {
+        grid-template-columns: 44px minmax(0, 1fr) 30px;
+        column-gap: 5px;
+        padding-inline: 4px;
+    }
+
+    .compact .unknownTimeControl {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.playerProfile {
+        gap: 3px;
+    }
+
+    .compact .rating {
+        font-size: 0.75rem;
+    }
+
+    .compact .score {
+        flex-basis: 18px;
+    }
+
+    .compact .actionButton {
+        width: 30px;
+    }
 }

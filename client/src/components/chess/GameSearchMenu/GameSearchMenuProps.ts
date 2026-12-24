@@ -4,7 +4,7 @@ import { GameSourceData } from "@/components/chess/GameSelector/GameSource";
 interface GameSearchMenuProps {
     username: string;
     gameSource: GameSourceData;
-    onClose: () => void;
+    selectedGame: Game | null;
     onGameSelect?: (game: Game) => void;
 }
 

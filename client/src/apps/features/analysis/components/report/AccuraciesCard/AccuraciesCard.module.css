@@ -1,41 +1,67 @@
 .wrapper {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding-bottom: 10px;
+    gap: 4px;
+    padding: 8px 10px;
 
     border-radius: 10px;
     background-color: var(--color-surface-raised);
 }
 
 .accuraciesTitle {
-    padding: 5px 5px 0 5px;
     text-align: center;
-
-    font-size: 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--color-text);
 }
 
 .accuracies {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .accuracy {
-    padding: 5px;
-    width: 50%;
-    box-sizing: border-box;
-    text-align: center;
-
-    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
 }
 
-.whiteAccuracy {
+.accuracy + .accuracy {
+    border-inline-start: 1px solid var(--color-border);
+}
+
+.side {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sideLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.sideMarker {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 3px;
     background-color: var(--color-evaluation-light);
-    color: var(--color-evaluation-dark);
 }
 
-.blackAccuracy {
+.sideMarker[data-side="black"] {
     background-color: var(--color-evaluation-dark);
-    color: var(--color-evaluation-light);
+}
+
+.value {
+    color: var(--color-text);
+    font: 600 1.2rem var(--font-score);
+    white-space: nowrap;
 }

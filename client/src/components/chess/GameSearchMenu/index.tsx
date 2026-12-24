@@ -1,24 +1,20 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { StatusCodes } from "http-status-codes";
 
-import { Game, getColourPlayed } from "shared/types/game/Game";
+import { Game } from "shared/types/game/Game";
 import APIResponse from "@/types/APIResponse";
 import { GameSourceType } from "@/components/chess/GameSelector/GameSource";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
-import Dialog from "@/components/common/Dialog";
 import Loader from "@/components/common/Loader";
 import LogMessage from "@/components/common/LogMessage";
 import MonthSelector from "@/components/settings/MonthSelector";
 import GameListing from "@/components/chess/GameListing";
-import displayToast from "@/lib/toast";
 
 import GameSearchMenuProps from "./GameSearchMenuProps";
 import * as styles from "./GameSearchMenu.module.css";
-
-import iconInterfaceRightChevron from "@assets/img/interface/right_chevron.svg";
 
 class UserNotFoundError extends Error {}
 
@@ -41,7 +37,7 @@ async function fetchGames(
 function GameSearchMenu({
     username,
     gameSource,
-    onClose,
+    selectedGame,
     onGameSelect
 }: GameSearchMenuProps) {
     const { t } = useTranslation("analysis");
@@ -51,21 +47,11 @@ function GameSearchMenu({
     const [ month, setMonth ] = useState(new Date().getMonth() + 1);
     const [ year, setYear ] = useState(new Date().getFullYear());
 
-    const longFetchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [ isLongFetch, setIsLongFetch ] = useState(false);
 
     const { data: games, status, fetchStatus, error } = useQuery({
         queryKey: ["games", gameSource.key, username, month, year], 
         queryFn: async () => {
-            if (longFetchTimerRef.current != null) {
-                clearTimeout(longFetchTimerRef.current);
-                setIsLongFetch(false);
-            }
-
-            longFetchTimerRef.current = setTimeout(
-                () => setIsLongFetch(true), 2500
-            );
-
             const response = await fetchGames(
                 gameSource.key, username, month, year
             );
@@ -84,39 +70,22 @@ function GameSearchMenu({
             }
         },
         retry: (failureCount, error) => {
-            return !(error instanceof UserNotFoundError);
+            return failureCount < 2 && !(error instanceof UserNotFoundError);
         },
         retryDelay: 2000,
         staleTime: Infinity
     });
 
-    function selectListing(game: Game) {
-        displayToast({
-            message: t("gameSearchMenu.selectedToast"),
-            theme: "success"
-        });
+    useEffect(() => {
+        setIsLongFetch(false);
+        if (fetchStatus != "fetching") return;
 
-        onGameSelect?.(game);
-        onClose();
-    }
+        const timer = setTimeout(() => setIsLongFetch(true), 2500);
+        return () => clearTimeout(timer);
+    }, [fetchStatus, month, year]);
 
-    return <Dialog
-        className={styles.dialog}
-        onClose={onClose}
-    >
-        <span className={styles.title}>
-            {t("gameSearchMenu.title")}
-        </span>
-
-        <span className={styles.sourceTitle}>
-            {gameSource.title}
-
-            <img src={iconInterfaceRightChevron} />
-
-            {username}
-        </span>
-
-        <MonthSelector 
+    return <section className={styles.results} aria-label={t("gameSearchMenu.title")}>
+        <MonthSelector
             onMonthChange={(month, year) => {
                 // Cancel other queries for games
                 queryClient.cancelQueries({ queryKey: ["games"] });
@@ -127,12 +96,12 @@ function GameSearchMenu({
             locked={status == "error"}
         />
 
-        <div className={styles.list}>
+        <div className={styles.list} aria-busy={fetchStatus == "fetching"}>
             {status == "error" && fetchStatus == "idle"
                 && <LogMessage>{error.message}</LogMessage>
             }
 
-            {fetchStatus == "fetching"
+            {!games && fetchStatus == "fetching"
                 && <div className={styles.loadingMessage}>
                     <Loader/>
                     
@@ -146,19 +115,20 @@ function GameSearchMenu({
                 </div>
             }
 
-            {status == "success" && fetchStatus == "idle"
+            {games
                 && (games.length > 0 ?
-                    games.slice().map(game => <GameListing
+                    games.map(game => <GameListing
                         key={game.pgn}
+                        compact
+                        selected={game.pgn === selectedGame?.pgn}
                         game={game}
-                        perspective={getColourPlayed(game, username)}
-                        onClick={selectListing}
+                        onClick={onGameSelect}
                     />)
                     : t("gameSearchMenu.noGamesFound")
                 )
             }
         </div>
-    </Dialog>;
+    </section>;
 }
 
 export default GameSearchMenu;
