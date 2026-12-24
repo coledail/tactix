@@ -1,7 +1,7 @@
 .wrapper {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 4px;
     position: relative;
 
     border-radius: 10px;
@@ -11,18 +11,21 @@
 .backButton {
     padding: 3px;
     box-sizing: border-box;
-    width: 52px;
-    height: 52px;
-    position: absolute;
-    left: 0;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
 
     background-color: var(--color-control);
 }
 
 .optionButton {
     padding: 6px;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
 
     background-color: var(--color-surface-raised);
+}
+@media (max-width: 380px) {
+    .optionButton, .backButton { width: 42px; height: 44px; }
+    .optionButton img, .backButton img { max-width: 34px; max-height: 34px; }
 }

@@ -5,11 +5,5 @@ declare module "*.svg";
 declare module "*.gif";
 declare module "*.mp3";
 
-declare interface Window {
-    adsbygoogle: any[];
-    googlefc: {
-        callbackQueue: any[];
-        showRevocationMessage: () => void;
-    };
-    dataLayer: IArguments[];
-}
+// Replaced with the source URL by Webpack.
+declare const TACTIX_SOURCE_URL: string;

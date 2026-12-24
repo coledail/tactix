@@ -17,9 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build -w server
       - run: npm run check -w client
-      - run: npm run build:pages
+      - run: npm run build
       - name: Verify nested Pages files
         working-directory: client/dist/tactix
         run: |
@@ -33,5 +32,9 @@ jobs:
           test -s engines/stockfish-17-lite-single.wasm
           test -s locales/en/analysis.json
           test -s LICENSE.txt
+          test -s THIRD_PARTY_NOTICES.md
+          test -s FONT_LICENSE.txt
+          test -s DEPENDENCY_LICENSES.txt
+          test -s engines/stockfish-17-source.txt
       - name: Smoke test all three engines with two lines
         run: node scripts/benchmark-engines.mjs 6 2

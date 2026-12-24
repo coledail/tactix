@@ -4,18 +4,6 @@
     "settings": "Configuraciones",
     "error": "Error",
     "reset": "Restaurar",
-    "navigationBar": {
-        "support": "Ayude",
-        "tooltips": {
-            "support": "Apoyanos ❤️",
-            "help": "Centro de Ayuda"
-        }
-    },
-    "sidebar": {
-        "analysis": "Análisis",
-        "archive": "Archivo",
-        "news": "Noticias"
-    },
     "gameListing": {
         "gameResults": {
             "unopinionated": {
@@ -31,9 +19,5 @@
                 "unknown": "Desconocido"
             }
         }
-    },
-    "bugReportWidget": {
-        "tooltip": "Copiar Registros de Consola",
-        "toast": "Registros de Consola Copiados!"
     }
 }

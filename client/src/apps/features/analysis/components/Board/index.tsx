@@ -128,7 +128,7 @@ function Board({
         </div>}
 
         <div
-            className={`${styles.boardContainer} ${tactixBoard ? styles.tactixBoard : ""}`}
+            className={styles.boardContainer}
             ref={boardContainerRef}
         >
             {evaluation && <EvaluationBar

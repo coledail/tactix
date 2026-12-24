@@ -1,8 +1,0 @@
-.announcementMarkdown * {
-    margin: 0;
-    color: var(--color-text);
-}
-
-.content {
-    min-height: calc(100vh - 65px);
-}

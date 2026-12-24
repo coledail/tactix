@@ -6,21 +6,8 @@
     "reset": "重置",
     "enabled": "已启用",
     "disabled": "已禁用",
-    "navigationBar": {
-        "support": "支持",
-        "signIn": "登入",
-        "tooltips": {
-            "support": "支持我们❤",
-            "help": "帮助中心"
-        }
-    },
-    "sidebar": {
-        "analysis": "复盘分析",
-        "archive": "存档",
-        "news": "新闻"
-    },
     "footer": {
-        "privacyPolicy": "隐私政策"
+        "languagesDialog": {}
     },
     "confirmDialog": {
         "yes": "是",
@@ -41,9 +28,5 @@
                 "unknown": "未知的"
             }
         }
-    },
-    "bugReportWidget": {
-        "tooltip": "复制控制台日志",
-        "toast": "控制台日志已复制！"
     }
 }

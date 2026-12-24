@@ -6,18 +6,6 @@
     "reset": "Restaurar",
     "enabled": "Ativado",
     "disabled": "Desativado",
-    "navigationBar": {
-        "support": "Suporte",
-        "tooltips": {
-            "support": "Nos apoie ❤️",
-            "help": "Central de Ajuda"
-        }
-    },
-    "sidebar": {
-        "analysis": "Análise",
-        "archive": "Arquivo",
-        "news": "Notícias"
-    },
     "gameListing": {
         "gameResults": {
             "unopinionated": {
@@ -33,9 +21,5 @@
                 "unknown": "Desconhecido"
             }
         }
-    },
-    "bugReportWidget": {
-        "tooltip": "Copiar Logs do Console",
-        "toast": "Registros dos Consoles Copiados!"
     }
 }

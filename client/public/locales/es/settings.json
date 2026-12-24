@@ -12,10 +12,5 @@
             "ice": "Hielo",
             "marshmallow": "Malvavisco"
         }
-    },
-    "bugReporting": {
-        "title": "Reporte de Errores",
-        "bugReportingMode": "Modo de Reporte de Errores",
-        "bugReportingModeDescription": "Ayúdanos a encontrar y reparar errores. El modo de reporte de errores activa un pequeño widget en la esquina inferior de la pantalla donde puedes hacer clic para copiar los registros de la consola."
     }
 }

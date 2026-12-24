@@ -7,6 +7,10 @@ import { defaultAnalyzedGame } from "shared/constants/utils";
 interface AnalysisGameStore {
     analysisGame: AnalyzedGame;
     gameAnalysisOpen: boolean;
+    archiveId?: string;
+    analysisSettings?: Record<string, unknown>;
+    setArchiveId: (id?: string) => void;
+    setAnalysisSettings: (settings?: Record<string, unknown>) => void;
 
     setAnalysisGame: (game: AnalyzedGame) => void;
     setGameAnalysisOpen: (open: boolean) => void;
@@ -17,6 +21,8 @@ export const useAnalysisGameStore = create<AnalysisGameStore>(set => ({
 
     gameAnalysisOpen: false,
 
+    setArchiveId(archiveId) { set({ archiveId }); },
+    setAnalysisSettings(analysisSettings) { set({ analysisSettings }); },
     setAnalysisGame(game) {
         set({ analysisGame: game });
     },

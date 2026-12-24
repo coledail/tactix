@@ -6,7 +6,7 @@ import LoadingPlaceholder from "@/components/layout/LoadingPlaceholder";
 
 import EngineOptionsArea from "./EngineOptionsArea";
 import ClassificationOptionsArea from "./ClassificationOptionsArea";
-import BoardAndPieces from "@/apps/settings/components/categories/BoardAndPieces";
+import BoardAndPieces from "@/components/settings/BoardAndPieces";
 
 import SettingsDialogProps from "./SettingsDialogProps";
 import * as styles from "./SettingsDialog.module.css";
