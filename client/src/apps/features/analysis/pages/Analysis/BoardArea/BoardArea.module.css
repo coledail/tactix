@@ -23,8 +23,7 @@
 
 @media (max-width: 900px) {
     .board {
-        /* Leave room for the toolbar and game-selection panel below the board. */
-        width: min(100%, calc(100dvh - var(--profile-space) - 170px + var(--evaluation-width)));
+        width: min(100%, calc(100dvh - var(--profile-space) - 70px + var(--evaluation-width)));
         height: auto;
     }
 }
