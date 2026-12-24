@@ -1,6 +1,6 @@
 import { Chess } from "chess.js";
 
-import { EngineLine } from "shared/types/game/position/EngineLine";
+import type { EngineLine } from "shared/types/game/position/EngineLine";
 import { assetRoot } from "@/lib/assets";
 import EngineVersion from "shared/constants/EngineVersion";
 import { STARTING_FEN } from "shared/constants/utils";
@@ -54,6 +54,10 @@ class Engine {
             this.worker.addEventListener("error", rej);
             if (command) worker.postMessage(command);
         });
+    }
+
+    ready() {
+        return this.consumeLogs("isready", log => log === "readyok");
     }
 
     onMessage(handler: (message: string) => void) {

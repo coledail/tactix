@@ -1,8 +1,8 @@
 import { sum, round } from "lodash-es";
 
-import AnalyzedGame from "shared/types/game/AnalyzedGame";
+import type AnalyzedGame from "shared/types/game/AnalyzedGame";
 import EngineVersion from "shared/constants/EngineVersion";
-import { StateTreeNode, getNodeChain } from "shared/types/game/position/StateTreeNode";
+import { type StateTreeNode, getNodeChain } from "shared/types/game/position/StateTreeNode";
 import Engine from "@analysis/lib/engine";
 
 interface EvaluateMovesOptions {
@@ -37,91 +37,102 @@ function createGameEvaluator(
 
     async function evaluator(): Promise<StateTreeNode[]> {
         if (controller.signal.aborted) throw "abort";
-        let stateTreeNodeIndex = 0;
-        const engineCount = Math.min(
-            options.maxEngineCount || 1,
-            stateTreeNodes.length - stateTreeNodeIndex
-        );
+        const pending = stateTreeNodes.map((_, index) => index).reverse();
+        const limit = Math.max(1, Math.min(options.maxEngineCount || 1, pending.length));
+        if (!pending.length) return stateTreeNodes;
+        const engines = new Map<Engine, ReturnType<typeof setTimeout>>();
+        function release(engine: Engine) {
+            clearTimeout(engines.get(engine));
+            if (engines.delete(engine)) engine.terminate();
+        }
+        const full = options.engineVersion === EngineVersion.STOCKFISH_19;
+        let completed = 0;
+        let capacity = limit;
+        let retried = false;
+        let abort: () => void;
 
-        let enginesResting = 0;
-        const engines = new Set<Engine>();
+        return new Promise<StateTreeNode[]>((resolve, reject) => {
+            abort = () => reject("abort");
+            controller.signal.addEventListener("abort", abort, { once: true });
 
-        return await new Promise<StateTreeNode[]>((res, rej) => {
-            // Bring an engine to a new FEN
-            function evaluateNextPosition(engine: Engine) {
-                const currentStateTreeNodeIndex = stateTreeNodeIndex;
-                const currentStateTreeNode = stateTreeNodes[stateTreeNodeIndex];
-
-                if (stateTreeNodeIndex >= stateTreeNodes.length) {
-                    engine.terminate();
-                    engines.delete(engine);
-
-                    if (++enginesResting == engineCount)
-                        res(stateTreeNodes);
-
-                    return;
-                }
-
-                engine.setPosition(game.initialPosition, stateTreeNodes
-                    .slice(0, stateTreeNodeIndex + 1)
-                    .filter(node => node.state.move)
-                    .map(node => node.state.move!.uci)
-                );
-
-                engine.evaluate({
-                    depth: options.engineDepth,
-                    timeLimit: options.engineTimeLimit
-                        ? options.engineTimeLimit * 1000
-                        : undefined,
-                    onEngineLine: line => {
-                        if (controller.signal.aborted) return;
-                        // Depth 0 is given for states with no legal moves
-                        const localProgress = line.depth == 0
-                            ? 1 : line.depth / options.engineDepth;
-                        
-                        // Progress value will already exist for cutoff node
-                        if (localProgress > (progresses[currentStateTreeNodeIndex] || 0)) {
-                            progresses[currentStateTreeNodeIndex] = localProgress;
-                            options.onProgress?.(getProgress());
-                        }
-                    }
-                }).then(lines => {
-                    if (controller.signal.aborted) return;
-                    progresses[currentStateTreeNodeIndex] = 1;
-
-                    currentStateTreeNode.state.engineLines = [
-                        ...currentStateTreeNode.state.engineLines,
-                        ...lines
-                    ];
-
-                    options.onProgress?.(getProgress());
-                    evaluateNextPosition(engine);
-                }).catch(rej);
-
-                stateTreeNodeIndex++;
-            }
-
-            // Start engines on first positions
-            for (let i = 0; i < engineCount; i++) {
+            async function runWorker() {
                 const engine = new Engine(options.engineVersion);
-                engines.add(engine);
+                let index: number | undefined;
 
-                options.engineConfig?.(engine);
-
-                if (options.verbose) {
-                    engine.onMessage(console.log);
+                function fail(error: unknown) {
+                    if (!engines.has(engine)) return;
+                    release(engine);
+                    capacity = Math.max(1, engines.size);
+                    if (index !== undefined) pending.push(index);
+                    // Let surviving workers drain the queue at reduced concurrency.
+                    if (engines.size) return;
+                    if (retried) return reject(error);
+                    retried = true;
+                    startWorker();
                 }
 
-                engine.onError(rej);
+                function watch(milliseconds: number) {
+                    clearTimeout(engines.get(engine));
+                    engines.set(engine, setTimeout(() => {
+                        fail(Error("Stockfish stopped responding"));
+                    }, milliseconds));
+                }
 
-                evaluateNextPosition(engine);
+                watch(300_000);
+                options.engineConfig?.(engine);
+                if (options.verbose) engine.onMessage(console.log);
+                engine.onError(fail);
+                // Full loads a 99 MB module. Only start the next copy once this
+                // one is ready, and never reserve a position while loading.
+                await engine.ready().catch(fail);
+                if (!engines.has(engine)) return;
+                if (full && engines.size < capacity && pending.length > 1) startWorker();
+
+                engine.onMessage(() => {
+                    if (engines.has(engine)) watch(90_000);
+                });
+                while (pending.length) {
+                    index = pending.pop()!;
+                    const node = stateTreeNodes[index];
+                    engine.setPosition(game.initialPosition, stateTreeNodes
+                        .slice(0, index + 1)
+                        .filter(node => node.state.move)
+                        .map(node => node.state.move!.uci)
+                    );
+
+                    watch(90_000);
+                    const current = index;
+                    const lines = await engine.evaluate({
+                        depth: options.engineDepth,
+                        timeLimit: options.engineTimeLimit
+                            ? options.engineTimeLimit * 1000 : undefined,
+                        onEngineLine: line => {
+                            if (!engines.has(engine)) return;
+                            const progress = line.depth === 0 ? 1 : line.depth / options.engineDepth;
+                            if (progress > (progresses[current] || 0)) {
+                                progresses[current] = progress;
+                                options.onProgress?.(getProgress());
+                            }
+                        }
+                    }).catch(fail);
+                    if (!lines || !engines.has(engine)) return;
+                    progresses[current] = 1;
+                    node.state.engineLines = [...node.state.engineLines, ...lines];
+                    index = undefined;
+                    options.onProgress?.(getProgress());
+                    if (++completed === stateTreeNodes.length) resolve(stateTreeNodes);
+                }
+                release(engine);
             }
 
-            controller.signal.addEventListener("abort", () => rej("abort"), { once: true });
+            function startWorker() {
+                runWorker().catch(reject);
+            }
+
+            for (let i = 0; i < (full ? 1 : limit); i++) startWorker();
         }).finally(() => {
-            // A failed or cancelled batch must release every worker before live analysis resumes.
-            engines.forEach(engine => engine.terminate());
-            engines.clear();
+            controller.signal.removeEventListener("abort", abort);
+            for (const engine of engines.keys()) release(engine);
         });
     }
 
