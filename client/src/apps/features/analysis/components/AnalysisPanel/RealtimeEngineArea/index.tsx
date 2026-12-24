@@ -7,6 +7,7 @@ import { isEngineLineEqual, pickEngineLines } from "shared/types/game/position/E
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useRealtimeAnalyzer from "@analysis/hooks/useRealtimeAnalyzer";
+import { shouldPauseRealtimeEngine } from "@analysis/lib/realtimeEnginePolicy";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
@@ -22,7 +23,11 @@ function RealtimeEngineArea() {
     const busy = useAnalysisProgressStore(state =>
         state.analysisStatus !== AnalysisStatus.INACTIVE && !state.analysisError
     );
-    const paused = activeTab === AnalysisTab.REPORT || busy;
+    const paused = useAnalysisBoardStore(state => shouldPauseRealtimeEngine(
+        activeTab === AnalysisTab.REPORT,
+        busy,
+        state.currentStateTreeNode
+    ));
 
     const initialPosition = useAnalysisGameStore(
         state => state.analysisGame.initialPosition
