@@ -27,3 +27,24 @@
 .boardContainer line[marker-end] {
     stroke-linecap: butt;
 }
+
+.surface {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1;
+    align-self: flex-start;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    cursor: pointer;
+}
+
+.surface canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}

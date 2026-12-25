@@ -50,3 +50,10 @@ The production build includes DEPENDENCY_LICENSES.txt generated from the actual
 bundled packages. Inherited game sounds and remaining artwork are retained
 from WintrChess; their original individual provenance has not been independently
 verified. Review upstream asset-specific terms before public distribution.
+
+## Standard chess pieces
+
+Cburnett, https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+(CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/).
+The non-king pieces in client/public/img/pieces/standard are serialized
+from the default SVG artwork in react-chessboard 4.7.3 under the same license.
