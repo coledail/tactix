@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Move } from "chess.js";
 
 import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
@@ -7,7 +7,7 @@ import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
-import Board from "@analysis/components/Board";
+import Board from "@analysis/components/Board/GroundBoard";
 import playBoardSound from "@/lib/boardSounds";
 
 import useEvaluation from "./useEvaluation";
@@ -36,7 +36,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
     const evaluation = useEvaluation();
     const suggestionArrows = useSuggestionArrows();
 
-    function addMove(move: Move) {
+    const addMove = useCallback((move: Move) => {
         if (!gameAnalysisOpen) {
             setGameAnalysisOpen(true);
             setActiveTab(AnalysisTab.ANALYSIS);
@@ -49,7 +49,10 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         dispatchCurrentNodeUpdate();
 
         return true;
-    }
+    }, [
+        gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
+        currentStateTreeNode, setCurrentStateTreeNode, dispatchCurrentNodeUpdate
+    ]);
 
     return <Board
         className={styles.board}

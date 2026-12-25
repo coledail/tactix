@@ -14,43 +14,21 @@ const continuationArrowColour = "var(--color-continuation-arrow)";
 const alternativeArrowColour = classificationColours[Classification.BEST];
 
 function useSuggestionArrows(): Arrow[] {
-    const settings = useSettingsStore(state => state.settings.analysis);
-
+    const type = useSettingsStore(state => state.settings.analysis.engine.suggestionArrows);
     const node = useAnalysisBoardStore(state => state.currentStateTreeNode);
-
-    const { displayedEngineLines } = useRealtimeEngineStore();
+    const continuation = useRealtimeEngineStore(state =>
+        type === EngineArrowType.TOP_CONTINUATION
+            ? state.displayedEngineLines.at(0)?.moves.at(0)?.uci : undefined
+    );
+    const alternative = type === EngineArrowType.TOP_ALTERNATIVE && node.parent
+        ? getTopEngineLine(node.parent.state.engineLines)?.moves.at(0)?.uci : undefined;
 
     return useMemo(() => {
-        const arrowsType = settings.engine.suggestionArrows;
-
-        if (arrowsType == EngineArrowType.TOP_CONTINUATION) {
-            const uciMove = displayedEngineLines.at(0)?.moves.at(0)?.uci;
-            if (!uciMove) return [];
-
-            const topMove = parseUciMove(uciMove);
-
-            return [[topMove.from, topMove.to, continuationArrowColour]];
-        }
-
-        if (arrowsType == EngineArrowType.TOP_ALTERNATIVE) {
-            if (!node.parent) return [];
-
-            const previousTopUci = getTopEngineLine(
-                node.parent.state.engineLines
-            )?.moves.at(0)?.uci;
-            if (!previousTopUci) return [];
-
-            const previousTopMove = parseUciMove(previousTopUci);
-
-            return [[previousTopMove.from, previousTopMove.to, alternativeArrowColour]];
-        }
-
-        return [];
-    }, [
-        node.state.fen,
-        displayedEngineLines,
-        settings.engine.suggestionArrows
-    ]);
+        const uci = continuation ?? alternative;
+        if (!uci) return [];
+        const { from, to } = parseUciMove(uci);
+        return [[from, to, continuation ? continuationArrowColour : alternativeArrowColour]];
+    }, [continuation, alternative]);
 }
 
 export default useSuggestionArrows;

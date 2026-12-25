@@ -1,0 +1,132 @@
+.surface {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1;
+    align-self: flex-start;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    container-type: inline-size;
+}
+
+.board {
+    width: 100%;
+    height: 100%;
+}
+
+.board cg-board {
+    background: conic-gradient(var(--dark) 25%, var(--light) 0 50%, var(--dark) 0 75%, var(--light) 0)
+        0 0 / 25% 25%;
+}
+
+.board :global(square.last-move) {
+    background: var(--last);
+    opacity: 0.5;
+}
+
+.board :global(square.selected) {
+    background: var(--color-accent);
+    opacity: 0.5;
+}
+
+.board :global(square.move-dest) {
+    background: radial-gradient(var(--color-overlay-subtle) 21%, transparent 22%);
+}
+
+.board :global(square.oc.move-dest) {
+    background: radial-gradient(transparent 55%, var(--color-overlay-subtle) 56% 70%, transparent 71%);
+}
+
+.board :global(square.move-dest:hover) {
+    background: var(--color-overlay-medium);
+}
+
+.board :global(coords.ranks),
+.board :global(coords.files) {
+    inset: 0 auto auto 0;
+    font-size: 2.25cqw;
+    font-weight: bold;
+    text-transform: lowercase;
+    opacity: 1;
+}
+
+.board :global(coords.ranks) {
+    left: 0.5%;
+}
+
+.board :global(coords.ranks) coord {
+    transform: none;
+    padding-top: 1px;
+    box-sizing: border-box;
+    min-height: 0;
+}
+
+.board :global(coords.files) {
+    inset: auto 0.5% 0 auto;
+    height: auto;
+    text-align: right;
+}
+
+.board :global(.ranks .coord-light),
+.board :global(.files .coord-dark) {
+    color: var(--notation, var(--light));
+}
+
+.board :global(.ranks .coord-dark),
+.board :global(.files .coord-light) {
+    color: var(--notation, var(--dark));
+}
+
+.badge {
+    position: absolute;
+    width: 5.625%;
+    transform: translate(155%, -33%);
+    pointer-events: none;
+    z-index: 9;
+}
+
+.surface .picker {
+    position: absolute;
+    inset: 0;
+    background: var(--color-shadow);
+    z-index: 12;
+}
+
+.options {
+    position: absolute;
+    display: flex;
+    width: 12.5%;
+    height: 50%;
+}
+
+.options button {
+    position: relative;
+    flex: 1;
+    border: 0;
+    background: white;
+    cursor: pointer;
+}
+
+.options button:hover {
+    background: var(--color-accent);
+}
+
+.surface .options piece {
+    width: 100%;
+    height: 100%;
+}
+
+.surface[data-pieces="merida"] :global(piece.king.white) { background-image: url("@assets/img/pieces/merida/wK.svg"); }
+.surface[data-pieces="merida"] :global(piece.queen.white) { background-image: url("@assets/img/pieces/merida/wQ.svg"); }
+.surface[data-pieces="merida"] :global(piece.rook.white) { background-image: url("@assets/img/pieces/merida/wR.svg"); }
+.surface[data-pieces="merida"] :global(piece.bishop.white) { background-image: url("@assets/img/pieces/merida/wB.svg"); }
+.surface[data-pieces="merida"] :global(piece.knight.white) { background-image: url("@assets/img/pieces/merida/wN.svg"); }
+.surface[data-pieces="merida"] :global(piece.pawn.white) { background-image: url("@assets/img/pieces/merida/wP.svg"); }
+.surface[data-pieces="merida"] :global(piece.king.black) { background-image: url("@assets/img/pieces/merida/bK.svg"); }
+.surface[data-pieces="merida"] :global(piece.queen.black) { background-image: url("@assets/img/pieces/merida/bQ.svg"); }
+.surface[data-pieces="merida"] :global(piece.rook.black) { background-image: url("@assets/img/pieces/merida/bR.svg"); }
+.surface[data-pieces="merida"] :global(piece.bishop.black) { background-image: url("@assets/img/pieces/merida/bB.svg"); }
+.surface[data-pieces="merida"] :global(piece.knight.black) { background-image: url("@assets/img/pieces/merida/bN.svg"); }
+.surface[data-pieces="merida"] :global(piece.pawn.black) { background-image: url("@assets/img/pieces/merida/bP.svg"); }

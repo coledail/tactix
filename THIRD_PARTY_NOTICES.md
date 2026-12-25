@@ -50,3 +50,11 @@ The production build includes DEPENDENCY_LICENSES.txt generated from the actual
 bundled packages. Inherited game sounds and remaining artwork are retained
 from WintrChess; their original individual provenance has not been independently
 verified. Review upstream asset-specific terms before public distribution.
+
+## Chessground
+
+Chessground by the Lichess team, GPL-3.0-or-later.
+Source: https://github.com/lichess-org/chessground
+The bundled standard chess pieces are Cburnett's SVGs
+(https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces),
+CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/.

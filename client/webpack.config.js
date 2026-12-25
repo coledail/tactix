@@ -69,7 +69,8 @@ module.exports = {
                     {
                         loader: "css-loader",
                         options: {
-                            modules: true
+                            // Chessground creates its own global class names.
+                            modules: { auto: path => !path.includes("@lichess-org" + sep + "chessground") }
                         }
                     }
                 ]
