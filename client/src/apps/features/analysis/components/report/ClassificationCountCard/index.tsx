@@ -17,6 +17,7 @@ import {
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 
 import ClassificationCountCardProps from "./ClassificationCountCardProps";
+import { reportPlayerName } from "../reportPlayerName";
 import * as grid from "../ReportGrid.module.css";
 import * as styles from "./ClassificationCountCard.module.css";
 
@@ -66,7 +67,7 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
                 {(["white", "black"] as const).map(side => <th
                     key={side}
                     scope="col"
-                    aria-label={analysisGame.players[side].username || t("accuraciesCard." + side)}
+                    aria-label={reportPlayerName(analysisGame.players, side) || t("accuraciesCard." + side)}
                 />)}
             </tr></thead>
 

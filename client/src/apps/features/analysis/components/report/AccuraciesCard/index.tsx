@@ -2,12 +2,13 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import AccuraciesCardProps from "./AccuraciesCardProps";
+import { reportPlayerName } from "../reportPlayerName";
 import * as grid from "../ReportGrid.module.css";
 import * as styles from "./AccuraciesCard.module.css";
 
 const sides = ["white", "black"] as const;
 
-function AccuraciesCard({ accuracies, estimatedRatings }: AccuraciesCardProps) {
+function AccuraciesCard({ players, accuracies, estimatedRatings }: AccuraciesCardProps) {
     const { t } = useTranslation("analysis");
 
     return <div className={grid.wrapper}>
@@ -17,7 +18,7 @@ function AccuraciesCard({ accuracies, estimatedRatings }: AccuraciesCardProps) {
                     <td />
                     {sides.map(side => <th key={side} scope="col">
                         <span className={styles.sideMarker} data-side={side} aria-hidden="true" />
-                        {t("accuraciesCard." + side)}
+                        {reportPlayerName(players, side) || t("accuraciesCard." + side)}
                     </th>)}
                 </tr>
             </thead>
