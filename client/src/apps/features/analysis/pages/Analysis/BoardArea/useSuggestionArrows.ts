@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Arrow } from "react-chessboard/dist/chessboard/types";
+import type { Arrow } from "@analysis/components/Board/BoardProps";
 
 import { Classification } from "shared/constants/Classification";
 import { parseUciMove } from "shared/lib/utils/chess";

@@ -34,7 +34,6 @@
     --font-score: "JetBrains Mono", monospace;
     --color-accent: var(--color-cinnamon);
     --color-on-accent: var(--color-black);
-    --color-link-on-background: var(--color-violet);
     --color-link: #c393c5;
     --color-focus: var(--color-cinnamon);
 
@@ -42,25 +41,19 @@
     --color-danger: #a93338;
     --color-danger-text: #ff9999;
     --color-success: #28683f;
-    --color-success-text: #80ca97;
     --color-warning: var(--color-accent);
     --color-evaluation-light: var(--color-text);
     --color-evaluation-dark: var(--color-black);
-    --color-board-mark: #eb6150;
     --color-drawn-arrow: var(--color-cinnamon);
     --color-continuation-arrow: var(--color-blue);
 
     /* Transparent surface treatments */
     --color-overlay-faint: rgba(0, 0, 0, 0.05);
-    --color-overlay-light: rgba(0, 0, 0, 0.1);
     --color-overlay-subtle: rgba(0, 0, 0, 0.15);
     --color-overlay-medium: rgba(0, 0, 0, 0.25);
     --color-shadow: rgba(0, 0, 0, 0.5);
     --color-overlay-strong: rgba(0, 0, 0, 0.6);
-    --color-overlay-heavy: rgba(0, 0, 0, 0.7);
-    --color-hover-faint: color-mix(in srgb, var(--color-text) 5%, transparent);
     --color-hover-overlay: color-mix(in srgb, var(--color-text) 10%, transparent);
-    --color-surface-translucent: color-mix(in srgb, var(--color-surface-raised) 60%, transparent);
     --color-info-background: var(--color-primary);
     --color-success-background: color-mix(in srgb, var(--color-success) 45%, var(--color-surface));
     --color-warning-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-surface));

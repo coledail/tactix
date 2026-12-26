@@ -4,21 +4,17 @@
         "./client"
     ],
     "scripts": {
-        "postinstall": "node scripts/patch-react-chessboard.mjs",
         "dev": "npm run dev -w client --",
         "build": "npm run build -w shared && npm run build -w client",
         "test": "npm run build -w shared && node --experimental-strip-types --test tests/*.test.mjs",
         "compare": "node --experimental-strip-types scripts/compare.mjs",
-        "dev:pages": "npm run dev --",
-        "build:pages": "npm run build",
         "lint": "eslint ."
     },
     "devDependencies": {
         "@stylistic/eslint-plugin": "^6.1.1",
         "eslint": "^10.17.0",
         "typescript": "^5.4.5",
-        "typescript-eslint": "^8.77.0",
-        "webpack-bundle-analyzer": "^4.10.2"
+        "typescript-eslint": "^8.77.0"
     },
     "overrides": {
         "uuid": "^11.1.1",

@@ -1,5 +1,4 @@
 import { Dispatch, SetStateAction } from "react";
-import { Square } from "react-chessboard/dist/chessboard/types";
 import { create } from "zustand";
 
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
@@ -7,34 +6,20 @@ import useAnalysisGameStore from "./AnalysisGameStore";
 
 interface AnalysisBoardStore {
     currentStateTreeNode: StateTreeNode;
-    currentStateTreeNodeUpdate: boolean;
+    currentStateTreeNodeUpdate: number;
     boardFlipped: boolean;
-
-    selectedSourceSquare?: Square;
-    playableSquares: Square[];
-    capturableSquares: Square[];
-    highlightedSquares: Square[];
 
     setCurrentStateTreeNode: Dispatch<SetStateAction<StateTreeNode>>;
     dispatchCurrentNodeUpdate: () => void;
     setBoardFlipped: (flipped: boolean) => void;
-
-    setSelectedSourceSquare: (square?: Square) => void;
-    setPlayableSquares: (squares: Square[]) => void;
-    setCapturableSquares: (squares: Square[]) => void;
-    setHighlightedSquares: Dispatch<SetStateAction<Square[]>>;
 }
 
 const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
     currentStateTreeNode: (
         useAnalysisGameStore.getInitialState().analysisGame.stateTree
     ),
-    currentStateTreeNodeUpdate: false,
+    currentStateTreeNodeUpdate: 0,
     boardFlipped: false,
-
-    playableSquares: [],
-    capturableSquares: [],
-    highlightedSquares: [],
 
     setCurrentStateTreeNode(node) {
         if (typeof node == "function") {
@@ -48,34 +33,12 @@ const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
 
     dispatchCurrentNodeUpdate() {
         set(state => ({
-            currentStateTreeNodeUpdate: !state.currentStateTreeNodeUpdate
+            currentStateTreeNodeUpdate: state.currentStateTreeNodeUpdate + 1
         }));
     },
 
     setBoardFlipped(flipped) {
         set({ boardFlipped: flipped });
-    },
-
-    setSelectedSourceSquare(square) {
-        set({ selectedSourceSquare: square });
-    },
-
-    setPlayableSquares(squares) {
-        set({ playableSquares: squares });
-    },
-
-    setCapturableSquares(squares) {
-        set({ capturableSquares: squares });
-    },
-
-    setHighlightedSquares(squares) {
-        if (typeof squares == "function") {
-            return set(state => ({
-                highlightedSquares: squares(state.highlightedSquares)
-            }));
-        }
-
-        set({ highlightedSquares: squares });
     }
 }));
 

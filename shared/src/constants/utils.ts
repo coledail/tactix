@@ -46,15 +46,6 @@ export const defaultEvaluation: Evaluation = {
     value: 0
 };
 
-export const pieceNames: Record<PieceSymbol, string> = {
-    [PAWN]: "Pawn",
-    [KNIGHT]: "Knight",
-    [BISHOP]: "Bishop",
-    [ROOK]: "Rook",
-    [QUEEN]: "Queen",
-    [KING]: "King"
-};
-
 export const pieceValues: Record<PieceSymbol, number> = { 
     [PAWN]: 1,
     [KNIGHT]: 3,
@@ -62,11 +53,4 @@ export const pieceValues: Record<PieceSymbol, number> = {
     [ROOK]: 5,
     [QUEEN]: 9,
     [KING]: Infinity
-};
-
-export const lichessCastlingMoves: Record<string, string> = {
-    e8h8: "e8g8",
-    e1h1: "e1g1",
-    e8a8: "e8c8",
-    e1a1: "e1c1"
 };

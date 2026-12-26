@@ -1,11 +1,12 @@
 import { CSSProperties } from "react";
-import { Arrow } from "react-chessboard/dist/chessboard/types";
-import { Move } from "chess.js";
+import type { Move, Square } from "chess.js";
 
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import PlayerProfile from "shared/types/game/PlayerProfile";
 import Evaluation from "shared/types/game/position/Evaluation";
 import type { PieceTheme } from "@/constants/PieceTheme";
+
+export type Arrow = [from: Square, to: Square, colour: string];
 
 interface BoardProps {
     className?: string;

@@ -1,8 +1,7 @@
-import { Move, Square, PieceSymbol, PAWN } from "chess.js";
+import { Move, Square } from "chess.js";
 
 import Evaluation from "@/types/game/position/Evaluation";
 import { PieceColour, adaptPieceColour } from "@/constants/PieceColour";
-import { pieceNames } from "@/constants/utils";
 
 export function parseFen(fen: string) {
     const fenParts = fen.split(" ");
@@ -62,43 +61,6 @@ export function parseUciMove(uci: string) {
         to: uci.slice(2, 4) as Square,
         promotion: uci.charAt(4) || undefined
     };
-}
-
-export function isMovePromotion(piece: PieceSymbol, to: Square) {
-    const rank = to.at(1);
-    return piece == PAWN && (rank == "8" || rank == "1");
-}
-
-export function getSimpleNotation(move: Move) {
-    if (move.isKingsideCastle()) {
-        return "Short castles";
-    }
-
-    if (move.isQueensideCastle()) {
-        return "Long castles";
-    }
-
-    const pieceName = pieceNames[move.piece];
-
-    const result = [
-        pieceName,
-        move.captured ? "on" : "from",
-        move.from,
-        move.captured ? "takes" : "to",
-        move.to
-    ];
-
-    if (move.san.includes("#")) {
-        result.push("checkmate");
-    } else if (move.san.includes("+")) {
-        result.push("check");
-    }
-
-    if (move.promotion) {
-        result.push(`(${pieceNames[move.promotion]})`);
-    }
-
-    return result.join(" ");
 }
 
 export function stringifyEvaluation(
