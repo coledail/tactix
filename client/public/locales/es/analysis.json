@@ -132,10 +132,7 @@
         "forced": "La única jugada legal en esta posición."
     },
     "classifiedMoveCard": {
-        "fork": "Este ataque doble amenaza dos objetivos. Mejor defensa: {{defense}}.",
-        "forkThreat": "Amenaza un ataque doble de caballo con {{followUp}}. Mejor defensa: {{defense}}.",
-        "sacrifice": "El sacrificio exige una respuesta precisa. Mejor defensa: {{defense}}.",
-        "mate": "Amenaza mate en una. Mejor defensa: {{defense}}.",
+        "threat": "Amenaza: {{followUp}}",
         "unknownError": "No se ha podido cargar la clasificación.",
         "insufficientLines": "Asegúrese de que la jugada anterior sea evaluada completamente para una clasificación.",
         "classifications": {

@@ -45,7 +45,7 @@ function ClassifiedMoveCard() {
         true
     )?.state.opening;
 
-    const { classification, move } = node.state;
+    const { classification, move, trickyDetails } = node.state;
     const brilliant = classification == Classification.BRILLIANT;
     const topAlternativeMove = classification
         && (brilliant || !inalterableClassifications.includes(classification))
@@ -78,6 +78,15 @@ function ClassifiedMoveCard() {
                         : "—"}
                 </span>
 
+                {classification == Classification.TRICKY && trickyDetails?.followUp
+                    && <span style={{ fontSize: "0.9rem" }}>
+                        {t("classifiedMoveCard.threat", {
+                            ns: "analysis",
+                            followUp: trickyDetails.followUp
+                        })}
+                    </span>
+                }
+
                 {topAlternativeMove
                     && <div
                         className={styles.bestAlternativeComment}
@@ -103,17 +112,6 @@ function ClassifiedMoveCard() {
                 positionStrategy="fixed"
                 className={styles.infoTooltip}
             />}
-
-            {classification == Classification.TRICKY
-                && node.state.trickyDetails?.motif
-                && <span style={{ color: "var(--color-text)", fontSize: "0.9rem" }}>
-                    {t("classifiedMoveCard." + node.state.trickyDetails.motif, {
-                        ns: "analysis",
-                        followUp: node.state.trickyDetails.followUp,
-                        defense: node.state.trickyDetails.bestDefense
-                    })}
-                </span>
-            }
 
             {!classification && realtimeClassifyError
                 && <LogMessage style={{ marginTop: "5px" }}>

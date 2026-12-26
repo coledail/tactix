@@ -132,10 +132,7 @@
         "forced": "Único lance legal na posição."
     },
     "classifiedMoveCard": {
-        "fork": "Este ataque duplo pressiona dois alvos. Melhor defesa: {{defense}}.",
-        "forkThreat": "Ameaça um garfo de cavalo com {{followUp}}. Melhor defesa: {{defense}}.",
-        "sacrifice": "O sacrifício exige uma resposta precisa. Melhor defesa: {{defense}}.",
-        "mate": "Ameaça mate em um lance. Melhor defesa: {{defense}}.",
+        "threat": "Ameaça: {{followUp}}",
         "unknownError": "A classificação não pode ser carregada.",
         "insufficientLines": "Certifique-se de que o movimento anterior foi totalmente avaliado para uma classificação.",
         "classifications": {
