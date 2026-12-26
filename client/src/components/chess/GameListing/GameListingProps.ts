@@ -1,16 +1,11 @@
-import { CSSProperties } from "react";
+import type Game from "shared/types/game/Game";
 
-import GameListingMetadata from "./GameListingMetadata";
-
-interface GameListingProps<T extends GameListingMetadata> {
+interface GameListingProps {
     className?: string;
-    style?: CSSProperties;
-    game: T;
-    compact?: boolean;
+    game: Game;
     action?: "copy" | "open";
     selected?: boolean;
-    onClick?: (game: T) => void;
-    onSelect?: (selected: boolean, game: T) => void;
+    onClick: (game: Game) => void;
 }
 
 export default GameListingProps;

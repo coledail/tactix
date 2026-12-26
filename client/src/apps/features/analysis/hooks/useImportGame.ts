@@ -1,74 +1,35 @@
 import { useTranslation } from "react-i18next";
-
-import AnalyzedGame from "shared/types/game/AnalyzedGame";
-import { GameSource } from "@/components/chess/GameSelector/GameSource";
-import useGameSelector, { SelectedGame } from "@/hooks/useGameSelector";
+import type Game from "shared/types/game/Game";
+import type AnalyzedGame from "shared/types/game/AnalyzedGame";
+import type { GameSourceType } from "@/components/chess/GameSelector/GameSource";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import parseStateTree from "shared/lib/stateTree/parse";
 import parsePgn from "@/lib/games/pgn";
 import parseFenString from "@/lib/games/fen";
 
-const messages = {
-    noGameSelected: "gameSelector.errors.noGameSelected",
-    invalidGame: "gameSelector.errors.invalidGame"
-};
-
 function useImportGame() {
     const { t } = useTranslation("analysis");
 
-    const {
-        selectedGame,
-        savedGameSource
-    } = useGameSelector();
-
-    const {
-        setAnalysisGame,
-        setGameAnalysisOpen
-    } = useAnalysisGameStore();
-
-    const { setCurrentStateTreeNode } = useAnalysisBoardStore();
-
-    function convertSelectedGame(selectedGame: SelectedGame) {
-        if (typeof selectedGame == "string") {
-            if (selectedGame.length == 0) return null;
-
-            try {
-                if (savedGameSource.key == GameSource.PGN.key) {
-                    return parsePgn(selectedGame);
-                } else if (savedGameSource.key == GameSource.FEN.key) {
-                    return parseFenString(selectedGame);
-                }
-            } catch {
-                throw new Error(t(messages.invalidGame));
-            }
-        } else {
-            return selectedGame;
+    return (selection: Game | string, source: GameSourceType) => {
+        let game: AnalyzedGame;
+        try {
+            const imported = typeof selection !== "string" ? selection
+                : source === "FEN" ? parseFenString(selection) : parsePgn(selection);
+            game = { ...imported, stateTree: parseStateTree(imported) };
+        } catch {
+            throw new Error(t("gameSelector.errors.invalidGame"));
         }
 
-        return null;
-    }
-
-    async function importSelectedGame() {
-        const importedGame = convertSelectedGame(selectedGame);
-        if (!importedGame) throw new Error(t(messages.noGameSelected));
-
-        // Set analysis game to the selected one
-        const analysisGame: AnalyzedGame = {
-            ...importedGame,
-            stateTree: parseStateTree(importedGame)
-        };
-
-        useAnalysisGameStore.getState().setArchiveId(undefined);
-        useAnalysisGameStore.getState().setAnalysisSettings(undefined);
-        setAnalysisGame(analysisGame);
-        setCurrentStateTreeNode(analysisGame.stateTree);
-        setGameAnalysisOpen(true);
-
-        return analysisGame;
-    }
-
-    return importSelectedGame;
+        useAnalysisGameStore.setState({
+            archiveId: undefined,
+            analysisSettings: undefined,
+            analysisGame: game,
+            gameAnalysisOpen: true
+        });
+        useAnalysisBoardStore.getState().setCurrentStateTreeNode(game.stateTree);
+        return game;
+    };
 }
 
 export default useImportGame;

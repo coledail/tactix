@@ -1,12 +1,11 @@
 import { StatusCodes } from "http-status-codes";
 
-import Game from "shared/types/game/Game";
+import type Game from "shared/types/game/Game";
 import { GameResult } from "shared/constants/game/GameResult";
 import TimeControl from "shared/constants/game/TimeControl";
 import Variant from "shared/constants/game/Variant";
-import { padDateNumber } from "shared/lib/utils/date";
 import { STARTING_FEN } from "shared/constants/utils";
-import APIResponse from "@/types/APIResponse";
+import type APIResponse from "@/types/APIResponse";
 
 // Map from chess.com time controls to ours
 const timeControlCodes: Record<string, TimeControl | undefined> = {
@@ -47,7 +46,7 @@ async function getChessComGames(
 ): APIResponse<{ games: Game[] }> {
     const gamesResponse = await fetch(
         `https://api.chess.com/pub/player/${username}`
-        + `/games/${year}/${padDateNumber(month)}`
+        + `/games/${year}/${String(month).padStart(2, "0")}`
     );
 
     if (gamesResponse.status == StatusCodes.NOT_FOUND) {
@@ -59,7 +58,8 @@ async function getChessComGames(
         } catch {
             return { status: StatusCodes.INTERNAL_SERVER_ERROR };
         }
-    } else if (!gamesResponse.ok) {
+    }
+    if (!gamesResponse.ok) {
         return { status: gamesResponse.status };
     }
 

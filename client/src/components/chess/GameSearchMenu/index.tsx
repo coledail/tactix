@@ -45,8 +45,9 @@ function GameSearchMenu({
 
     const queryClient = useQueryClient();
 
-    const [ month, setMonth ] = useState(new Date().getMonth() + 1);
-    const [ year, setYear ] = useState(new Date().getFullYear());
+    const [ date, setDate ] = useState(() => new Date());
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
 
     const [ isLongFetch, setIsLongFetch ] = useState(false);
 
@@ -88,19 +89,19 @@ function GameSearchMenu({
     // Keep the analyzed game in sync with the visible results, defaulting to the first row.
     useEffect(() => {
         const nextSelection = getVisibleGameSelection(games, selectedGame);
-        if (nextSelection !== selectedGame) onGameSelect?.(nextSelection);
+        if (nextSelection !== selectedGame) onGameSelect(nextSelection);
     }, [games, selectedGame, onGameSelect]);
 
     return <section className={styles.results} aria-label={t("gameSearchMenu.title")}>
         <MonthSelector
-            onMonthChange={(month, year) => {
+            date={date}
+            onMonthChange={next => {
                 // Cancel other queries for games
                 queryClient.cancelQueries({ queryKey: ["games"] });
 
-                onGameSelect?.(null);
-                setMonth(month);
-                setYear(year);
-            }} 
+                onGameSelect(null);
+                setDate(next);
+            }}
             locked={status == "error"}
         />
 
@@ -127,7 +128,6 @@ function GameSearchMenu({
                 && (games.length > 0 ?
                     games.map(game => <GameListing
                         key={game.pgn}
-                        compact
                         selected={game.pgn === selectedGame?.pgn}
                         game={game}
                         onClick={onGameSelect}

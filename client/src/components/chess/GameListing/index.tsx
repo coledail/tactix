@@ -1,12 +1,9 @@
-import React, { useMemo } from "react";
-import { createPortal } from "react-dom";
+import React, { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "react-tooltip";
-import { truncate, uniqueId } from "lodash-es";
+import { truncate } from "lodash-es";
 
 import GameResult from "shared/constants/game/GameResult";
 import TimeControl from "shared/constants/game/TimeControl";
-import GameListingMetadata from "./GameListingMetadata";
 import Button from "@/components/common/Button";
 import useCopy from "@/hooks/useCopy";
 
@@ -37,51 +34,33 @@ const score = {
 
 const maxProfileLength = 20;
 
-function GameListing<T extends GameListingMetadata>({
+function GameListing({
     className,
-    style,
     game,
     selected,
-    compact,
     action = "copy",
-    onClick,
-    onSelect
-}: GameListingProps<T>) {
+    onClick
+}: GameListingProps) {
     const { t, i18n } = useTranslation("common");
 
     const resultLabel = t("gameListing.gameResults.unopinionated." + game.players.white.result);
-    const listingId = useMemo(uniqueId, []);
+    const dateId = useId();
     const clipboard = useCopy(game.pgn, t("shareGame.copy"));
     const timeControlIcon = game.timeControl && timeControlIcons[game.timeControl];
     const timeControlLabel = t("gameListing.timeControl." + (timeControlIcon ? game.timeControl : "unknown"));
-    const showAction = action === "open" ? !!onClick : !!game.pgn;
-    const actionTooltipId = `game-listing-action-${listingId}`;
+    const showAction = action === "open" || !!game.pgn;
     const date = game.date ? new Date(game.date) : undefined;
     const dateLabel = date
         ? date.toLocaleDateString(i18n.resolvedLanguage, {
-            day: "numeric", month: "short", year: compact ? undefined : "numeric"
+            day: "numeric", month: "short"
         })
         : t("gameListing.gameResults.opinionated.unknown");
 
     return <div
-        className={[
-            styles.gameListing,
-            compact && styles.compact,
-            onClick && styles.clickableListing,
-            className
-        ].join(" ")}
-        style={style}
+        className={`${styles.gameListing} ${className || ""}`}
         data-selected={selected}
-        onClick={() => onClick?.(game)}
+        onClick={() => onClick(game)}
     >
-        {onSelect && <input
-            className={styles.selector}
-            type="checkbox"
-            checked={selected}
-            onChange={event => onSelect(event.target.checked, game)}
-            onClick={event => event.stopPropagation()}
-        />}
-        
         <div className={styles.timeControl}>
             {timeControlIcon ? <img
                 className={styles.timeControlIcon}
@@ -93,14 +72,14 @@ function GameListing<T extends GameListingMetadata>({
 
         <div
             className={styles.players}
-            role={compact ? "button" : undefined}
-            aria-pressed={compact ? selected : undefined}
-            aria-describedby={compact ? "date-" + listingId : undefined}
-            tabIndex={compact ? 0 : undefined}
+            role="button"
+            aria-pressed={selected}
+            aria-describedby={dateId}
+            tabIndex={0}
             onKeyDown={event => {
-                if (compact && (event.key == "Enter" || event.key == " ")) {
+                if (event.key == "Enter" || event.key == " ") {
                     event.preventDefault();
-                    onClick?.(game);
+                    onClick(game);
                 }
             }}
         >
@@ -140,7 +119,7 @@ function GameListing<T extends GameListingMetadata>({
             }
         </div>
 
-        <div className={styles.date} id={"date-" + listingId}>
+        <div className={styles.date} id={dateId}>
             <span title={date?.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "long", year: "numeric" })}>
                 {dateLabel}
             </span>
@@ -150,21 +129,13 @@ function GameListing<T extends GameListingMetadata>({
             className={styles.actionButton}
             icon={action === "open" ? iconOpen : clipboard.icon}
             tooltipContent={action === "open" ? t("archive.open") : clipboard.label}
-            tooltipId={actionTooltipId}
+            tooltipId={action === "open" ? "archive-actions" : "analysis-controls"}
             onClick={event => {
                 event.stopPropagation();
-                if (action === "open") onClick?.(game);
+                if (action === "open") onClick(game);
                 else void clipboard.copy();
             }}
         />}
-
-        {showAction && createPortal(<Tooltip
-            id={actionTooltipId}
-            positionStrategy="fixed"
-            place="left"
-            delayShow={100}
-            style={{ zIndex: 1100 }}
-        />, document.body)}
     </div>;
 }
 

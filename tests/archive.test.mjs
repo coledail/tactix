@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultAnalyzedGame } from "../shared/dist/constants/utils.js";
-import { addChildMove } from "../shared/dist/types/game/position/StateTreeNode.js";
+import { getGameAccuracy } from "../shared/dist/lib/reporter/accuracy.js";
+import { addChildMove, getNodeChain } from "../shared/dist/types/game/position/StateTreeNode.js";
 import { makeArchiveRecord, parseArchiveRecord, restoreArchiveRecord } from "../shared/dist/lib/archive.js";
 
 function fixture() {
@@ -33,6 +34,16 @@ test("archive JSON preserves branches, all engine lines, classifications and rev
     assert.notEqual(child.id, e4.id);
     assert.deepEqual(parsed.analysisSettings, { engine: { depth: 16 } });
     assert.equal(e4.parent, game.stateTree);
+});
+
+test("list summaries use the saved mainline without reconstructing parents or counting variations", () => {
+    const { game, e4 } = fixture();
+    Object.assign(e4.children[0].state, { classification: "best", accuracy: 95 });
+    Object.assign(game.stateTree.children[1].state, { classification: "mistake", accuracy: 30 });
+    const saved = makeArchiveRecord(game, "example").game.stateTree;
+    assert.equal(getNodeChain(saved).length - 1, 2);
+    assert.deepEqual(getGameAccuracy(saved), { white: 99, black: 95 });
+    assert.equal(saved.children[0].parent, undefined);
 });
 
 test("archive import rejects unknown formats and malformed or inconsistent positions", () => {

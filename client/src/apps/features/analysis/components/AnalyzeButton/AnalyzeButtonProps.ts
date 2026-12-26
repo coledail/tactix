@@ -4,10 +4,6 @@ interface AnalyzeButtonProps {
     style?: CSSProperties;
     disabled?: boolean;
     onClick?: () => void;
-    labelKey?: "analyzeButton"
-        | "analyzeGameButton"
-        | "analyzeLatestGameButton"
-        | "analyzeSelectedGameButton";
 }
 
 export default AnalyzeButtonProps;

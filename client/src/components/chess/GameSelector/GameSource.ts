@@ -41,14 +41,6 @@ export const GameSource: Record<GameSourceType, GameSourceData> = {
     }
 };
 
-export function getGameSource(
-    key: string,
-    defaultKey: GameSourceType = GameSource.PGN.key
-) {
-    return (
-        Object.values(GameSource).find(
-            source => source.key == key
-        )
-        || GameSource[defaultKey]
-    );
+export function getGameSource(key: string | null) {
+    return Object.values(GameSource).find(source => source.key === key) ?? GameSource.PGN;
 }

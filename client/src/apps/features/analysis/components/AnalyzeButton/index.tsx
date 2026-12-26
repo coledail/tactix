@@ -11,8 +11,7 @@ import iconAnalysis from "@assets/img/interface/analysis.svg";
 function AnalyzeButton({
     style,
     disabled,
-    onClick,
-    labelKey = "analyzeButton"
+    onClick
 }: AnalyzeButtonProps) {
     const { t } = useTranslation("analysis");
 
@@ -24,7 +23,7 @@ function AnalyzeButton({
         iconSize="26px"
         onClick={onClick}
     >
-        {t(labelKey)}
+        {t("analyzeGameButton")}
     </Button>;
 }
 

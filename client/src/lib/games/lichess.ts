@@ -1,13 +1,12 @@
 import { StatusCodes } from "http-status-codes";
 
-import Game from "shared/types/game/Game";
+import type Game from "shared/types/game/Game";
 import { GameResult } from "shared/constants/game/GameResult";
 import { PieceColour, flipPieceColour } from "shared/constants/PieceColour";
 import TimeControl from "shared/constants/game/TimeControl";
 import Variant from "shared/constants/game/Variant";
-import { getMonthLength, padDateNumber } from "shared/lib/utils/date";
 import { STARTING_FEN } from "shared/constants/utils";
-import APIResponse from "@/types/APIResponse";
+import type APIResponse from "@/types/APIResponse";
 
 // Map from lichess winner colours to ours
 const winnerColourCodes: Record<string, PieceColour | undefined> = {
@@ -36,19 +35,13 @@ async function getLichessGames(
     month: number,
     year: number
 ): APIResponse<{ games: Game[] }> {
-    const monthStart = new Date(
-        `${year}-${padDateNumber(month)}-01T00:00:00.000Z`
-    );
-
-    const monthEnd = new Date(
-        `${year}-${padDateNumber(month)}-${getMonthLength(month)}`
-        + "T23:59:59.999Z"
-    );
+    const monthStart = Date.UTC(year, month - 1, 1);
+    const monthEnd = Date.UTC(year, month, 1) - 1;
 
     const gamesResponse = await fetch(
         `https://lichess.org/api/games/user/${username}`
-        + `?since=${monthStart.getTime()}`
-        + `&until=${monthEnd.getTime()}`
+        + `?since=${monthStart}`
+        + `&until=${monthEnd}`
         + "&pgnInJson=true",
         { headers: { Accept: "application/x-ndjson" } }
     );

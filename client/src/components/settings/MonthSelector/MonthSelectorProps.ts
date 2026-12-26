@@ -1,7 +1,7 @@
 interface MonthSelectorProps {
-    onMonthChange?: (month: number, year: number) => void;
-    allowFuture?: boolean;
-    locked?: boolean;
+    date: Date;
+    onMonthChange: (date: Date) => void;
+    locked: boolean;
 }
 
 export default MonthSelectorProps;

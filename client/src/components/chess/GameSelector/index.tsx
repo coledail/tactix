@@ -1,16 +1,15 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { trim } from "lodash-es";
 
 import { Game, getColourPlayed } from "shared/types/game/Game";
 import PieceColour from "shared/constants/PieceColour";
 import {
     GameSource,
     GameSourceType,
-    GameSelectorButton
+    GameSelectorButton,
+    getGameSource
 } from "@/components/chess/GameSelector/GameSource";
-import useGameSelector from "@/hooks/useGameSelector";
 import useAnalysisBoardStore from "@/apps/features/analysis/stores/AnalysisBoardStore";
 import Button from "@/components/common/Button";
 import FileUploader from "@/components/common/FileUploader";
@@ -31,76 +30,31 @@ const sourcePlaceholderKeys: Record<GameSourceType, string> = {
 };
 
 function GameSelector({
-    style,
-    saveLocalStorage,
+    gameSource,
+    currentFieldInput,
+    selectedServiceGame,
+    onSourceChange,
+    onInputChange,
     onGameSelect,
-    onGameSourceChange,
     onSubmit
 }: GameSelectorProps) {
     const { t } = useTranslation("analysis");
-
-    const {
-        savedGameSource,
-        setSavedGameSource,
-        savedFieldInputs,
-        setSavedFieldInput
-    } = useGameSelector();
-
-    const setBoardFlipped = useAnalysisBoardStore(
-        state => state.setBoardFlipped
-    );
-
-    const [ gameSource, setGameSource ] = useState(
-        saveLocalStorage ? savedGameSource : GameSource.PGN
-    );
-
-    const [
-        fieldInputs,
-        setFieldInputs
-    ] = useState(saveLocalStorage ? savedFieldInputs : {});
-
-    const currentFieldInput = useMemo(() => (
-        fieldInputs[gameSource.key] || ""
-    ), [gameSource.key, fieldInputs]);
-
-    const [ selectedServiceGame, setSelectedServiceGame ] = useState<Game | null>(null);
-
+    const setBoardFlipped = useAnalysisBoardStore(state => state.setBoardFlipped);
     const queryClient = useQueryClient();
-    const [ searchMenuOpen, setSearchMenuOpen ] = useState(false);
-
-    // Emit selected game when it updates
-    useEffect(() => {
-        if (gameSource.selectorButton == GameSelectorButton.SEARCH_GAMES) {
-            return onGameSelect?.(
-                selectedServiceGame,
-                gameSource.key
-            );
-        }
-
-        onGameSelect?.(currentFieldInput.trim() ? currentFieldInput : null, gameSource.key);
-    }, [currentFieldInput, gameSource, selectedServiceGame, onGameSelect]);
+    const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+    const username = currentFieldInput.trim();
 
     function updateFieldInput(value: string) {
-        const updatedFieldInputs = {
-            ...fieldInputs,
-            [gameSource.key]: value
-        };
-
-        setFieldInputs(updatedFieldInputs);
         setSearchMenuOpen(false);
-
-        setSelectedServiceGame(null);
-
-        if (!saveLocalStorage) return;
-        setSavedFieldInput(gameSource.key, value);
+        onInputChange(value);
     }
 
     function openGameSearchMenu() {
-        if (!trim(currentFieldInput)) return;
+        if (!username) return;
 
         if (searchMenuOpen) {
             void queryClient.refetchQueries({
-                queryKey: ["games", gameSource.key, trim(currentFieldInput)],
+                queryKey: ["games", gameSource.key, username],
                 type: "active"
             });
             return;
@@ -109,19 +63,19 @@ function GameSelector({
         setSearchMenuOpen(true);
     }
 
-    const selectServiceGame = useCallback((game: Game | null) => {
-        setSelectedServiceGame(game);
+    function selectServiceGame(game: Game | null) {
+        onGameSelect(game);
         if (!game) return;
 
-        const usersColour = getColourPlayed(game, trim(currentFieldInput));
+        const usersColour = getColourPlayed(game, username);
         setBoardFlipped(usersColour == PieceColour.BLACK);
-    }, [currentFieldInput, setBoardFlipped]);
+    }
 
     const placeholder = t(
         "gameSelector.sourcePlaceholders." + sourcePlaceholderKeys[gameSource.key]
     );
 
-    return <div className={styles.wrapper} style={style}>
+    return <div className={styles.wrapper}>
         <label className={styles.gameSourceSection}>
             <span className={styles.gameSourceLabel}>
                 {t("gameSelector.sourceLabel")}
@@ -130,17 +84,8 @@ function GameSelector({
             <select
                 className={styles.gameSourceSelector}
                 onChange={event => {
-                    const newGameSource = Object.values(GameSource).find(
-                        source => source.key == event.target.value
-                    ) || GameSource.PGN;
-
                     setSearchMenuOpen(false);
-                    setSelectedServiceGame(null);
-                    setGameSource(newGameSource);
-                    onGameSourceChange?.(newGameSource.key);
-
-                    if (!saveLocalStorage) return;
-                    setSavedGameSource(newGameSource.key);
+                    onSourceChange(getGameSource(event.target.value));
                 }}
                 value={gameSource.key}
             >
@@ -170,7 +115,7 @@ function GameSelector({
                     className={styles.searchButton}
                     icon={searchMenuOpen ? iconRefresh : iconInterfaceSearch}
                     iconSize="18px"
-                    disabled={!trim(currentFieldInput)}
+                    disabled={!username}
                     onClick={openGameSearchMenu}
                 >
                     {t(searchMenuOpen ? "gameSelector.refreshGames" : "gameSelector.chooseGameButton")}
@@ -185,10 +130,10 @@ function GameSelector({
                 value={currentFieldInput}
                 onChange={event => updateFieldInput(event.target.value)}
                 onKeyDown={event => {
-                    if (event.key != "Enter" || event.shiftKey || event.nativeEvent.isComposing || !onSubmit) return;
+                    if (event.key != "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
 
                     event.preventDefault();
-                    if (!event.repeat && trim(currentFieldInput)) onSubmit();
+                    if (!event.repeat) onSubmit();
                 }}
             />
         }
@@ -216,7 +161,7 @@ function GameSelector({
         }
 
         {searchMenuOpen && <GameSearchMenu
-            username={trim(currentFieldInput)}
+            username={username}
             gameSource={gameSource}
             selectedGame={selectedServiceGame}
             onGameSelect={selectServiceGame}

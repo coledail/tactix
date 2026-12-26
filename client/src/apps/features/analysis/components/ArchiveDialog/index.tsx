@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tooltip } from "react-tooltip";
 import { useTranslation } from "react-i18next";
 import { ArchiveRecord, restoreArchiveRecord } from "shared/lib/archive";
 import { getGameAccuracy } from "shared/lib/reporter/accuracy";
-import { deserializeNode, getNodeChain } from "shared/types/game/position/StateTreeNode";
+import { getNodeChain } from "shared/types/game/position/StateTreeNode";
 import Dialog from "@/components/common/Dialog";
 import Button from "@/components/common/Button";
 import GameListing from "@/components/chess/GameListing";
@@ -39,6 +39,34 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
     const [armedDeleteId, setArmedDeleteId] = useState<string>();
     const [deletingId, setDeletingId] = useState<string>();
     const importInput = useRef<HTMLInputElement>(null);
+
+    // List metadata needs only the serialized mainline. Restore parent links when opening.
+    const summaries = useMemo(() => {
+        const dates = new Intl.DateTimeFormat(i18n.resolvedLanguage);
+        const times = new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+            hour: "numeric", minute: "numeric", second: "numeric"
+        });
+        const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
+            style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1
+        });
+        return records.map(record => {
+            const tree = record.game.stateTree;
+            const accuracy = getGameAccuracy(tree);
+            const savedAt = new Date(record.savedAt);
+            const metadata = [
+                dates.format(savedAt),
+                times.format(savedAt),
+                t("archive.plies", { count: getNodeChain(tree).length - 1 })
+            ];
+            if (Number.isFinite(accuracy.white) && Number.isFinite(accuracy.black)) {
+                metadata.push(t("archive.accuracy", {
+                    white: percent.format(accuracy.white / 100),
+                    black: percent.format(accuracy.black / 100)
+                }));
+            }
+            return { record, metadata: metadata.join(" | ") };
+        });
+    }, [records, i18n.resolvedLanguage, t]);
 
     useEffect(() => {
         if (!armedDeleteId) return;
@@ -113,28 +141,11 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
             />, document.body)}
             {error && <p role="alert">{t(error)}</p>}
             {loading ? <p>{t("loading")}</p> : !records.length ? <p>{t("archive.empty")}</p> :
-                <div className={styles.list}>{records.map(record => {
-                    const tree = deserializeNode(record.game.stateTree);
-                    const accuracy = getGameAccuracy(tree);
-                    const savedAt = new Date(record.savedAt);
-                    const metadata = [
-                        savedAt.toLocaleDateString(i18n.resolvedLanguage),
-                        savedAt.toLocaleTimeString(i18n.resolvedLanguage),
-                        t("archive.plies", { count: getNodeChain(tree).length - 1 })
-                    ];
-                    if (Number.isFinite(accuracy.white) && Number.isFinite(accuracy.black)) {
-                        const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
-                            style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1
-                        });
-                        metadata.push(t("archive.accuracy", {
-                            white: percent.format(accuracy.white / 100),
-                            black: percent.format(accuracy.black / 100)
-                        }));
-                    }
-                    return <div key={record.id} className={styles.record}>
-                        <GameListing compact action="open" className={styles.game} game={record.game}
+                <div className={styles.list}>{summaries.map(({ record, metadata }) =>
+                    <div key={record.id} className={styles.record}>
+                        <GameListing action="open" className={styles.game} game={record.game}
                             onClick={() => onOpen(record, restoreArchiveRecord(record))}/>
-                        <div className={styles.meta}>{metadata.join(" | ")}</div>
+                        <div className={styles.meta}>{metadata}</div>
                         <div className={styles.actions}>
                             {record.game.pgn && <ArchiveCopyButton pgn={record.game.pgn}
                                 onCopy={() => setArmedDeleteId(undefined)}/>}
@@ -151,8 +162,8 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                                 disabled={deletingId !== undefined}
                                 onClick={() => void remove(record)}/>
                         </div>
-                    </div>;
-                })}</div>}
+                    </div>
+                )}</div>}
         </div>
     </Dialog>;
 }
