@@ -24,7 +24,8 @@ function ClassifiedMoveCard() {
 
     const {
         currentStateTreeNode: node,
-        setCurrentStateTreeNode
+        setCurrentStateTreeNode,
+        dispatchCurrentNodeUpdate
     } = useAnalysisBoardStore();
 
     const {
@@ -58,6 +59,7 @@ function ClassifiedMoveCard() {
         const createdNode = addAnalysisMove(node.parent, topAlternativeMove.san);
 
         setCurrentStateTreeNode(createdNode);
+        dispatchCurrentNodeUpdate();
         playBoardSound(createdNode);
     }
 

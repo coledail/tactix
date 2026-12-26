@@ -1,27 +1,17 @@
 import React from "react";
 import { range } from "lodash-es";
 
-import { getNodeMoveNumber } from "shared/types/game/position/StateTreeNode";
-import { PieceColour } from "shared/constants/PieceColour";
 import Indent from "../Indent";
-import Text from "../Text";
-import Move from "../Move";
-
-import LineGroupProps from "./LineGroupProps";
+import Move, { MoveActions } from "../Move";
+import type { LineGroupProps } from "../../treeParser";
 import * as styles from "./LineGroup.module.css";
 
 const INDENT_GAP = 15;
 
-function LineGroup({
-    indentCount,
-    nodes,
-    initialPosition,
-    forceWhiteMoveNumber
-}: LineGroupProps) {
-    const firstNode = nodes.at(0);
-
+function LineGroup({ indentCount, nodes, moveNumber, ...actions }: LineGroupProps & MoveActions) {
     return <div className={styles.wrapper}>
         {range(indentCount).map(index => <Indent
+            key={index}
             style={{
                 position: "absolute",
                 top: "-3px",
@@ -30,23 +20,10 @@ function LineGroup({
         />)}
 
         <span className={styles.moveNumber} style={{ marginLeft: `${indentCount * INDENT_GAP}px` }}>
-            {firstNode
-                ? Math.trunc(
-                    getNodeMoveNumber(firstNode, initialPosition)
-                )
-                : 0
-            }
-            
-            {(
-                forceWhiteMoveNumber
-                || firstNode?.state.moveColour == PieceColour.WHITE
-            ) ? "." : "..."}
+            {moveNumber}{nodes[0].state.moveColour === "white" ? "." : "..."}
         </span>
 
-        {nodes.map(node => node
-            ? <Move node={node} />
-            : <Text>...</Text>
-        )}
+        {nodes.map(node => <Move key={node.id} node={node} {...actions} />)}
     </div>;
 }
 

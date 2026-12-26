@@ -1,91 +1,23 @@
-import React, { useContext } from "react";
-import { useTranslation } from "react-i18next";
+import React from "react";
 
-import { findNodeRecursively, getNodeChain } from "shared/types/game/position/StateTreeNode";
+import type { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import { classificationImages } from "@analysis/constants/classifications";
-import ContextMenu from "@/components/common/ContextMenu";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
-import useContextMenu from "@/hooks/useContextMenu";
-
-import MoveClickEventContext from "../../MoveClickEventContext";
-import MoveProps from "./MoveProps";
 import * as styles from "./Move.module.css";
 
-import iconInterfaceDelete from "@assets/img/interface/delete.svg";
-import iconInterfaceUp from "@assets/img/interface/up.svg";
+export interface MoveActions {
+    onMoveClick: (node: StateTreeNode) => void;
+    onMenu: (event: React.MouseEvent, node: StateTreeNode) => void;
+}
 
-function Move({ node, children }: MoveProps) {
-    const { t } = useTranslation("analysis");
-
-    const onMoveClick = useContext(MoveClickEventContext);
-
-    const classificationsHidden = useSettingsStore(
-        state => state.settings.analysis.classifications.hide
-    );
-
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode,
-        dispatchCurrentNodeUpdate
-    } = useAnalysisBoardStore();
-
-    const {
-        contextMenuPosition,
-        openContextMenu
-    } = useContextMenu();
-
-    function deleteNode() {
-        if (!node?.parent) return;
-
-        // Remove this node
-        const siblings = node.parent.children;
-
-        siblings.splice(
-            siblings.indexOf(node),
-            1
-        );
-
-        // If deleted node was mainline, promote first sibling
-        if (node.mainline && siblings.length > 0) {
-            for (const siblingChainNode of getNodeChain(siblings[0])) {
-                siblingChainNode.mainline = true;
-            }
-        }
-
-        // If the current node is a child of or is the deleted node
-        const deletedNodeCurrentChild = findNodeRecursively(
-            node,
-            searchNode => searchNode.id == currentStateTreeNode.id
-        );
-
-        // Then, set the current node to the parent of the deleted one
-        if (deletedNodeCurrentChild) {
-            setCurrentStateTreeNode(node.parent);
-        }
-
-        dispatchCurrentNodeUpdate();
-    }
-
-    function promoteNode() {
-        if (!node?.parent) return;
-
-        const siblings = node.parent.children;
-
-        const promotedNode = siblings
-            .splice(siblings.indexOf(node), 1)
-            .at(0);
-
-        if (!promotedNode) return;
-
-        siblings.unshift(promotedNode);
-
-        setCurrentStateTreeNode(node);
-    }
+function Move({ node, onMoveClick, onMenu }: MoveActions & { node: StateTreeNode }) {
+    const hidden = useSettingsStore(state => state.settings.analysis.classifications.hide);
+    const current = useAnalysisBoardStore(state => state.currentStateTreeNode === node);
 
     return <div className={styles.slot}>
-        {!classificationsHidden && <span className={styles.classification}>
-            {node?.state.classification && <img
+        {!hidden && <span className={styles.classification}>
+            {node.state.classification && <img
                 src={classificationImages[node.state.classification]}
                 width={20}
                 height={20}
@@ -93,34 +25,13 @@ function Move({ node, children }: MoveProps) {
         </span>}
 
         <span
-            className={
-                styles.wrapper
-                + ` ${currentStateTreeNode == node && styles.current}`
-            }
-            data-current-move={currentStateTreeNode == node}
-            onClick={() => {
-                if (node) onMoveClick?.(node);
-            }}
-            onContextMenu={openContextMenu}
+            className={current ? `${styles.wrapper} ${styles.current}` : styles.wrapper}
+            data-current-move={current}
+            onClick={() => onMoveClick(node)}
+            onContextMenu={event => onMenu(event, node)}
         >
-            {node?.state.move?.san || children || "?"}
+            {node.state.move?.san || "?"}
         </span>
-
-        {contextMenuPosition && <ContextMenu
-            position={contextMenuPosition}
-            options={[
-                {
-                    icon: iconInterfaceDelete,
-                    label: t("stateTreeEditor.moveContextMenu.delete"),
-                    onSelect: deleteNode
-                },
-                {
-                    icon: iconInterfaceUp,
-                    label: t("stateTreeEditor.moveContextMenu.promote"),
-                    onSelect: promoteNode
-                }
-            ]}
-        />}
     </div>;
 }
 

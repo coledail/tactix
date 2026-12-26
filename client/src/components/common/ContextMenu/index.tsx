@@ -20,6 +20,7 @@ function ContextMenu({
         {
             options.map(option => (
                 <span
+                    key={option.icon}
                     className={styles.option}
                     style={optionStyle}
                     onClick={() => option.onSelect?.()}
