@@ -76,16 +76,15 @@ function ClassifiedMoveCard() {
                     {move?.san} {classification
                         ? t("classifiedMoveCard.classifications." + classification, { ns: "analysis" })
                         : "—"}
+                    {classification == Classification.TRICKY && trickyDetails?.followUp
+                        && <span className={styles.threat}>
+                            {t("classifiedMoveCard.threat", {
+                                ns: "analysis",
+                                followUp: trickyDetails.followUp
+                            })}
+                        </span>
+                    }
                 </span>
-
-                {classification == Classification.TRICKY && trickyDetails?.followUp
-                    && <span style={{ fontSize: "0.9rem" }}>
-                        {t("classifiedMoveCard.threat", {
-                            ns: "analysis",
-                            followUp: trickyDetails.followUp
-                        })}
-                    </span>
-                }
 
                 {topAlternativeMove
                     && <div

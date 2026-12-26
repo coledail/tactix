@@ -34,6 +34,13 @@
     overflow-wrap: anywhere;
 }
 
+.threat {
+    margin-inline-start: 8px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
 .bestAlternativeComment {
     display: flex;
     align-items: center;
