@@ -25,7 +25,6 @@ https://fifouopenings.com/licences-en and the adjacent source notice.
 
 - JetBrains Mono NL 2.304: Copyright 2020 The JetBrains Mono NL Project Authors.
 - Noto Sans 2.015: Copyright 2022 The Noto Project Authors.
-- Nunito 3.602: Copyright 2014 The Nunito Project Authors.
 
 Each font is licensed under SIL Open Font License 1.1. See FONT_LICENSE.txt.
 Copyright notices and license links are also embedded in the original TTF files.

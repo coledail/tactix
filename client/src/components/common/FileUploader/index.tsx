@@ -2,23 +2,6 @@ import React, { useRef } from "react";
 
 import FileUploaderProps from "./FileUploaderProps";
 
-export async function getDataURL(
-    file: File
-): Promise<string | undefined> {
-    return new Promise((res, rej) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-
-        reader.addEventListener("load", () => (
-            res(reader.result?.toString())
-        ));
-
-        reader.addEventListener("error", () => (
-            rej(reader.error?.message)
-        ));
-    });
-}
-
 export function FileUploader({
     children,
     className,

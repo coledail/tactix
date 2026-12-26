@@ -1,6 +1,5 @@
 Copyright 2020 The JetBrains Mono NL Project Authors (https://github.com/JetBrains/JetBrainsMonoNL)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
-Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 

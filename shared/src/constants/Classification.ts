@@ -12,20 +12,6 @@ export enum Classification {
     FORCED = "forced"
 }
 
-export const classifValues: Record<Classification, number> = {
-    [Classification.BLUNDER]: 0,
-    [Classification.MISTAKE]: 1,
-    [Classification.INACCURACY]: 2,
-    [Classification.TRICKY]: 2,
-    [Classification.OKAY]: 3,
-    [Classification.EXCELLENT]: 4,
-    [Classification.BEST]: 5,
-    [Classification.CRITICAL]: 5,
-    [Classification.BRILLIANT]: 5,
-    [Classification.FORCED]: 5,
-    [Classification.THEORY]: 5
-};
-
 // https://en.wikipedia.org/wiki/Portable_Game_Notation#Standard_NAGs
 export const classifNags: Record<string, string | undefined> = {
     [Classification.BRILLIANT]: "$3",

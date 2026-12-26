@@ -1,38 +1,27 @@
 import LanguageOption from "@/types/LanguageOption";
 
-import iconFlagsGb from "@assets/img/flags/GB.png";
-import iconFlagsIn from "@assets/img/flags/IN.png";
-import iconFlagsEs from "@assets/img/flags/ES.png";
-import iconFlagsPt from "@assets/img/flags/PT.png";
-import iconFlagsCn from "@assets/img/flags/CN.png";
-
 import supportedLanguages from "./supportedLanguages.json";
 
 const languages: LanguageOption[] = [
     {
         id: "en",
-        label: "English",
-        flag: iconFlagsGb
+        label: "English"
     },
     {
         id: "hi",
-        label: "हिन्दी",
-        flag: iconFlagsIn
+        label: "हिन्दी"
     },
     {
         id: "es",
-        label: "Español",
-        flag: iconFlagsEs
+        label: "Español"
     },
     {
         id: "pt",
-        label: "Português",
-        flag: iconFlagsPt
+        label: "Português"
     },
     {
         id: "zh",
-        label: "中文",
-        flag: iconFlagsCn
+        label: "中文"
     }
 ].filter(language => supportedLanguages.includes(language.id));
 
