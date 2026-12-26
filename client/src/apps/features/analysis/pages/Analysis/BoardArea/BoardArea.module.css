@@ -1,10 +1,11 @@
 .board {
     --profile-space: calc(var(--profile-count) * (var(--analysis-row-height) + var(--analysis-panel-inset)));
+    --min-board-size: calc(320px + 2 * var(--analysis-panel-inset));
 
     flex: 0 1 auto;
     width: min(100%, calc(var(--available-height) - var(--profile-space) + var(--evaluation-width)));
-    min-width: 0;
-    height: 100%;
+    min-width: min(100%, var(--min-board-size) + var(--evaluation-width));
+    min-height: calc(var(--min-board-size) + var(--profile-space));
     box-sizing: border-box;
     padding: var(--analysis-panel-inset);
     gap: var(--analysis-panel-inset);
@@ -26,6 +27,6 @@
 @media (max-width: 900px) {
     .board {
         width: min(100%, calc(100dvh - var(--profile-space) - 70px + var(--evaluation-width)));
-        height: auto;
+        min-height: 0;
     }
 }

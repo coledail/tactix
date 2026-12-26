@@ -1,8 +1,7 @@
 .site {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100dvh;
     color: var(--color-text);
 }
 
@@ -74,12 +73,4 @@
 
 .aboutPanel p {
     margin: 0 0 10px;
-}
-
-@media (max-width: 900px) {
-    .site {
-        height: auto;
-        overflow: visible;
-        padding-bottom: 86px;
-    }
 }

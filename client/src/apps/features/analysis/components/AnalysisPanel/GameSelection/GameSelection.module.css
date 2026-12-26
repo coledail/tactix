@@ -3,6 +3,8 @@
     flex: 1 1 auto;
     flex-direction: column;
     min-height: 0;
+    max-height: var(--viewport-height, 100dvh);
+    overflow-y: auto;
     gap: 8px;
 }
 

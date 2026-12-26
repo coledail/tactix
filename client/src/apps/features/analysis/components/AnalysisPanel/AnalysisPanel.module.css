@@ -92,11 +92,7 @@
     }
 
     .traverserContainer {
-        padding: 0 10px;
-        position: fixed;
-        bottom: 10px;
-        left: 0;
-        z-index: 2;
+        padding: 0 10px 10px;
     }
 
     .traverser {

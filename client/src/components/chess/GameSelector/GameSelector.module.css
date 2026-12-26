@@ -1,7 +1,7 @@
 .wrapper {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-height: var(--analysis-row-height);
     gap: 10px;
     overflow-y: auto;
     color: var(--color-text);
