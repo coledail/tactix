@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Chess } from "chess.js";
 import { range } from "lodash-es";
 
-import { EngineLine } from "shared/types/game/position/EngineLine";
-import { pickEngineLines } from "shared/types/game/position/EngineLine";
+import { EngineLine, pickEngineLines } from "shared/types/game/position/EngineLine";
 import LogMessage from "@/components/common/LogMessage";
 import Engine from "@analysis/lib/engine";
 import { createAnalysisPublisher, liveUpdateInterval } from "@analysis/lib/analysisResponsiveness";
@@ -21,11 +20,11 @@ function RealtimeEngine({
     className,
     style,
     initialPosition,
+    position,
     playedUciMoves,
     config,
     cachedEngineLines,
     onEngineLines,
-    onEvaluationStart,
     onEvaluationComplete
 }: RealtimeEngineProps) {
     const hydratedConfig = { ...config, lines: config.lines || 1 };
@@ -41,23 +40,12 @@ function RealtimeEngine({
 
     const [ evaluationError, setEvaluationError ] = useState<string>();
 
-    const position = useMemo(() => {
-        const board = new Chess(initialPosition);
-        if (!playedUciMoves) return initialPosition;
-
-        for (const uciMove of playedUciMoves) {
-            try {
-                board.move(uciMove);
-            } catch {
-                return initialPosition;
-            }
-        }
-
-        return board.fen();
-    }, [initialPosition, playedUciMoves]);
-
-    const searchKey = JSON.stringify([
-        position, hydratedConfig.version, hydratedConfig.depth, hydratedConfig.lines, hydratedConfig.timeLimit
+    const searchKey = useMemo(() => JSON.stringify([
+        initialPosition, playedUciMoves, position, hydratedConfig.version,
+        hydratedConfig.depth, hydratedConfig.lines, hydratedConfig.timeLimit
+    ]), [
+        initialPosition, playedUciMoves, position, hydratedConfig.version,
+        hydratedConfig.depth, hydratedConfig.lines, hydratedConfig.timeLimit
     ]);
     const realtimeEngineLines = realtimeResult?.key === searchKey
         ? realtimeResult.lines : emptyLines;
@@ -69,10 +57,8 @@ function RealtimeEngine({
     }, [hydratedConfig.version]);
 
     // Get number of lines expected to appear
-    const expectedLineCount = useMemo(() => Math.min(
-        new Chess(position).moves().length,
-        hydratedConfig.lines
-    ), [position, hydratedConfig.lines]);
+    const legalMoves = useMemo(() => new Chess(position).moves().length, [position]);
+    const expectedLineCount = Math.min(legalMoves, hydratedConfig.lines);
 
     // Calculate which lines should be displayed
     const displayedCacheLines = useMemo(() => pickEngineLines(
@@ -80,11 +66,13 @@ function RealtimeEngine({
         cachedEngineLines || [],
         {
             count: hydratedConfig.lines,
+            legalMoves,
             depth: hydratedConfig.depth,
             source: hydratedConfig.version
         }
     ), [
         position,
+        legalMoves,
         cachedEngineLines,
         hydratedConfig.lines,
         hydratedConfig.depth,
@@ -96,9 +84,10 @@ function RealtimeEngine({
         realtimeEngineLines,
         {
             count: hydratedConfig.lines,
+            legalMoves,
             source: hydratedConfig.version
         }
-    ) || emptyLines, [position, realtimeEngineLines, hydratedConfig.lines, hydratedConfig.version]);
+    ) || emptyLines, [position, legalMoves, realtimeEngineLines, hydratedConfig.lines, hydratedConfig.version]);
 
     const displayedLines = displayedCacheLines || displayedLocalLines;
 
@@ -110,7 +99,6 @@ function RealtimeEngine({
     useEffect(() => {
         let cancelled = false;
         let timer: Timeout | undefined;
-        const receivedLines: EngineLine[] = [];
         const linePublisher = createAnalysisPublisher<EngineLine[]>(liveUpdateInterval, lines => {
             const snapshot = { key: searchKey, lines: [...lines] };
             startTransition(() => setRealtimeResult(snapshot));
@@ -123,17 +111,14 @@ function RealtimeEngine({
             try {
                 // Browsing already evaluated moves should never load a new WASM module.
                 const engine = engineRef.current ??= new Engine(hydratedConfig.version);
-                engine.setPosition(initialPosition, playedUciMoves);
+                engine.setPosition(initialPosition, position, playedUciMoves);
                 engine.setLineCount(hydratedConfig.lines);
-                onEvaluationStart?.();
 
                 const lines = await engine.evaluate({
                     depth: hydratedConfig.depth,
                     timeLimit: hydratedConfig.timeLimit && hydratedConfig.timeLimit * 1000,
-                    onEngineLine: line => {
-                        if (cancelled) return;
-                        receivedLines.push(line);
-                        linePublisher.push(receivedLines);
+                    onEngineLine: (_, lines) => {
+                        if (!cancelled) linePublisher.push(lines);
                     }
                 });
                 if (!cancelled) {
@@ -143,7 +128,10 @@ function RealtimeEngine({
                 }
             } catch {
                 linePublisher.cancel();
-                if (!cancelled) setEvaluationError(t("realtimeEngine.error"));
+                if (cancelled) return;
+                engineRef.current?.terminate();
+                engineRef.current = undefined;
+                setEvaluationError(t("realtimeEngine.error"));
             }
         }
 
@@ -161,12 +149,8 @@ function RealtimeEngine({
             linePublisher.cancel();
         };
     }, [
-        position,
-        hasCache,
-        hydratedConfig.version,
-        hydratedConfig.depth,
-        hydratedConfig.lines,
-        hydratedConfig.timeLimit
+        searchKey,
+        hasCache
     ]);
 
     return <div

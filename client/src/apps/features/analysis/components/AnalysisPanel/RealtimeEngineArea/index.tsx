@@ -72,6 +72,7 @@ function RealtimeEngineArea() {
 
     return <RealtimeEngine
         initialPosition={initialPosition}
+        position={currentStateTreeNode.state.fen}
         playedUciMoves={playedUciMoves}
         config={{
             ...settings.analysis.engine,

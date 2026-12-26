@@ -26,7 +26,7 @@ function AnalysisProgress() {
         setAnalysisError
     } = useAnalysisProgressStore();
 
-    const analyzeGame = useAnalyzeGame(setAnalysisError);
+    const analyzeGame = useAnalyzeGame();
 
     // Tab notification for complete analysis
     useEffect(() => {

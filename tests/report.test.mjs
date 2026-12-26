@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
 import { Chess } from "chess.js";
 import { defaultRootNode } from "../shared/dist/constants/utils.js";
 import { getGameAccuracy } from "../shared/dist/lib/reporter/accuracy.js";
 import { getGameAnalysis } from "../shared/dist/lib/reporter/report.js";
-import { addChildMove } from "../shared/dist/types/game/position/StateTreeNode.js";
+import { addChildMove, serializeNode, deserializeNode } from "../shared/dist/types/game/position/StateTreeNode.js";
 
 function opening() {
     const root = structuredClone(defaultRootNode);
@@ -65,4 +66,35 @@ test("partial reports omit both moves around an evaluation gap", t => {
     assert.equal(knight.state.classification, "theory");
     assert.equal(getGameAccuracy(root).white, knight.state.accuracy);
     assert.ok(!Number.isFinite(getGameAccuracy(root).black));
+});
+
+test("local reports grade two lines in isolation and restore every branch's full cache", async () => {
+    const aliases = registerHooks({
+        resolve(id, context, next) {
+            if (id === "@/lib/assets") return next(new URL("../client/src/lib/assets.ts", import.meta.url).href, context);
+            if (id === "./brilliant") return next("./brilliant.ts", context);
+            return next(id, context);
+        }
+    });
+    const { analyzeStateTree, analyzeNode } = await import("../client/src/apps/features/analysis/lib/reporter.ts");
+    aliases.deregister();
+
+    const { root, e4 } = opening();
+    const variation = addChildMove(root, "d4");
+    variation.state.engineLines = structuredClone(root.state.engineLines);
+    const original = structuredClone(root);
+    const options = { includeBrilliant: false };
+    const expected = getGameAnalysis(deserializeNode(serializeNode(root)), options);
+    const report = await analyzeStateTree(root, options);
+    assert.deepEqual(serializeNode(report.stateTree), serializeNode(expected.stateTree));
+    assert.deepEqual(report.estimatedRatings, expected.estimatedRatings);
+    assert.equal(report.stateTree.state.engineLines, root.state.engineLines);
+    assert.equal(report.stateTree.children[1].state.engineLines, variation.state.engineLines);
+    assert.equal(report.stateTree.children[1].parent, report.stateTree);
+    assert.equal(await analyzeNode(root, options), undefined);
+    const move = await analyzeNode(e4, options);
+    assert.equal(move.state.classification, "theory");
+    assert.equal(move.children.length, 0);
+    assert.equal(move.parent.children[0], move);
+    assert.deepEqual(root, original);
 });

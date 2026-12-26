@@ -26,7 +26,7 @@ function useRealtimeAnalyzer() {
             errorMessage = "classifiedMoveCard.insufficientLines";
         } else {
             try {
-                analyzedNode = (await analyzeNode(currentStateTreeNode, options)).node;
+                analyzedNode = await analyzeNode(currentStateTreeNode, options);
             } catch (error) {
                 console.error("Live move analysis failed", {
                     nodeId: currentStateTreeNode.id, move: state.move?.san, fen: state.fen

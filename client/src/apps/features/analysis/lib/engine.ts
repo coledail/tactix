@@ -23,36 +23,42 @@ class Engine {
         this.version = version;
 
         this.worker.postMessage("uci");
-        this.setPosition(this.position);
+        this.setPosition(this.position, this.position, []);
     }
 
     private consumeLogs(
         command: string,
         endCondition: (logMessage: string) => boolean,
         onLogReceived?: (logMessage: string) => void
-    ): Promise<string[]> {
+    ): Promise<void> {
         const worker = this.worker;
-        const logMessages: string[] = [];
+        return new Promise((resolve, reject) => {
+            function cleanup() {
+                worker.removeEventListener("message", onMessage);
+                worker.removeEventListener("error", onError);
+            }
 
-        return new Promise((res, rej) => {
-            function onMessageReceived(event: MessageEvent) {
+            function onError(error: unknown) {
+                cleanup();
+                reject(error);
+            }
+
+            function onMessage(event: MessageEvent) {
                 const message = String(event.data);
-
-                onLogReceived?.(message);
-    
-                logMessages.push(message);
-    
-                if (endCondition(message)) {
-                    worker.removeEventListener("message", onMessageReceived);
-                    worker.removeEventListener("error", rej);
-
-                    res(logMessages);
+                try {
+                    onLogReceived?.(message);
+                    if (endCondition(message)) {
+                        cleanup();
+                        resolve();
+                    }
+                } catch (error) {
+                    onError(error);
                 }
             }
 
-            this.worker.addEventListener("message", onMessageReceived);
-            this.worker.addEventListener("error", rej);
-            if (command) worker.postMessage(command);
+            worker.addEventListener("message", onMessage);
+            worker.addEventListener("error", onError);
+            worker.postMessage(command);
         });
     }
 
@@ -81,52 +87,21 @@ class Engine {
         this.worker.terminate();
     }
 
-    setOption(option: string, value: string) {
-        this.worker.postMessage(
-            `setoption name ${option} value ${value}`
-        );
-
-        return this;
-    }
-
     setLineCount(lines: number) {
-        this.setOption("MultiPV", lines.toString());
-
-        return this;
+        this.worker.postMessage(`setoption name MultiPV value ${lines}`);
     }
 
-    setThreadCount(threads: number) {
-        this.setOption("Threads", threads.toString());
-
-        return this;
-    }
-
-    setPosition(fen: string, uciMoves?: string[]) {
-        if (uciMoves?.length) {
-            this.worker.postMessage(
-                `position fen ${fen} moves ${uciMoves.join(" ")}`
-            );
-
-            const board = new Chess(fen);
-            for (const uciMove of uciMoves) {
-                board.move(uciMove);
-            }
-
-            this.position = board.fen();
-
-            return this;
-        }
-
-        this.worker.postMessage(`position fen ${fen}`);
-        this.position = fen;
-
-        return this;
+    setPosition(initialFen: string, currentFen: string, moves: string[]) {
+        // Stockfish needs the history for repetition. The UI already has the final FEN.
+        this.position = currentFen;
+        const history = moves.length ? " moves " + moves.join(" ") : "";
+        this.worker.postMessage("position fen " + initialFen + history);
     }
 
     async evaluate(options: {
         depth: number;
         timeLimit?: number;
-        onEngineLine?: (line: EngineLine) => void;
+        onEngineLine?: (line: EngineLine, lines: EngineLine[]) => void;
     }): Promise<EngineLine[]> {
         const engineLines: EngineLine[] = [];
 
@@ -179,7 +154,6 @@ class Engine {
                     moveSans.push(board.move(moveUci).san);
                 }
 
-                // Remove old duplicate line and add new one
                 const newEngineLine: EngineLine = {
                     depth: depth,
                     index: index,
@@ -195,11 +169,11 @@ class Engine {
                 };
 
                 engineLines.push(newEngineLine);
-                options.onEngineLine?.(newEngineLine);
+                options.onEngineLine?.(newEngineLine, engineLines);
             }
-        );
-
-        this.evaluating = false;
+        ).finally(() => {
+            this.evaluating = false;
+        });
 
         return engineLines;
     }

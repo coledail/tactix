@@ -1,6 +1,6 @@
 import z from "zod";
 import { Chess } from "chess.js";
-import { round, clone, uniqueId, cloneDeep } from "lodash-es";
+import { round, uniqueId, cloneDeep } from "lodash-es";
 
 import { boardStateSchema } from "./BoardState";
 import PieceColour from "@/constants/PieceColour";
@@ -30,68 +30,26 @@ export type SerializedStateTreeNode = (
  * children to remove their parents, to remove cyclic references.
  * Strips unnecessary engine lines from moves for compression.
  */
-export function serializeNode(rootNode: StateTreeNode, compress = true) {
-    function serializePart(
-        part: StateTreeNode
-    ): SerializedStateTreeNode {
-        part.parent = undefined;
+export function serializeNode(rootNode: StateTreeNode, compress = true): SerializedStateTreeNode {
+    const { state, id, mainline, children } = rootNode;
+    const engineLines = compress
+        ? pickEngineLines(state.fen, state.engineLines)?.slice(0, 2) ?? []
+        : state.engineLines;
 
-        // Deep copy board state and strip engine lines
-        const stateCopy = cloneDeep(part.state);
-
-        if (compress) stateCopy.engineLines = (
-            pickEngineLines(
-                stateCopy.fen,
-                stateCopy.engineLines
-            ) || []
-        ).slice(0, 2);
-
-        part.state = stateCopy;
-
-        // Recursively serialize children
-        part.children = part.children.map(
-            child => serializePart(clone(child))
-        );
-
-        return part;
-    }
-
-    return serializePart(clone(rootNode));
+    return {
+        id,
+        mainline,
+        state: cloneDeep({ ...state, engineLines }),
+        children: children.map(child => serializeNode(child, compress))
+    };
 }
 
-/**
- * @description Recurses through children of a node N, setting their parents
- * back to N. Restores data stripped in compression from the client-held
- * version of the serialized root node.
- */
-export function deserializeNode(
-    serializedRoot: SerializedStateTreeNode,
-    restoreRoot?: StateTreeNode
-) {
-    function deserializePart(
-        node: SerializedStateTreeNode,
-        parent?: SerializedStateTreeNode
-    ) {
-        const deserializedNode: StateTreeNode = {
-            ...node,
-            parent: parent,
-            children: []
-        };
-
-        // Restore engine lines from the client-held tree
-        if (restoreRoot) {
-            deserializedNode.state.engineLines = findNodeRecursively(
-                restoreRoot,
-                restoreNode => restoreNode.id == node.id
-            )?.state.engineLines || [];
-        }
-
-        // Recursively deserialize children
-        deserializedNode.children = node.children.map(
-            child => deserializePart(child, deserializedNode)
-        );
-
-        return deserializedNode;
+/** Restore parent links on the serialized tree. */
+export function deserializeNode(serializedRoot: SerializedStateTreeNode) {
+    function deserializePart(node: SerializedStateTreeNode, parent?: StateTreeNode): StateTreeNode {
+        const restored: StateTreeNode = { ...node, parent, children: [] };
+        restored.children = node.children.map(child => deserializePart(child, restored));
+        return restored;
     }
 
     return deserializePart(serializedRoot);

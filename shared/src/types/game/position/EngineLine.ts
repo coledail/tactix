@@ -1,6 +1,6 @@
 import z from "zod";
 import { Chess } from "chess.js";
-import { uniq, maxBy } from "lodash-es";
+import { maxBy } from "lodash-es";
 
 import EngineVersion from "@/constants/EngineVersion";
 import { evaluationSchema } from "./Evaluation";
@@ -58,63 +58,44 @@ export function pickEngineLines(
     lines: EngineLine[],
     targets?: {
         count?: number;
+        legalMoves?: number;
         depth?: number;
         source?: EngineVersion;
     }
 ) {
-    let {
-        count: targetCount,
-        depth: targetDepth = 0,
-        source: targetSource
-    } = targets || {};
+    const { count, depth = 0, source, legalMoves } = targets ?? {};
+    // Even mate and stalemate have a single depth-zero evaluation.
+    const limit = count && count > 1
+        ? Math.min(count, Math.max(legalMoves ?? new Chess(fen).moves().length, 1))
+        : count;
 
-    if (targetCount) {
-        targetCount = Math.min(
-            Math.max(new Chess(fen).moves().length, 1),
-            targetCount
-        );
-    }
-
-    const depths = uniq(lines
-        .filter(line => line.depth >= targetDepth || line.depth == 0)
-        .map(line => line.depth)
-        .sort((a, b) => b - a)
+    // Keep enum order for ties, including the cloud preference.
+    const sources = Object.values(EngineVersion).filter(version =>
+        !source || version === source || version === EngineVersion.LICHESS_CLOUD
     );
+    const byDepth = new Map<number, EngineLine[]>();
+    for (const line of lines) {
+        if (line.depth < depth && line.depth !== 0) continue;
+        const group = byDepth.get(line.depth);
+        if (group) group.push(line);
+        else byDepth.set(line.depth, [line]);
+    }
 
-    function findLineSet(depth: number, source: EngineVersion) {
-        const lineSet: EngineLine[] = [];
-
-        while (!targetCount || lineSet.length < targetCount) {
-            const nextLine = lines.find(line => (
-                line.depth == depth
-                && line.source == source
-                && line.index == lineSet.length + 1
-            ));
-            if (!nextLine) break;
-
-            lineSet.push(nextLine);
+    for (const level of [...byDepth.keys()].sort((a, b) => b - a)) {
+        const group = byDepth.get(level)!;
+        let best: EngineLine[] = [];
+        for (const version of sources) {
+            const set: EngineLine[] = [];
+            // MultiPV ranks must be contiguous and from the same search.
+            while (!limit || set.length < limit) {
+                const next = group.find(line => line.source === version && line.index === set.length + 1);
+                if (!next) break;
+                set.push(next);
+            }
+            if (limit && set.length >= limit) return set;
+            if (set.length > best.length) best = set;
         }
-
-        return lineSet;
+        if (!limit) return best;
     }
-
-    for (const depth of depths) {
-        const lineSets = Object.values(EngineVersion)
-            .filter(source => (
-                source == EngineVersion.LICHESS_CLOUD
-                || (!targetSource || source == targetSource)
-            ))
-            .map(source => findLineSet(depth, source));
-
-        const qualifyingLineSet = maxBy(
-            lineSets, lineSet => lineSet.length
-        );
-
-        if (
-            qualifyingLineSet
-            && (!targetCount || qualifyingLineSet.length >= targetCount)
-        ) return qualifyingLineSet.sort((a, b) => a.index - b.index);
-    }
-
     return null;
 }

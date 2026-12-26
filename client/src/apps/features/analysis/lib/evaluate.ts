@@ -12,7 +12,6 @@ interface EvaluateMovesOptions {
     engineTimeLimit?: number;
     engineConfig?: (engine: Engine) => void;
     onProgress?: (progress: number) => void;
-    verbose?: boolean;
 }
 
 interface EvaluationProcess {
@@ -27,6 +26,7 @@ function createGameEvaluator(
     const controller = new AbortController();
 
     const stateTreeNodes = getNodeChain(game.stateTree);
+    const moves = stateTreeNodes.slice(1).map(node => node.state.move!.uci);
 
     // Each state tree node keeps a progress from 0 to 1
     const progresses: number[] = [];
@@ -80,7 +80,6 @@ function createGameEvaluator(
 
                 watch(300_000);
                 options.engineConfig?.(engine);
-                if (options.verbose) engine.onMessage(console.log);
                 engine.onError(fail);
                 // Full loads a 99 MB module. Only start the next copy once this
                 // one is ready, and never reserve a position while loading.
@@ -94,11 +93,7 @@ function createGameEvaluator(
                 while (pending.length) {
                     index = pending.pop()!;
                     const node = stateTreeNodes[index];
-                    engine.setPosition(game.initialPosition, stateTreeNodes
-                        .slice(0, index + 1)
-                        .filter(node => node.state.move)
-                        .map(node => node.state.move!.uci)
-                    );
+                    engine.setPosition(game.initialPosition, node.state.fen, moves.slice(0, index));
 
                     watch(90_000);
                     const current = index;

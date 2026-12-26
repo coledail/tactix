@@ -1,61 +1,39 @@
-import { StatusCodes } from "http-status-codes";
-import { clone } from "lodash-es";
-
-import AnalysisOptions from "shared/lib/reporter/types/AnalysisOptions";
+import type AnalysisOptions from "shared/lib/reporter/types/AnalysisOptions";
+import type { GameAnalysis } from "shared/types/game/GameAnalysis";
 import {
-    GameAnalysis
-} from "shared/types/game/GameAnalysis";
-import {
-    StateTreeNode,
+    type StateTreeNode,
     serializeNode,
-    deserializeNode
+    deserializeNode,
+    getNodeChain
 } from "shared/types/game/position/StateTreeNode";
 import { assetRoot } from "@/lib/assets";
 import { compareWinningIdeas } from "./brilliant";
-import APIResponse from "@/types/APIResponse";
 
 export async function analyzeStateTree(
     rootNode: StateTreeNode,
     options?: AnalysisOptions
-): APIResponse<{ gameAnalysis: GameAnalysis }> {
+): Promise<GameAnalysis> {
+    // Grade an isolated snapshot with the same two-line evidence as comparison exports.
     const serialized = serializeNode(rootNode);
-    const brilliant = options?.includeBrilliant ?? true;
-    if (brilliant) await compareWinningIdeas(serialized, assetRoot);
+    if (options?.includeBrilliant ?? true) await compareWinningIdeas(serialized, assetRoot);
 
-    {
-        // Mirror the server's two-line payload and keep the UI's full line cache.
-        const { getGameAnalysis } = await import("shared/lib/reporter/report");
-        const root = deserializeNode(serialized);
-        const report = getGameAnalysis(root, options);
-        return {
-            status: StatusCodes.OK,
-            gameAnalysis: {
-                ...report,
-                stateTree: deserializeNode(serializeNode(report.stateTree), rootNode)
-            }
-        };
+    const { getGameAnalysis } = await import("shared/lib/reporter/report");
+    const report = getGameAnalysis(deserializeNode(serialized), options);
+
+    // Restore the full cache, including variations and lines received during analysis.
+    const lines = new Map(getNodeChain(rootNode, true).map(node => [node.id, node.state.engineLines]));
+    for (const node of getNodeChain(report.stateTree, true)) {
+        node.state.engineLines = lines.get(node.id) ?? [];
     }
-
+    return report;
 }
 
 export async function analyzeNode(
     node: StateTreeNode,
     options?: AnalysisOptions
-): APIResponse<{ node: StateTreeNode }> {
-    if (!node.parent)
-        return { status: StatusCodes.BAD_REQUEST };
-
-    const childlessNode = clone(node);
-    childlessNode.children = [];
-
-    const parentNode = clone(node.parent);
-    parentNode.children = [childlessNode];
-
-    const reportResult = await analyzeStateTree(parentNode, options);
-    const analyzedNode = reportResult.gameAnalysis?.stateTree.children.at(0);
-
-    return {
-        status: reportResult.status,
-        node: analyzedNode
-    };
+): Promise<StateTreeNode | undefined> {
+    if (!node.parent) return;
+    const parent = { ...node.parent, children: [{ ...node, children: [] }] };
+    const report = await analyzeStateTree(parent, options);
+    return report.stateTree.children[0];
 }
