@@ -30,7 +30,7 @@ function Analysis() {
     }, []);
 
     useEffect(() => {
-        const gestures = ["touchend", "mousedown", "keydown", "pointerup"];
+        const gestures = ["touchend", "mousedown", "keydown", "pointerup", "click"];
         for (const event of gestures) {
             window.addEventListener(event, prepareBoardAudio, { capture: true, passive: true });
         }

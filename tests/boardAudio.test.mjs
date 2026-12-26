@@ -37,10 +37,11 @@ test("a later gesture resumes board audio without replaying blocked moves", asyn
             decodes++;
             return {};
         }
+        createBuffer() { return { silent: true }; }
         createBufferSource() {
             return {
                 connect() {},
-                start() { starts++; }
+                start() { if (!this.buffer.silent) starts++; }
             };
         }
         async close() {}
@@ -56,4 +57,41 @@ test("a later gesture resumes board audio without replaying blocked moves", asyn
     await playSound(sound);
     assert.equal(starts, 2);
     assert.equal(decodes, 1);
+});
+
+test("the first move waits for audio started by the original gesture", async t => {
+    let primers = 0, starts = 0, finishResume;
+    replaceGlobal(t, "AudioContext", class {
+        state = "suspended";
+        resume() {
+            assert.equal(primers, 1);
+            return new Promise(resolve => {
+                finishResume = () => {
+                    this.state = "running";
+                    resolve();
+                };
+            });
+        }
+        createBuffer() { return { silent: true }; }
+        createBufferSource() {
+            return {
+                connect() {},
+                start() {
+                    if (this.buffer.silent) primers++;
+                    else starts++;
+                }
+            };
+        }
+        async decodeAudioData() { return {}; }
+        async close() {}
+    });
+    t.after(releaseBoardAudio);
+
+    const preparing = prepareBoardAudio();
+    const playing = playSound("data:audio/mpeg;base64,AA==");
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(starts, 0);
+    finishResume();
+    await Promise.all([preparing, playing]);
+    assert.equal(starts, 1);
 });
