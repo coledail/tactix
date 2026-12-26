@@ -1,47 +1,15 @@
-.wrapper {
-    padding: 8px 12px;
-    border-radius: 10px;
-    background-color: var(--color-surface-raised);
-}
-
-.classificationTable {
-    width: 100%;
-    table-layout: fixed;
-    text-align: center;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-}
-
-.classificationTable thead {
-    border-bottom: 1px solid var(--color-border);
-}
-
-.classificationTable thead th:first-child {
-    width: 50%;
-}
-
-.username {
-    padding: 0 4px 6px;
-    color: var(--color-text);
-    font-weight: 600;
-    font-size: 0.8rem;
-    overflow-wrap: anywhere;
+.classificationTable thead th {
+    padding: 0;
 }
 
 .classificationTable tbody th,
 .classificationTable tbody td {
-    padding: 2px 0;
+    padding: 3px 0;
     vertical-align: middle;
 }
 
-.classificationTable tbody tr:first-child th,
-.classificationTable tbody tr:first-child td {
-    padding-top: 6px;
-}
-
-.classificationNameCell {
-    text-align: left;
-    font-weight: 500;
+.classificationTable tbody td {
+    font-size: 1rem;
 }
 
 .classificationName {
@@ -87,8 +55,4 @@
     max-width: min(260px, 80vw);
     text-align: left;
     z-index: 10;
-}
-
-.classificationCountCell {
-    font: 600 0.9rem var(--font-score);
 }

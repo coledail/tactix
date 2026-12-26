@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import AccuraciesCardProps from "./AccuraciesCardProps";
+import * as grid from "../ReportGrid.module.css";
 import * as styles from "./AccuraciesCard.module.css";
 
 const sides = ["white", "black"] as const;
@@ -9,8 +10,8 @@ const sides = ["white", "black"] as const;
 function AccuraciesCard({ accuracies, estimatedRatings }: AccuraciesCardProps) {
     const { t } = useTranslation("analysis");
 
-    return <div className={styles.wrapper}>
-        <table className={styles.stats}>
+    return <div className={grid.wrapper}>
+        <table className={`${grid.table} ${styles.stats}`}>
             <thead>
                 <tr>
                     <td />

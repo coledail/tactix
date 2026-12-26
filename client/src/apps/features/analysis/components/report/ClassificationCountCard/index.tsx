@@ -17,6 +17,7 @@ import {
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 
 import ClassificationCountCardProps from "./ClassificationCountCardProps";
+import * as grid from "../ReportGrid.module.css";
 import * as styles from "./ClassificationCountCard.module.css";
 
 const reportClassifications = [
@@ -58,16 +59,15 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
         );
     }
 
-    return <div className={styles.wrapper}>
-        <table className={styles.classificationTable}>
+    return <div className={grid.wrapper}>
+        <table className={`${grid.table} ${styles.classificationTable}`}>
             <thead><tr>
-                <th/>
-                <th scope="col" className={styles.username}>
-                    {analysisGame.players.white.username || "White"}
-                </th>
-                <th scope="col" className={styles.username}>
-                    {analysisGame.players.black.username || "Black"}
-                </th>
+                <td />
+                {(["white", "black"] as const).map(side => <th
+                    key={side}
+                    scope="col"
+                    aria-label={analysisGame.players[side].username || t("accuraciesCard." + side)}
+                />)}
             </tr></thead>
 
             <tbody>{reportClassifications
@@ -78,7 +78,7 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
 
                     return (
                         <tr key={classif} style={{ color: classificationColours[classif] }}>
-                            <th scope="row" className={styles.classificationNameCell}>
+                            <th scope="row">
                                 <div className={styles.classificationName}>
                                     <img
                                         className={styles.classificationIcon}
@@ -105,13 +105,13 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
                                 </div>
                             </th>
 
-                            <td className={styles.classificationCountCell}>
+                            <td>
                                 {getClassificationCount(
                                     nodeChain, PieceColour.WHITE, classif
                                 )}
                             </td>
 
-                            <td className={styles.classificationCountCell}>
+                            <td>
                                 {getClassificationCount(
                                     nodeChain, PieceColour.BLACK, classif
                                 )}
