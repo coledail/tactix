@@ -16,6 +16,7 @@
 
 .classification {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -31,6 +32,13 @@
     font-size: 1.15rem;
     font-weight: 600;
     overflow-wrap: anywhere;
+}
+
+.threat {
+    margin-inline-start: 8px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    white-space: nowrap;
 }
 
 .bestAlternativeComment {
@@ -58,6 +66,11 @@
 
 .bestAlternativeMove:hover {
     background-color: var(--color-overlay-subtle);
+}
+
+.infoTooltip {
+    max-width: min(260px, 80vw);
+    z-index: 10;
 }
 
 .opening {

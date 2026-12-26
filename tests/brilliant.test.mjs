@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { Chess } from "chess.js";
+import { getTopAlternativeMove } from "../client/src/apps/features/analysis/components/report/ClassifiedMoveCard/getTopAlternativeMove.ts";
 import { compareWinningIdeas } from "../client/src/apps/features/analysis/lib/brilliant.ts";
 import { getGameAnalysis } from "../shared/dist/lib/reporter/report.js";
 import {
@@ -54,6 +55,25 @@ test("a quiet winning move can be Brilliant without changing accuracy", () => {
     const plain = report(root, { includeBrilliant: false });
     assert.notEqual(plain.classification, "brilliant");
     assert.equal(accuracy, plain.accuracy);
+});
+
+test("Brilliant recommends only a valid, different shallow move from the previous position", () => {
+    const root = deserializeNode(quietMove());
+    const node = root.children[0];
+    node.state.classification = "brilliant";
+    const before = root.state;
+    assert.equal(getTopAlternativeMove(node).san, "Kf1");
+
+    before.stockfish10.move = node.state.move;
+    assert.equal(getTopAlternativeMove(node), undefined);
+    before.stockfish10.move = { uci: "a1a8", san: "Ra8" };
+    assert.equal(getTopAlternativeMove(node), undefined);
+
+    delete before.stockfish10;
+    before.engineLines[0].moves = [move(before.fen, "g1h1")];
+    assert.equal(getTopAlternativeMove(node), undefined);
+    node.state.classification = "mistake";
+    assert.equal(getTopAlternativeMove(node).san, "Kh1");
 });
 
 test("Stockfish 19 and historical Stockfish 17 sources remain valid for saved reports", () => {

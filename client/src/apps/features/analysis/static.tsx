@@ -18,6 +18,33 @@ function App() {
         document.title = "Tactix | " + t("site.title");
     }, [i18n, t]);
 
+    // Mobile keyboards can resize and pan the visual viewport without changing dvh.
+    React.useEffect(() => {
+        const viewport = window.visualViewport;
+        if (!viewport) return;
+
+        const style = document.documentElement.style;
+        const updateViewport = (event?: Event) => {
+            style.setProperty("--viewport-height", viewport.height + "px");
+            style.setProperty("--viewport-top", viewport.offsetTop + "px");
+
+            const field = document.activeElement;
+            if (event?.type === "resize" && field?.matches("input, textarea")) {
+                field.scrollIntoView({ block: "nearest" });
+            }
+        };
+
+        updateViewport();
+        viewport.addEventListener("resize", updateViewport);
+        viewport.addEventListener("scroll", updateViewport);
+        return () => {
+            viewport.removeEventListener("resize", updateViewport);
+            viewport.removeEventListener("scroll", updateViewport);
+            style.removeProperty("--viewport-height");
+            style.removeProperty("--viewport-top");
+        };
+    }, []);
+
     return <QueryClientProvider client={client}>
         <main className={styles.site}>
             <header className={styles.header}>

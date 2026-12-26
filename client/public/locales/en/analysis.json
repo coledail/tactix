@@ -113,9 +113,10 @@
         "analysis": "Analysis"
     },
     "accuraciesCard": {
+        "performance": "Estimated rating",
         "white": "White",
         "black": "Black",
-        "title": "Accuracies"
+        "title": "Accuracy"
     },
     "classificationDescriptions": {
         "brilliant": "The only winning move found by a modern engine but missed by a shallow, older engine. No sacrifice is required.",
@@ -131,10 +132,7 @@
         "forced": "The only legal move in the position."
     },
     "classifiedMoveCard": {
-        "fork": "This fork puts two targets under pressure. Best defense: {{defense}}.",
-        "forkThreat": "This threatens a knight fork with {{followUp}}. The best defense is {{defense}}.",
-        "sacrifice": "The material offer demands a precise reply. Best defense: {{defense}}.",
-        "mate": "This threatens mate in one. Best defense: {{defense}}.",
+        "threat": "Threat: {{followUp}}",
         "unknownError": "A classification could not be loaded.",
         "insufficientLines": "Make sure the previous move is fully evaluated for a classification.",
         "classifications": {
@@ -150,6 +148,8 @@
             "forced": "is forced",
             "theory": "is theory"
         },
+        "lowDepth": "Low Depth:",
+        "lowDepthTooltip": "The engine’s preferred move at a lower search depth.",
         "alternative": "Best:"
     },
     "classifications": {

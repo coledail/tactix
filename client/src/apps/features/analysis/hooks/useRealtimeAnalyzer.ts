@@ -16,43 +16,38 @@ function useRealtimeAnalyzer() {
         state => state.setRealtimeClassifyError
     );
 
-    function cancelAnalyze(errorString?: string) {
-        setRealtimeClassifyError(errorString);
-    }
-
     async function considerRealtimeAnalyze() {
-        if (!currentStateTreeNode.parent) return;
+        const { parent, state } = currentStateTreeNode;
+        if (!parent) return;
 
-        // If there is not enough data for a centipawn comparison
-        const parentState = currentStateTreeNode.parent.state;
-
-        if (parentState.engineLines.length == 0) {
-            if (!currentStateTreeNode.state.classification) return;
-
-            return cancelAnalyze("classifiedMoveCard.insufficientLines");
+        let analyzedNode;
+        let errorMessage;
+        if (!parent.state.engineLines.length) {
+            errorMessage = "classifiedMoveCard.insufficientLines";
+        } else {
+            try {
+                analyzedNode = (await analyzeNode(currentStateTreeNode, options)).node;
+            } catch (error) {
+                console.error("Live move analysis failed", {
+                    nodeId: currentStateTreeNode.id, move: state.move?.san, fen: state.fen
+                }, error);
+            }
+            if (!analyzedNode) errorMessage = "classifiedMoveCard.unknownError";
         }
 
-        const analyzeNodeResult = await analyzeNode(currentStateTreeNode, options);
-
-        if (!analyzeNodeResult.node)
-            return cancelAnalyze("classifiedMoveCard.unknownError");
-
-        // Apply classification and deactivate classifier
-        const currentState = currentStateTreeNode.state;
-        const analyzedState = analyzeNodeResult.node.state;
-
-        if (analyzeNodeResult.node.parent?.state.stockfish10) {
-            parentState.stockfish10 = analyzeNodeResult.node.parent.state.stockfish10;
+        if (analyzedNode?.parent?.state.stockfish10) {
+            parent.state.stockfish10 = analyzedNode.parent.state.stockfish10;
         }
-        currentState.classification = analyzedState.classification;
-        currentState.trickyDetails = analyzedState.trickyDetails;
-        currentState.accuracy = analyzedState.accuracy;
-        currentState.opening = analyzedState.opening;
+        if (analyzedNode) state.opening = analyzedNode.state.opening;
 
-        if (!analyzedState.classification)
-            return cancelAnalyze("classifiedMoveCard.unknownError");
+        // Publish cleared grades too, so the board and report drop stale results.
+        state.classification = analyzedNode?.state.classification;
+        state.trickyDetails = analyzedNode?.state.trickyDetails;
+        state.accuracy = analyzedNode?.state.accuracy;
 
-        cancelAnalyze();
+        if (useAnalysisBoardStore.getState().currentStateTreeNode === currentStateTreeNode) {
+            setRealtimeClassifyError(errorMessage);
+        }
         dispatchCurrentNodeUpdate();
     }
 

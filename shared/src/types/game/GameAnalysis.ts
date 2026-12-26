@@ -7,8 +7,8 @@ import {
 
 export const gameAnalysisSchema = z.object({
     estimatedRatings: z.object({
-        white: z.number(),
-        black: z.number()
+        white: z.number().optional(),
+        black: z.number().optional()
     }).optional(),
     stateTree: stateTreeNodeSchema
 });

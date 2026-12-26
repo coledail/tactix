@@ -7,7 +7,7 @@ import { getExpectedPointsLoss } from "./expectedPoints";
 
 export function getGameAccuracy(rootNode: StateTreeNode) {
     const accuracyHolders = getNodeChain(rootNode).filter(
-        node => node.state.accuracy != undefined
+        node => node.state.classification != undefined && Number.isFinite(node.state.accuracy)
     );
 
     const whiteNodes = accuracyHolders.filter(

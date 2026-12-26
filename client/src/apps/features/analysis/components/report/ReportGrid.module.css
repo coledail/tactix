@@ -1,0 +1,34 @@
+.wrapper {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: var(--color-surface-raised);
+}
+
+.table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+    color: var(--color-text);
+}
+
+.table thead td {
+    width: 46%;
+    padding: 0;
+}
+
+.table tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+}
+
+.table tbody th {
+    text-align: start;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.table tbody td {
+    border-inline-start: 1px solid var(--color-border);
+    font-family: var(--font-score);
+    font-weight: 600;
+}

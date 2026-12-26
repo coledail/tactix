@@ -1,4 +1,7 @@
 import ReportOptions from "./types/AnalysisOptions";
+import type { BoardState } from "@/types/game/position/BoardState";
+import type { ExtractedCurrentNode, ExtractedPreviousNode } from "./types/ExtractedNode";
+import { getMoveAccuracy } from "./accuracy";
 import { StateTreeNode } from "@/types/game/position/StateTreeNode";
 import { adaptPieceColour } from "@/constants/PieceColour";
 import { Classification } from "@/constants/Classification";
@@ -14,22 +17,41 @@ import { considerCriticalClassification } from "./classification/critical";
 import { trickyEvidence } from "./classification/tricky";
 import { qualifies } from "./classification/trickyPolicy";
 
+interface MoveGrade {
+    classification: Classification;
+    trickyDetails?: BoardState["trickyDetails"];
+}
+
+type ClassificationResult =
+    | { status: "unavailable"; reason: "root" | "incomplete" }
+    | ({ status: "classified"; accuracy: number } & MoveGrade);
+
 export function classify(
     node: StateTreeNode,
     options?: ReportOptions
-) {
-    delete node.state.trickyDetails;
-    if (!node.parent) {
-        throw new Error("no parent node exists to compare with.");
-    }
+): ClassificationResult {
+    if (!node.parent) return { status: "unavailable", reason: "root" };
 
     const previous = extractPreviousStateTreeNode(node.parent);
     const current = extractCurrentStateTreeNode(node);
+    if (!previous || !current) return { status: "unavailable", reason: "incomplete" };
 
-    if (!previous || !current) {
-        throw new Error("information missing from current or previous node.");
-    }
+    return {
+        status: "classified",
+        ...gradeMove(previous, current, options),
+        accuracy: getMoveAccuracy(
+            previous.evaluation,
+            current.evaluation,
+            adaptPieceColour(current.playedMove.color)
+        )
+    };
+}
 
+function gradeMove(
+    previous: ExtractedPreviousNode,
+    current: ExtractedCurrentNode,
+    options?: ReportOptions
+): MoveGrade {
     const opts = {
         includeBrilliant: true,
         includeCritical: true,
@@ -40,19 +62,19 @@ export function classify(
 
     // Consider forced classification
     if (previous.board.moves().length <= 1) {
-        return Classification.FORCED;
+        return { classification: Classification.FORCED };
     }
 
     // Consider theory classification
     const openingName = getOpeningName(current.state.fen);
 
     if (opts.includeTheory && openingName) {
-        return Classification.THEORY;
+        return { classification: Classification.THEORY };
     }
 
     // Short-circuit checkmates with best
     if (current.board.isCheckmate()) {
-        return Classification.BEST;
+        return { classification: Classification.BEST };
     }
 
     const topMovePlayed = previous.topMove.san == current.playedMove.san;
@@ -64,7 +86,7 @@ export function classify(
 
     // A winning idea missed by the classical engine takes priority over Critical.
     if (opts.includeBrilliant && topMovePlayed
-        && considerBrilliantClassification(previous, current)) return Classification.BRILLIANT;
+        && considerBrilliantClassification(previous, current)) return { classification: Classification.BRILLIANT };
 
     if (
         opts.includeCritical
@@ -79,10 +101,10 @@ export function classify(
         || classification == Classification.EXCELLENT || classification == Classification.BEST
     )) {
         const evidence = trickyEvidence(previous, current, classification);
-        node.state.trickyDetails = evidence;
         const rating = opts.ratings?.[adaptPieceColour(current.playedMove.color)];
-        if (evidence && qualifies(evidence, rating)) return Classification.TRICKY;
+        if (evidence && qualifies(evidence, rating)) classification = Classification.TRICKY;
+        return { classification, trickyDetails: evidence };
     }
 
-    return classification;
+    return { classification };
 }

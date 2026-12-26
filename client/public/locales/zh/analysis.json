@@ -113,6 +113,7 @@
         "analysis": "复盘分析"
     },
     "accuraciesCard": {
+        "performance": "预估表现分",
         "white": "白方",
         "black": "黑方",
         "title": "准确度"
@@ -131,10 +132,7 @@
         "forced": "当前局面唯一合法的着法。"
     },
     "classifiedMoveCard": {
-        "fork": "这步棋同时攻击两个目标。最佳防守：{{defense}}。",
-        "forkThreat": "威胁下一步走 {{followUp}} 用马双击。最佳防守：{{defense}}。",
-        "sacrifice": "这步弃子需要精确应对。最佳防守：{{defense}}。",
-        "mate": "威胁一步将死。最佳防守：{{defense}}。",
+        "threat": "威胁：{{followUp}}",
         "unknownError": "分级未能被加载。",
         "insufficientLines": "确保上一步被完全评估以分级。",
         "classifications": {
@@ -150,6 +148,8 @@
             "forced": "是唯一合法着法",
             "theory": "是理论着法"
         },
+        "lowDepth": "浅层搜索：",
+        "lowDepthTooltip": "引擎在较低搜索深度下首选的着法。",
         "alternative": "最佳："
     },
     "classifications": {

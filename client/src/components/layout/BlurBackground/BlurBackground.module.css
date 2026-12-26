@@ -1,9 +1,9 @@
 .wrapper {
     position: fixed;
-    top: 0;
+    top: var(--viewport-top, 0px);
     left: 0;
     width: 100vw;
-    height: 100vh;
+    height: var(--viewport-height, 100dvh);
 
     background-color: var(--color-overlay-subtle);
     backdrop-filter: blur(2px);

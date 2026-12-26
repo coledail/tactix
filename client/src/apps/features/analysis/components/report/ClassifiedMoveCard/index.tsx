@@ -1,19 +1,14 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
-import { Chess } from "chess.js";
+import { Tooltip } from "react-tooltip";
 
-import {
-    StateTreeNode,
-    findNodeRecursively
-} from "shared/types/game/position/StateTreeNode";
+import { findNodeRecursively } from "shared/types/game/position/StateTreeNode";
 import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import { Classification } from "shared/constants/Classification";
-import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import {
     classificationColours,
     classificationImages,
-    loadingClassificationIcon,
     inalterableClassifications
 } from "@analysis/constants/classifications";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -21,25 +16,8 @@ import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import LogMessage from "@/components/common/LogMessage";
 import playBoardSound from "@/lib/boardSounds";
 
+import { getTopAlternativeMove } from "./getTopAlternativeMove";
 import * as styles from "./ClassifiedMoveCard.module.css";
-
-function getTopAlternativeMove(currentNode: StateTreeNode) {
-    if (!currentNode.parent) return;
-
-    const bestAlternativeUci = getTopEngineLine(
-        currentNode.parent.state.engineLines
-    )?.moves.at(0)?.uci;
-
-    if (!bestAlternativeUci) return;
-
-    const previousBoard = new Chess(currentNode.parent.state.fen);
-
-    try {
-        return previousBoard.move(bestAlternativeUci);
-    } catch {
-        return;
-    }
-}
 
 function ClassifiedMoveCard() {
     const { t } = useTranslation(["common", "analysis"]);
@@ -67,17 +45,11 @@ function ClassifiedMoveCard() {
         true
     )?.state.opening;
 
-    const playedMoveMessage = (
-        node.state.move?.san
-        + " "
-        + t(
-            "classifiedMoveCard.classifications."
-            + node.state.classification,
-            { ns: "analysis" }
-        )
-    );
-
-    const topAlternativeMove = getTopAlternativeMove(node);
+    const { classification, move, trickyDetails } = node.state;
+    const brilliant = classification == Classification.BRILLIANT;
+    const topAlternativeMove = classification
+        && (brilliant || !inalterableClassifications.includes(classification))
+        && getTopAlternativeMove(node);
 
     function playTopAlternative() {
         if (!node.parent) return;
@@ -94,33 +66,33 @@ function ClassifiedMoveCard() {
             className={styles.classificationSection}
             style={{
                 borderRadius: nearestOpeningName ? "10px 10px 0 0" : undefined,
-                borderInlineStartColor: node.state.classification
-                    ? classificationColours[node.state.classification]
-                    : realtimeClassifyError ? classificationColours[Classification.BLUNDER] : undefined
+                borderInlineStartColor: classification ? classificationColours[classification] : undefined
             }}
         >
             <div className={styles.classification}>
-                {node.state.classification
-                    ? <img src={classificationImages[node.state.classification]} />
-                    : !realtimeClassifyError && <img src={loadingClassificationIcon} />
-                }
+                {classification && <img src={classificationImages[classification]} />}
 
                 <span className={styles.classificationName}>
-                    {node.state.classification
-                        ? playedMoveMessage
-                        : (realtimeClassifyError
-                            ? t("error") : t("loading")
-                        )
+                    {move?.san} {classification
+                        ? t("classifiedMoveCard.classifications." + classification, { ns: "analysis" })
+                        : "—"}
+                    {classification == Classification.TRICKY && trickyDetails?.followUp
+                        && <span className={styles.threat}>
+                            {t("classifiedMoveCard.threat", {
+                                ns: "analysis",
+                                followUp: trickyDetails.followUp
+                            })}
+                        </span>
                     }
                 </span>
 
                 {topAlternativeMove
-                    && node.state.classification
-                    && topAlternativeMove.san != node.state.move?.san
-                    && !inalterableClassifications.includes(node.state.classification)
-                    && <div className={styles.bestAlternativeComment}>
-                        <span>
-                            {t("classifiedMoveCard.alternative", { ns: "analysis" })}
+                    && <div
+                        className={styles.bestAlternativeComment}
+                        style={{ color: brilliant ? "white" : undefined }}
+                    >
+                        <span data-tooltip-id={brilliant ? "low-depth" : undefined}>
+                            {t(brilliant ? "classifiedMoveCard.lowDepth" : "classifiedMoveCard.alternative", { ns: "analysis" })}
                         </span>
 
                         <span
@@ -133,18 +105,14 @@ function ClassifiedMoveCard() {
                 }
             </div>
 
-            {node.state.classification == Classification.TRICKY
-                && node.state.trickyDetails?.motif
-                && <span style={{ color: "var(--color-text)", fontSize: "0.9rem" }}>
-                    {t("classifiedMoveCard." + node.state.trickyDetails.motif, {
-                        ns: "analysis",
-                        followUp: node.state.trickyDetails.followUp,
-                        defense: node.state.trickyDetails.bestDefense
-                    })}
-                </span>
-            }
+            {brilliant && topAlternativeMove && <Tooltip
+                id="low-depth"
+                content={t("classifiedMoveCard.lowDepthTooltip", { ns: "analysis" })}
+                positionStrategy="fixed"
+                className={styles.infoTooltip}
+            />}
 
-            {realtimeClassifyError
+            {!classification && realtimeClassifyError
                 && <LogMessage style={{ marginTop: "5px" }}>
                     {t(realtimeClassifyError, { ns: "analysis" })}
                 </LogMessage>

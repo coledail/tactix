@@ -1,13 +1,8 @@
 import { GameAnalysis } from "@/types/game/GameAnalysis";
 import { StateTreeNode, getNodeChain } from "@/types/game/position/StateTreeNode";
 import AnalysisOptions from "./types/AnalysisOptions";
-import { adaptPieceColour } from "@/constants/PieceColour";
-import {
-    extractCurrentStateTreeNode,
-    extractPreviousStateTreeNode
-} from "./utils/extractNode";
 import { getOpeningName } from "./utils/opening";
-import { getMoveAccuracy } from "./accuracy";
+import { estimatePerformance } from "./performance";
 import { classify } from "./classify";
 
 export function getGameAnalysis(
@@ -15,35 +10,31 @@ export function getGameAnalysis(
     options?: AnalysisOptions
 ): GameAnalysis {
     const treeNodes = getNodeChain(rootNode);
-    
+
     for (const node of treeNodes) {
+        const { state } = node;
+        // A rerun may have less evidence than the previous report.
+        delete state.classification;
+        delete state.trickyDetails;
+        delete state.accuracy;
+
         try {
-            node.state.classification = classify(node, options);
-        } catch {
-            node.state.classification = undefined;
+            state.opening = getOpeningName(state.fen);
+            const result = classify(node, options);
+            if (result.status == "unavailable") continue;
+
+            state.classification = result.classification;
+            state.accuracy = result.accuracy;
+            if (result.trickyDetails) state.trickyDetails = result.trickyDetails;
+        } catch (error) {
+            console.error("Move classification failed", {
+                nodeId: node.id, move: state.move?.san, fen: state.fen
+            }, error);
         }
-
-        node.state.opening = getOpeningName(node.state.fen);
-
-        if (!node.parent) continue;
-
-        const previous = extractPreviousStateTreeNode(node.parent);
-        const current = extractCurrentStateTreeNode(node);
-
-        if (!previous || !current) continue;
-
-        node.state.accuracy = getMoveAccuracy(
-            previous.evaluation,
-            current.evaluation,
-            adaptPieceColour(current.playedMove.color)
-        );
     }
 
     return {
-        estimatedRatings: {
-            white: 2000,
-            black: 1000
-        },
+        estimatedRatings: estimatePerformance(treeNodes),
         stateTree: rootNode
     };
 }

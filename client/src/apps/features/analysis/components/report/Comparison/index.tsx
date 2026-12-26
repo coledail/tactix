@@ -35,7 +35,7 @@ function Comparison() {
     }
     const rows = nodes.map(({ id, state }, index) => ({
         ply: index + 1,
-        san: state.move!.san,
+        san: state.move?.san ?? "—",
         reference: labels[id] || undefined,
         predicted: state.classification,
         original: state.trickyDetails?.original || state.classification,

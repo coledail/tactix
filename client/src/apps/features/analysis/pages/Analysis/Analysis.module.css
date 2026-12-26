@@ -18,10 +18,15 @@
     display: flex;
     flex: 1 1 auto;
     justify-content: center;
-    align-items: center;
     gap: 12px;
     min-height: 0;
     width: 100%;
+}
+
+/* In the side-by-side layout, size the row from the available space and
+   the board minimum, independent of the current board width and panel contents. */
+.analysisSection > * {
+    contain: size;
 }
 
 @media (max-width: 380px) {
@@ -33,7 +38,6 @@
 .panel {
     flex: 0 1 510px;
     min-width: 285px;
-    height: 100%;
 }
 
 @media (max-width: 900px) {
@@ -45,12 +49,16 @@
     .analysisSection {
         flex-direction: column;
         justify-content: start;
+        align-items: center;
+    }
+
+    .analysisSection > * {
+        contain: none;
     }
 
     .panel {
         flex: none;
         width: 100%;
         min-width: 0;
-        height: auto;
     }
 }
