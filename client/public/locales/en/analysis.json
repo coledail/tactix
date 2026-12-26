@@ -151,6 +151,8 @@
             "forced": "is forced",
             "theory": "is theory"
         },
+        "lowDepth": "Low Depth:",
+        "lowDepthTooltip": "The engine’s preferred move at a lower search depth.",
         "alternative": "Best:"
     },
     "classifications": {

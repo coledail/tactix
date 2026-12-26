@@ -1,15 +1,11 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
-import { Chess } from "chess.js";
+import { Tooltip } from "react-tooltip";
 
-import {
-    StateTreeNode,
-    findNodeRecursively
-} from "shared/types/game/position/StateTreeNode";
+import { findNodeRecursively } from "shared/types/game/position/StateTreeNode";
 import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import { Classification } from "shared/constants/Classification";
-import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import {
     classificationColours,
     classificationImages,
@@ -20,25 +16,8 @@ import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import LogMessage from "@/components/common/LogMessage";
 import playBoardSound from "@/lib/boardSounds";
 
+import { getTopAlternativeMove } from "./getTopAlternativeMove";
 import * as styles from "./ClassifiedMoveCard.module.css";
-
-function getTopAlternativeMove(currentNode: StateTreeNode) {
-    if (!currentNode.parent) return;
-
-    const bestAlternativeUci = getTopEngineLine(
-        currentNode.parent.state.engineLines
-    )?.moves.at(0)?.uci;
-
-    if (!bestAlternativeUci) return;
-
-    const previousBoard = new Chess(currentNode.parent.state.fen);
-
-    try {
-        return previousBoard.move(bestAlternativeUci);
-    } catch {
-        return;
-    }
-}
 
 function ClassifiedMoveCard() {
     const { t } = useTranslation(["common", "analysis"]);
@@ -67,7 +46,10 @@ function ClassifiedMoveCard() {
     )?.state.opening;
 
     const { classification, move } = node.state;
-    const topAlternativeMove = classification && getTopAlternativeMove(node);
+    const brilliant = classification == Classification.BRILLIANT;
+    const topAlternativeMove = classification
+        && (brilliant || !inalterableClassifications.includes(classification))
+        && getTopAlternativeMove(node);
 
     function playTopAlternative() {
         if (!node.parent) return;
@@ -97,12 +79,9 @@ function ClassifiedMoveCard() {
                 </span>
 
                 {topAlternativeMove
-                    && classification
-                    && topAlternativeMove.san != node.state.move?.san
-                    && !inalterableClassifications.includes(classification)
                     && <div className={styles.bestAlternativeComment}>
-                        <span>
-                            {t("classifiedMoveCard.alternative", { ns: "analysis" })}
+                        <span data-tooltip-id={brilliant ? "low-depth" : undefined}>
+                            {t(brilliant ? "classifiedMoveCard.lowDepth" : "classifiedMoveCard.alternative", { ns: "analysis" })}
                         </span>
 
                         <span
@@ -114,6 +93,13 @@ function ClassifiedMoveCard() {
                     </div>
                 }
             </div>
+
+            {brilliant && topAlternativeMove && <Tooltip
+                id="low-depth"
+                content={t("classifiedMoveCard.lowDepthTooltip", { ns: "analysis" })}
+                positionStrategy="fixed"
+                className={styles.infoTooltip}
+            />}
 
             {classification == Classification.TRICKY
                 && node.state.trickyDetails?.motif

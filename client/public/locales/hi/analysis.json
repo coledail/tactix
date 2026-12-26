@@ -151,6 +151,8 @@
             "forced": "एकमात्र वैध चाल है",
             "theory": "सैद्धांतिक है"
         },
+        "lowDepth": "कम गहराई:",
+        "lowDepthTooltip": "कम गहराई पर खोज करने पर इंजन की पसंदीदा चाल।",
         "alternative": "सर्वश्रेष्ठ:"
     },
     "classifications": {

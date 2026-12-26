@@ -151,6 +151,8 @@
             "forced": "é forçado",
             "theory": "é teórico"
         },
+        "lowDepth": "Baixa profundidade:",
+        "lowDepthTooltip": "O lance preferido do motor em uma profundidade de busca menor.",
         "alternative": "Melhor:"
     },
     "classifications": {

@@ -151,6 +151,8 @@
             "forced": "是唯一合法着法",
             "theory": "是理论着法"
         },
+        "lowDepth": "浅层搜索：",
+        "lowDepthTooltip": "引擎在较低搜索深度下首选的着法。",
         "alternative": "最佳："
     },
     "classifications": {

@@ -16,6 +16,7 @@
 
 .classification {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -58,6 +59,11 @@
 
 .bestAlternativeMove:hover {
     background-color: var(--color-overlay-subtle);
+}
+
+.infoTooltip {
+    max-width: min(260px, 80vw);
+    z-index: 10;
 }
 
 .opening {
