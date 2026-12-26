@@ -1,66 +1,25 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
-import Select, { components } from "react-select";
+import Select from "react-select";
 
-import BaseDropdownOption from "./BaseDropdownOption";
+interface DropdownSettingProps<Option> {
+    options: Option[];
+    value: Option | undefined;
+    ariaLabel: string;
+    onSelect: (option: Option) => void;
+}
 
-import DropdownSettingProps from "./DropdownSettingProps";
-import * as styles from "./DropdownSetting.module.css";
-
-const defaultStyles = {
-    dropdown: {
-        width: "var(--dropdown-setting-width, 200px)",
-        backgroundColor: "var(--color-control)",
-        border: "1px solid var(--color-border-strong)",
-        borderRadius: "10px",
-        cursor: "pointer",
-        transitionDuration: "0.3s"
-    },
-    menu: {
-        width: "var(--dropdown-setting-width, 200px)",
-        zIndex: 100000,
-        backgroundColor: "var(--color-surface-raised)",
-        border: "1px solid var(--color-border)",
-        color: "var(--color-text)"
-    },
-    option: {
-        cursor: "pointer",
-        transitionDuration: "0.3s"
-    }
-};
-
-function DropdownSetting<Option extends BaseDropdownOption>(
-    props: DropdownSettingProps<Option>
-) {
-    const { t } = useTranslation("common");
-
-    function getMenuOffset() {
-        const dropdownWidth = (
-            props.dropdownStyle?.width || defaultStyles.dropdown.width
-        );
-        const menuWidth = props.menuStyle?.width || defaultStyles.menu.width;
-
-        if (props.menuAlignment == "left") {
-            return "0px";
-        } else if (props.menuAlignment == "center") {
-            return `calc((${dropdownWidth} / 2) - (${menuWidth} / 2))`;
-        } else {
-            return `calc((${menuWidth} * -1) + ${dropdownWidth})`;
-        }
-    }
-
-    function getLabel(option: BaseDropdownOption) {
-        return option.label || t("error");
-    }
-
-    return <Select
-        options={props.options}
-        getOptionLabel={getLabel}
-        defaultValue={props.defaultValue}
-        value={props.value}
-        aria-label={props.ariaLabel}
-        onChange={value => props.onSelect?.(value ?? undefined)}
-        isSearchable={props.searchable || false}
+function DropdownSetting<Option extends { label: string; value: string | number }>({
+    options, value, ariaLabel, onSelect
+}: DropdownSettingProps<Option>) {
+    return <Select<Option>
+        options={options}
+        value={value ?? null}
+        aria-label={ariaLabel}
+        getOptionValue={option => String(option.value)}
+        onChange={option => {
+            if (option) onSelect(option);
+        }}
+        isSearchable={false}
         theme={baseTheme => ({
             ...baseTheme,
             colors: {
@@ -91,30 +50,35 @@ function DropdownSetting<Option extends BaseDropdownOption>(
             }),
             control: (baseStyles, state) => ({
                 ...baseStyles,
-                ...defaultStyles.dropdown,
+                width: "var(--dropdown-setting-width, 200px)",
+                backgroundColor: "var(--color-control)",
+                border: "1px solid var(--color-border-strong)",
+                borderRadius: "10px",
+                cursor: "pointer",
+                transitionDuration: "0.3s",
                 borderColor: state.isFocused ? "var(--color-focus)" : "var(--color-border-strong)",
                 boxShadow: state.isFocused ? "0 0 0 1px var(--color-focus)" : "none",
-                ":hover": { borderColor: "var(--color-focus)" },
-                ...props.dropdownStyle
+                ":hover": { borderColor: "var(--color-focus)" }
             }),
             dropdownIndicator: (baseStyles, state) => ({
                 ...baseStyles,
                 color: state.isFocused ? "var(--color-accent)" : "var(--color-text-muted)",
-                ":hover": { color: "var(--color-accent)" },
-                ...props.dropdownArrowStyle
+                ":hover": { color: "var(--color-accent)" }
             }),
             singleValue: baseStyles => ({
                 ...baseStyles,
                 display: "flex",
                 alignItems: "center",
-                color: "var(--color-text)",
-                ...props.dropdownLabelStyle
+                color: "var(--color-text)"
             }),
             menu: baseStyles => ({
                 ...baseStyles,
-                ...defaultStyles.menu,
-                left: getMenuOffset(),
-                ...props.menuStyle
+                width: "var(--dropdown-setting-width, 200px)",
+                zIndex: 100000,
+                backgroundColor: "var(--color-surface-raised)",
+                border: "1px solid var(--color-border)",
+                color: "var(--color-text)",
+                left: 0
             }),
             menuList: baseStyles => ({
                 ...baseStyles,
@@ -122,48 +86,17 @@ function DropdownSetting<Option extends BaseDropdownOption>(
             }),
             option: (baseStyles, state) => ({
                 ...baseStyles,
-                ...defaultStyles.option,
+                cursor: "pointer",
+                transitionDuration: "0.3s",
                 backgroundColor: state.isSelected
                     ? "var(--color-primary)"
                     : state.isFocused ? "var(--color-surface-hover)" : "transparent",
+                boxShadow: state.isSelected ? "inset 3px 0 0 var(--color-accent)" : undefined,
                 color: state.isDisabled ? "var(--color-text-muted)" : "var(--color-text)",
-                ":active": { backgroundColor: "var(--color-primary)" },
-                ...props.optionStyle
+                ":active": { backgroundColor: "var(--color-primary)" }
             })
         }}
-        components={{
-            Control: controlProps => <components.Control
-                {...controlProps}
-                className={props.dropdownClassName}
-            />,
-            DropdownIndicator: props.dropdownArrowStyle?.display == "none"
-                ? null
-                : indicatorProps => <components.DropdownIndicator
-                    {...indicatorProps}
-                    className={props.dropdownArrowClassName}
-                />,
-            SingleValue: selectedValueProps => (
-                <components.SingleValue
-                    {...selectedValueProps}
-                    className={props.dropdownLabelClassName}
-                >
-                    {props.dropdownLabelRenderer
-                        ? props.dropdownLabelRenderer?.(selectedValueProps.data)
-                        : getLabel(selectedValueProps.data)
-                    }
-                </components.SingleValue>
-            ),
-            Menu: menuProps => <components.Menu
-                {...menuProps}
-                className={props.menuClassName}
-            />,
-            Option: optionProps => <components.Option
-                {...optionProps}
-                className={`${styles.optionDefault} ${props.optionClassName || ""}`}
-            />
-        }}
         maxMenuHeight={400}
-        menuPosition={props.menuPositionStrategy}
     />;
 }
 

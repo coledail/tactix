@@ -45,7 +45,6 @@
         "classifications": {
             "title": "Clasificación de jugadas",
             "hide": "Ocultar clasificaciones",
-            "brilliant": "Brillante",
             "theory": "Teoría"
         }
     },
@@ -60,13 +59,7 @@
         "chooseGameButton": "Elegir partida",
         "refreshGames": "Actualizar",
         "uploadPGNButton": "Subir Archivo PGN",
-        "selectedGame": "Partida seleccionada: {{white}} contra {{black}}",
-        "unknownPlayer": "Jugador desconocido",
-        "statusMessages": {
-            "fetchingLatest": "Cargando la última partida..."
-        },
         "errors": {
-            "noGameSelected": "Por favor, selecciona una partida de Ajedrez.",
             "invalidGame": "Error al analizar juego inválido."
         }
     },
@@ -78,10 +71,7 @@
         "noGamesFound": "No pudimos encontrar ninguna partida para este mes.",
         "unknownError": "Error desconocido al buscar partidas."
     },
-    "analyzeButton": "Analizar",
     "analyzeGameButton": "Analizar partida",
-    "analyzeLatestGameButton": "Analizar la última partida",
-    "analyzeSelectedGameButton": "Analizar partida seleccionada",
     "analysisError": "El análisis falló. Es posible que tu dispositivo o navegador esté desactualizado.",
     "realtimeEngine": {
         "depth": "Profundidad:",

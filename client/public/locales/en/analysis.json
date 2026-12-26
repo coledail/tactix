@@ -45,7 +45,6 @@
         "classifications": {
             "title": "Classifications",
             "hide": "Hide Classifications",
-            "brilliant": "Brilliant",
             "theory": "Theory"
         }
     },
@@ -60,13 +59,7 @@
         "chooseGameButton": "Choose game",
         "refreshGames": "Refresh",
         "uploadPGNButton": "Upload PGN File",
-        "selectedGame": "Selected game: {{white}} vs {{black}}",
-        "unknownPlayer": "Unknown player",
-        "statusMessages": {
-            "fetchingLatest": "Loading the latest game..."
-        },
         "errors": {
-            "noGameSelected": "Please select a Chess game.",
             "invalidGame": "Failed to parse invalid game."
         }
     },
@@ -78,10 +71,7 @@
         "noGamesFound": "We couldn't find any games for this month.",
         "unknownError": "Unknown error while searching games."
     },
-    "analyzeButton": "Analyze",
     "analyzeGameButton": "Analyze game",
-    "analyzeLatestGameButton": "Analyze latest game",
-    "analyzeSelectedGameButton": "Analyze selected game",
     "analysisError": "Analysis failed; your device or browser could be outdated.",
     "realtimeEngine": {
         "depth": "Depth:",

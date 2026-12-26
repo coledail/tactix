@@ -12,6 +12,8 @@ i18next
     .use(httpApi)
     .init({
         fallbackLng: "en",
+        ns: ["common", "analysis"],
+        defaultNS: "common",
         supportedLngs: supportedLanguages,
         nonExplicitSupportedLngs: true,
         backend: { loadPath: assetRoot + "locales/{{lng}}/{{ns}}.json" }

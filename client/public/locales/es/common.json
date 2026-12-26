@@ -3,26 +3,11 @@
     "loading": "Cargando...",
     "back": "Volver",
     "settings": "Configuraciones",
-    "error": "Error",
-    "unknownError": "Se produjo un error desconocido.",
     "reset": "Restaurar",
     "enabled": "Activado",
     "disabled": "Desactivado",
-    "edit": "Editar",
-    "confirm": "Confirmar",
-    "cancel": "Cancelar",
-    "footer": {
-        "languagesDialog": {
-            "select": "Elige un idioma"
-        }
-    },
-    "confirmDialog": {
-        "yes": "Sí",
-        "no": "No"
-    },
     "shareGame": {
         "copy": "Copiar",
-        "copyFEN": "Copiar FEN",
         "copied": "Copiado",
         "copyPGN": "Copiar PGN",
         "failed": "No se pudo copiar. Revisa los permisos del portapapeles."
@@ -36,9 +21,6 @@
                 "unknown": "Desconocido"
             },
             "opinionated": {
-                "win": "Victoria",
-                "draw": "Tablas",
-                "lose": "Derrota",
                 "unknown": "Desconocido"
             }
         },

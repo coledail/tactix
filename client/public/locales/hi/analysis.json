@@ -45,7 +45,6 @@
         "classifications": {
             "title": "चालों का वर्गीकरण",
             "hide": "श्रेणियाँ छिपाएँ",
-            "brilliant": "शानदार",
             "theory": "सैद्धांतिक"
         }
     },
@@ -60,13 +59,7 @@
         "chooseGameButton": "गेम चुनें",
         "refreshGames": "रीफ़्रेश",
         "uploadPGNButton": "पीजीएन फ़ाइल अपलोड करें",
-        "selectedGame": "चुना गया गेम: {{white}} बनाम {{black}}",
-        "unknownPlayer": "अज्ञात खिलाड़ी",
-        "statusMessages": {
-            "fetchingLatest": "नवीनतम बाज़ी लोड हो रही है..."
-        },
         "errors": {
-            "noGameSelected": "कृपया एक शतरंज का गेम चुनें",
             "invalidGame": "अमान्य खेल का विश्लेषण करने में नाकामी"
         }
     },
@@ -78,10 +71,7 @@
         "noGamesFound": "हम इस महीने कोई गेम्स नहीं ढूंढ सके",
         "unknownError": "बाज़ियाँ खोजते समय अज्ञात त्रुटि हुई।"
     },
-    "analyzeButton": "विश्लेषण करें",
     "analyzeGameButton": "गेम का विश्लेषण करें",
-    "analyzeLatestGameButton": "नवीनतम गेम का विश्लेषण करें",
-    "analyzeSelectedGameButton": "चुने गए गेम का विश्लेषण करें",
     "analysisError": "विश्लेषण विफल रहा। आपका डिवाइस या ब्राउज़र पुराना हो सकता है।",
     "realtimeEngine": {
         "depth": "गहराई:",

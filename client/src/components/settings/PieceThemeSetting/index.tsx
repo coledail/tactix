@@ -21,7 +21,6 @@ function PieceThemeSetting() {
             options={options}
             value={options.find(option => option.value === theme)}
             onSelect={option => {
-                if (!option) return;
                 setSettings(draft => {
                     draft.themes.piece = option.value;
                     return draft;

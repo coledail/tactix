@@ -3,26 +3,11 @@
     "loading": "Carregando...",
     "back": "Voltar",
     "settings": "Configurações",
-    "error": "Erro",
-    "unknownError": "Ocorreu um erro desconhecido.",
     "reset": "Restaurar",
     "enabled": "Ativado",
     "disabled": "Desativado",
-    "edit": "Editar",
-    "confirm": "Confirmar",
-    "cancel": "Cancelar",
-    "footer": {
-        "languagesDialog": {
-            "select": "Escolha um idioma"
-        }
-    },
-    "confirmDialog": {
-        "yes": "Sim",
-        "no": "Não"
-    },
     "shareGame": {
         "copy": "Copiar",
-        "copyFEN": "Copiar FEN",
         "copied": "Copiado",
         "copyPGN": "Copiar PGN",
         "failed": "Falha ao copiar. Verifique as permissões da área de transferência."
@@ -36,9 +21,6 @@
                 "unknown": "Desconhecido"
             },
             "opinionated": {
-                "win": "Vitória",
-                "draw": "Empate",
-                "lose": "Derrota",
                 "unknown": "Desconhecido"
             }
         },

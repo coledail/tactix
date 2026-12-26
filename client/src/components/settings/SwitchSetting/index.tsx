@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Switch from "react-switch";
 
 import { getThemeColour } from "@/lib/theme";
@@ -6,18 +6,15 @@ import { getThemeColour } from "@/lib/theme";
 import SwitchSettingProps from "./SwitchSettingProps";
 
 function SwitchSetting({
-    defaultChecked,
+    ariaLabel,
+    checked,
     disabled,
     onChange
 }: SwitchSettingProps) {
-    const [ checked, setChecked ] = useState(defaultChecked);
-
     return <Switch
+        aria-label={ariaLabel}
         checked={checked}
-        onChange={newChecked => {
-            setChecked(newChecked);
-            onChange(newChecked);
-        }}
+        onChange={onChange}
         height={25}
         onColor={getThemeColour("primary")}
         offColor={getThemeColour("border-strong")}

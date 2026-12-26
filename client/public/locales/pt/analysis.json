@@ -45,7 +45,6 @@
         "classifications": {
             "title": "Classificação dos lances",
             "hide": "Ocultar classificações",
-            "brilliant": "Brilhante",
             "theory": "Teoria"
         }
     },
@@ -60,13 +59,7 @@
         "chooseGameButton": "Escolher jogo",
         "refreshGames": "Atualizar",
         "uploadPGNButton": "Carregar arquivo PGN",
-        "selectedGame": "Jogo selecionado: {{white}} vs {{black}}",
-        "unknownPlayer": "Jogador desconhecido",
-        "statusMessages": {
-            "fetchingLatest": "Carregando a última partida..."
-        },
         "errors": {
-            "noGameSelected": "Por favor, selecione um jogo de xadrez.",
             "invalidGame": "Falha ao analisar jogo inválido."
         }
     },
@@ -78,10 +71,7 @@
         "noGamesFound": "Não foi possível encontrar jogos para este mês.",
         "unknownError": "Erro desconhecido ao buscar partidas."
     },
-    "analyzeButton": "Analisar",
     "analyzeGameButton": "Analisar jogo",
-    "analyzeLatestGameButton": "Analisar jogo mais recente",
-    "analyzeSelectedGameButton": "Analisar jogo selecionado",
     "analysisError": "A análise falhou. Seu dispositivo ou navegador pode estar desatualizado.",
     "realtimeEngine": {
         "depth": "Profundidade:",

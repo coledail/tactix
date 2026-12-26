@@ -73,7 +73,8 @@ function EngineOptionsArea() {
             <span>{t("enabled", { ns: "common" })}</span>
 
             <SwitchSetting
-                defaultChecked={settings.analysis.engine.enabled}
+                ariaLabel={t("enabled", { ns: "common" })}
+                checked={settings.analysis.engine.enabled}
                 onChange={checked => (
                     setSettings(draft => {
                         draft.analysis.engine.enabled = checked;
@@ -96,13 +97,12 @@ function EngineOptionsArea() {
             />
 
             <DropdownSetting
+                ariaLabel={t("settings.engine.version")}
                 options={engineVersionOptions}
                 value={engineVersionOptions.find(
                     option => option.value == settings.analysis.engine.version
                 )}
                 onSelect={option => {
-                    if (!option) return;
-
                     setSettings(draft => {
                         draft.analysis.engine.version = option.value;
                         return draft;
@@ -227,7 +227,8 @@ function EngineOptionsArea() {
 
             <div className={styles.subsetting}>
                 <SwitchSetting
-                    defaultChecked={settings.analysis.engine.timeLimitEnabled}
+                    ariaLabel={t("settings.engine.timeLimit")}
+                    checked={settings.analysis.engine.timeLimitEnabled}
                     onChange={checked => (
                         setSettings(draft => {
                             draft.analysis.engine.timeLimitEnabled = checked;
@@ -273,10 +274,9 @@ function EngineOptionsArea() {
                 value={engineArrowsOptions.find(option => (
                     option.value == settings.analysis.engine.suggestionArrows
                 ))}
+                ariaLabel={t("settings.engine.suggestionArrows.title")}
                 options={engineArrowsOptions}
                 onSelect={option => {
-                    if (!option) return;
-
                     setSettings(draft => {
                         draft.analysis.engine.suggestionArrows = option.value;
                         return draft;

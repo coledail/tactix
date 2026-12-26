@@ -70,9 +70,7 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
                         ariaLabel={t("language", { ns: "common" })}
                         options={languageOptions}
                         value={language}
-                        onSelect={option => {
-                            if (option) changeLanguage(option.value);
-                        }}
+                        onSelect={option => changeLanguage(option.value)}
                     />
                 </div>
                 <div className={styles.setting}>
@@ -82,7 +80,6 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
                         options={soundOptions}
                         value={soundOptions.find(option => option.value === sound)}
                         onSelect={option => {
-                            if (!option) return;
                             setSettings(draft => {
                                 draft.themes.sound = option.value;
                                 return draft;

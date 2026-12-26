@@ -45,7 +45,6 @@
         "classifications": {
             "title": "着法分类",
             "hide": "隐藏分类",
-            "brilliant": "精彩",
             "theory": "理论"
         }
     },
@@ -60,13 +59,7 @@
         "chooseGameButton": "选择棋局",
         "refreshGames": "刷新",
         "uploadPGNButton": "上传PGN文件",
-        "selectedGame": "已选棋局：{{white}} 对 {{black}}",
-        "unknownPlayer": "未知棋手",
-        "statusMessages": {
-            "fetchingLatest": "正在加载最近一局…"
-        },
         "errors": {
-            "noGameSelected": "请选择国际象棋棋局。",
             "invalidGame": "解析无效棋局失败。"
         }
     },
@@ -78,10 +71,7 @@
         "noGamesFound": "我们未能找到这个月的任何棋局。",
         "unknownError": "搜索对局时出现未知错误。"
     },
-    "analyzeButton": "复盘分析",
     "analyzeGameButton": "分析棋局",
-    "analyzeLatestGameButton": "分析最新棋局",
-    "analyzeSelectedGameButton": "分析所选棋局",
     "analysisError": "分析失败，设备或浏览器可能已过时。",
     "realtimeEngine": {
         "depth": "深度：",

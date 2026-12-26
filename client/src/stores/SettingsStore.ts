@@ -25,7 +25,6 @@ const settingsSchema = z.object({
             timeLimitEnabled: z.boolean(),
             timeLimit: z.number().min(0.01),
             lines: z.number().min(1).max(5),
-            threads: z.number().min(1).max(64),
             workers: z.number().int().min(1).nullable(),
             suggestionArrows: z.enum(EngineArrowType)
         }),
@@ -46,8 +45,7 @@ const settingsSchema = z.object({
         }),
         sound: z.enum(["tactix", "lichess"]),
         piece: z.enum(pieceThemes)
-    }),
-    bugReportingMode: z.boolean()
+    })
 });
 
 type Settings = z.infer<typeof settingsSchema>;
@@ -62,7 +60,6 @@ export const defaultSettings: Settings = {
             lines: 2,
             timeLimitEnabled: false,
             timeLimit: 1,
-            threads: 4,
             workers: null,
             suggestionArrows: EngineArrowType.TOP_CONTINUATION
         },
@@ -83,8 +80,7 @@ export const defaultSettings: Settings = {
         },
         sound: "tactix",
         piece: defaultPieceTheme
-    },
-    bugReportingMode: false
+    }
 };
 
 function fetchSettings() {
@@ -96,7 +92,9 @@ function fetchSettings() {
 
     try {
         const stored = JSON.parse(value);
-        const merged = merge(defaultSettingsCopy, omit(stored, "engineDefaultsVersion"));
+        const merged = merge(defaultSettingsCopy, omit(stored,
+            "engineDefaultsVersion", "bugReportingMode", "analysis.engine.threads", "analysis.simpleNotation"
+        ));
         merged.themes.piece = normalizePieceTheme(stored.themes?.piece);
         if (merged.themes.sound !== "lichess") merged.themes.sound = "tactix";
 
@@ -125,7 +123,7 @@ function fetchSettings() {
             || !localEngine.safeParse(engine.version).success) {
             engine.version = defaultSettings.analysis.engine.version;
         }
-        return { ...merged, analysis: omit(merged.analysis, "simpleNotation") };
+        return merged;
     } catch {
         return defaultSettingsCopy;
     }

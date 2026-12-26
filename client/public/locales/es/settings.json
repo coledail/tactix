@@ -1,6 +1,5 @@
 {
     "boardAndPieces": {
-        "title": "Tablero y Piezas",
         "pieces": "Piezas",
         "pieceTheme": "Estilo de piezas",
         "pieceThemeUnavailable": "Merida no está disponible. Se usará el estilo estándar.",

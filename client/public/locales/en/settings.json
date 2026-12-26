@@ -1,6 +1,5 @@
 {
     "boardAndPieces": {
-        "title": "Board and Pieces",
         "pieces": "Pieces",
         "pieceTheme": "Piece Theme",
         "pieceThemeUnavailable": "Merida assets unavailable. Using Standard.",

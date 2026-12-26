@@ -1,5 +1,6 @@
 interface SwitchSettingProps {
-    defaultChecked: boolean;
+    ariaLabel: string;
+    checked: boolean;
     disabled?: boolean;
     onChange: (checked: boolean) => void;
 }

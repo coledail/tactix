@@ -3,26 +3,11 @@
     "loading": "लोड हो रहा है...",
     "back": "वापस जाएं",
     "settings": "सेटिंग्स",
-    "error": "एरर ",
-    "unknownError": "अज्ञात त्रुटि हुई।",
     "reset": "रीसेट करें",
     "enabled": "चालू",
     "disabled": "बंद",
-    "edit": "संपादित करें",
-    "confirm": "पुष्टि करें",
-    "cancel": "रद्द करें",
-    "footer": {
-        "languagesDialog": {
-            "select": "भाषा चुनें"
-        }
-    },
-    "confirmDialog": {
-        "yes": "हाँ",
-        "no": "नहीं"
-    },
     "shareGame": {
         "copy": "कॉपी करें",
-        "copyFEN": "FEN कॉपी करें",
         "copied": "कॉपी हो गया",
         "copyPGN": "PGN कॉपी करें",
         "failed": "कॉपी नहीं हो सका। क्लिपबोर्ड की अनुमतियाँ जाँचें।"
@@ -36,9 +21,6 @@
                 "unknown": "अज्ञात"
             },
             "opinionated": {
-                "win": "जीत",
-                "draw": "ड्रॉ",
-                "lose": "हार",
                 "unknown": "अज्ञात"
             }
         },

@@ -2,23 +2,24 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { Classification } from "shared/constants/Classification";
-import { classificationNames } from "@analysis/constants/classifications";
+import { classificationImages, classificationNames } from "@analysis/constants/classifications";
 import useSettingsStore from "@/stores/SettingsStore";
 import SwitchSetting from "@/components/settings/SwitchSetting";
-
 import Separator from "@/components/common/Separator";
 import * as categoryStyles from "@/components/settings/Category.module.css";
 import * as styles from "../SettingsDialog.module.css";
 
-import iconClassificationsBrilliant from "@assets/img/classifications/brilliant.svg";
-import iconClassificationsCritical from "@assets/img/classifications/critical.svg";
-import iconClassificationsTricky from "@assets/img/classifications/tricky.svg";
-import iconClassificationsTheory from "@assets/img/classifications/theory.svg";
+const options = [
+    Classification.BRILLIANT,
+    Classification.CRITICAL,
+    Classification.TRICKY,
+    Classification.THEORY
+] as const;
 
 function ClassificationOptionsArea() {
     const { t } = useTranslation("analysis");
-
     const { settings, setSettings } = useSettingsStore();
+    const { classifications, engine } = settings.analysis;
 
     return <div className={categoryStyles.wrapper}>
         <b className={categoryStyles.header}>
@@ -28,107 +29,35 @@ function ClassificationOptionsArea() {
 
         <div className={styles.setting}>
             <span>{t("settings.classifications.hide")}</span>
-
             <SwitchSetting
-                defaultChecked={settings.analysis.classifications.hide}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.analysis.classifications.hide = checked;
-                        return draft;
-                    })
-                )}
-            />
-        </div>
-
-        <div className={styles.setting}>
-            <div className={styles.subsetting}>
-                <img
-                    className={styles.settingIcon}
-                    src={iconClassificationsBrilliant}
-                />
-
-                <span>
-                    {t(classificationNames[Classification.BRILLIANT])}
-                </span>
-            </div>
-
-            <SwitchSetting
-                defaultChecked={
-                    settings.analysis.classifications.included.brilliant
-                }
-                disabled={settings.analysis.engine.lines < 2}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.analysis.classifications.included.brilliant = checked;
-                        return draft;
-                    })
-                )}
-            />
-        </div>
-
-        <div className={styles.setting}>
-            <div className={styles.subsetting}>
-                <img
-                    className={styles.settingIcon}
-                    src={iconClassificationsCritical}
-                />
-
-                <span>
-                    {t(classificationNames[Classification.CRITICAL])}
-                </span>
-            </div>
-
-            <SwitchSetting
-                defaultChecked={
-                    settings.analysis.classifications.included.critical
-                }
-                disabled={settings.analysis.engine.lines < 2}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.analysis.classifications.included.critical = checked;
-                        return draft;
-                    })
-                )}
-            />
-        </div>
-
-        <div className={styles.setting}>
-            <div className={styles.subsetting}>
-                <img className={styles.settingIcon} src={iconClassificationsTricky} alt=""/>
-                <span>{t(classificationNames[Classification.TRICKY])}</span>
-            </div>
-            <SwitchSetting
-                defaultChecked={settings.analysis.classifications.included.tricky}
-                disabled={settings.analysis.engine.lines < 2}
+                ariaLabel={t("settings.classifications.hide")}
+                checked={classifications.hide}
                 onChange={checked => setSettings(draft => {
-                    draft.analysis.classifications.included.tricky = checked;
+                    draft.analysis.classifications.hide = checked;
                     return draft;
                 })}
             />
         </div>
 
-        <div className={styles.setting}>
-            <div className={styles.subsetting}>
-                <img
-                    className={styles.settingIcon}
-                    src={iconClassificationsTheory}
-                />
-
-                <span>
-                    {t("settings.classifications.theory")}
-                </span>
-            </div>
-
-            <SwitchSetting
-                defaultChecked={settings.analysis.classifications.included.theory}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.analysis.classifications.included.theory = checked;
+        {options.map(option => {
+            const theory = option === Classification.THEORY;
+            const label = t(theory ? "settings.classifications.theory" : classificationNames[option]);
+            return <div className={styles.setting} key={option}>
+                <div className={styles.subsetting}>
+                    <img className={styles.settingIcon} src={classificationImages[option]} alt=""/>
+                    <span>{label}</span>
+                </div>
+                <SwitchSetting
+                    ariaLabel={label}
+                    checked={classifications.included[option]}
+                    disabled={!theory && engine.lines < 2}
+                    onChange={checked => setSettings(draft => {
+                        draft.analysis.classifications.included[option] = checked;
                         return draft;
-                    })
-                )}
-            />
-        </div>
+                    })}
+                />
+            </div>;
+        })}
     </div>;
 }
 

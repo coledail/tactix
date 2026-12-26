@@ -3,26 +3,11 @@
     "loading": "Loading...",
     "back": "Back",
     "settings": "Settings",
-    "error": "Error",
-    "unknownError": "An unknown error occurred.",
     "reset": "Reset",
     "enabled": "Enabled",
     "disabled": "Disabled",
-    "edit": "Edit",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "footer": {
-        "languagesDialog": {
-            "select": "Select a language"
-        }
-    },
-    "confirmDialog": {
-        "yes": "Yes",
-        "no": "No"
-    },
     "shareGame": {
         "copy": "Copy",
-        "copyFEN": "Copy FEN",
         "copied": "Copied",
         "copyPGN": "Copy PGN",
         "failed": "Copy failed. Check clipboard permissions."
@@ -36,9 +21,6 @@
                 "unknown": "Unknown"
             },
             "opinionated": {
-                "win": "Won",
-                "draw": "Draw",
-                "lose": "Lost",
                 "unknown": "Unknown"
             }
         },
