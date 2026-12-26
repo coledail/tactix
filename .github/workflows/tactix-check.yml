@@ -20,21 +20,6 @@ jobs:
       - run: npm run check -w client
       - run: npm run build
       - name: Verify nested Pages files
-        working-directory: client/dist/tactix
-        run: |
-          test -s index.html
-          test -s tactix.bundle.js
-          test -s engines/stockfish-19-lite-single.js
-          test -s engines/stockfish-19-lite-single.wasm
-          test -s engines/stockfish-19-single.js
-          test -s engines/stockfish-19-single.wasm
-          test -s engines/stockfish-17-lite-single.js
-          test -s engines/stockfish-17-lite-single.wasm
-          test -s locales/en/analysis.json
-          test -s LICENSE.txt
-          test -s THIRD_PARTY_NOTICES.md
-          test -s FONT_LICENSE.txt
-          test -s DEPENDENCY_LICENSES.txt
-          test -s engines/stockfish-17-source.txt
+        run: bash scripts/verify-build.sh
       - name: Smoke test all three engines with two lines
         run: node scripts/benchmark-engines.mjs 6 2
