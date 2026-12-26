@@ -113,6 +113,7 @@
         "analysis": "विश्लेषण"
     },
     "accuraciesCard": {
+        "performance": "अनुमानित प्रदर्शन रेटिंग",
         "white": "सफ़ेद",
         "black": "काला",
         "title": "सटीकताएँ"

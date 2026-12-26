@@ -2,6 +2,7 @@ import { GameAnalysis } from "@/types/game/GameAnalysis";
 import { StateTreeNode, getNodeChain } from "@/types/game/position/StateTreeNode";
 import AnalysisOptions from "./types/AnalysisOptions";
 import { getOpeningName } from "./utils/opening";
+import { estimatePerformance } from "./performance";
 import { classify } from "./classify";
 
 export function getGameAnalysis(
@@ -33,10 +34,7 @@ export function getGameAnalysis(
     }
 
     return {
-        estimatedRatings: {
-            white: 2000,
-            black: 1000
-        },
+        estimatedRatings: estimatePerformance(treeNodes),
         stateTree: rootNode
     };
 }

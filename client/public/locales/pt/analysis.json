@@ -113,6 +113,7 @@
         "analysis": "Análise"
     },
     "accuraciesCard": {
+        "performance": "Rating de desempenho estimado",
         "white": "Brancas",
         "black": "Pretas",
         "title": "Precisões"

@@ -19,7 +19,7 @@ function GameReport() {
     return <>
         <EvaluationGraphArea/>
 
-        <AccuraciesCard accuracies={accuracies} />
+        <AccuraciesCard accuracies={accuracies} estimatedRatings={analysisGame.estimatedRatings} />
 
         <ClassificationCountCard analysisGame={analysisGame} />
         <Comparison key={analysisGame.stateTree.id}/>

@@ -113,6 +113,7 @@
         "analysis": "Análisis"
     },
     "accuraciesCard": {
+        "performance": "Elo de rendimiento estimado",
         "white": "Blancas",
         "black": "Negras",
         "title": "Precisiones"

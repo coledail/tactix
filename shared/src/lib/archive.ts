@@ -2,7 +2,8 @@ import z from "zod";
 import { validateFen, Chess } from "chess.js";
 import { uniqueId } from "lodash-es";
 import { analyzedGameSchema, AnalyzedGame, SerializedAnalyzedGame } from "../types/game/AnalyzedGame";
-import { deserializeNode, serializeNode, StateTreeNode, SerializedStateTreeNode } from "../types/game/position/StateTreeNode";
+import { estimatePerformance } from "./reporter/performance";
+import { deserializeNode, getNodeChain, serializeNode, StateTreeNode, SerializedStateTreeNode } from "../types/game/position/StateTreeNode";
 
 const reviewSchema = z.object({ source: z.string(), labels: z.record(z.string(), z.string()) });
 const archiveSchema = z.object({
@@ -63,7 +64,8 @@ export function restoreArchiveRecord(record: ArchiveRecord) {
         stack.push(...node.children);
     }
     return {
-        game: { ...record.game, stateTree: tree },
+        // Older reports saved fixed placeholders. Use the stored analysis without running the engine.
+        game: { ...record.game, stateTree: tree, estimatedRatings: estimatePerformance(getNodeChain(tree)) },
         review: record.review && { source: record.review.source, labels }
     };
 }

@@ -113,6 +113,7 @@
         "analysis": "复盘分析"
     },
     "accuraciesCard": {
+        "performance": "预估表现分",
         "white": "白方",
         "black": "黑方",
         "title": "准确度"

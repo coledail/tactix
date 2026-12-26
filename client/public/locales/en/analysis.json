@@ -113,6 +113,7 @@
         "analysis": "Analysis"
     },
     "accuraciesCard": {
+        "performance": "Estimated performance rating",
         "white": "White",
         "black": "Black",
         "title": "Accuracies"
