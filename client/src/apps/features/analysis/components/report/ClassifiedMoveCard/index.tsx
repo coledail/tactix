@@ -79,7 +79,10 @@ function ClassifiedMoveCard() {
                 </span>
 
                 {topAlternativeMove
-                    && <div className={styles.bestAlternativeComment}>
+                    && <div
+                        className={styles.bestAlternativeComment}
+                        style={{ color: brilliant ? "white" : undefined }}
+                    >
                         <span data-tooltip-id={brilliant ? "low-depth" : undefined}>
                             {t(brilliant ? "classifiedMoveCard.lowDepth" : "classifiedMoveCard.alternative", { ns: "analysis" })}
                         </span>

@@ -23,7 +23,8 @@
     flex-shrink: 0;
 }
 
-.jump, .classificationLabel {
+.classificationLabel {
+    cursor: help;
     min-width: 0;
     padding: 2px 4px;
     margin-inline-start: -4px;
@@ -33,22 +34,20 @@
 }
 
 .jump {
+    width: 100%;
+    padding: 2px 0;
+    border-radius: 5px;
     border: none;
     background: none;
     color: inherit;
     font: inherit;
     line-height: 1.25;
-    text-align: left;
     cursor: pointer;
     transition: background-color 120ms ease;
 }
 
 .jump:hover, .jump:focus-visible {
     background-color: color-mix(in srgb, currentColor 14%, transparent);
-}
-
-.classificationLabel {
-    cursor: help;
 }
 
 .infoTooltip {
