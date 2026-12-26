@@ -7,6 +7,7 @@
         "saveError": "无法保存分析。请检查浏览器存储空间后重试。"
     },
     "settings": {
+        "moveSounds": "走棋音效",
         "title": "复盘分析设置",
         "appearance": {
             "title": "棋盘外观"

@@ -7,6 +7,7 @@
         "saveError": "No se pudo guardar el análisis. Revisa el almacenamiento del navegador y vuelve a intentarlo."
     },
     "settings": {
+        "moveSounds": "Sonidos de jugadas",
         "title": "Configuración de Análisis",
         "appearance": {
             "title": "Aspecto del tablero"

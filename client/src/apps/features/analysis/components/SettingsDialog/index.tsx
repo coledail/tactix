@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import Dialog from "@/components/common/Dialog";
 import LoadingPlaceholder from "@/components/layout/LoadingPlaceholder";
+import { previewBoardSound } from "@/lib/boardSounds";
+import useSettingsStore from "@/stores/SettingsStore";
 import LocalStorageKey from "@/constants/LocalStorageKey";
 import languages from "@/i18n/languages";
 import DropdownSetting from "@/components/settings/DropdownSetting";
@@ -16,9 +18,16 @@ import * as styles from "./SettingsDialog.module.css";
 
 const languageOptions = languages.map(({ id, label }) => ({ value: id, label }));
 
+const soundOptions = [
+    { value: "tactix" as const, label: "Tactix" },
+    { value: "lichess" as const, label: "Lichess" }
+];
+
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t, i18n } = useTranslation(["analysis", "common"]);
     const [ appearanceOpen, setAppearanceOpen ] = useState(false);
+    const sound = useSettingsStore(state => state.settings.themes.sound);
+    const setSettings = useSettingsStore(state => state.setSettings);
     const selectedLanguage = i18n.language?.split("-")[0].toLowerCase();
     const language = languageOptions.find(option => option.value === selectedLanguage)
         ?? languageOptions.find(option => option.value === "en");
@@ -63,6 +72,22 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
                         value={language}
                         onSelect={option => {
                             if (option) changeLanguage(option.value);
+                        }}
+                    />
+                </div>
+                <div className={styles.setting}>
+                    <span>{t("settings.moveSounds")}</span>
+                    <DropdownSetting
+                        ariaLabel={t("settings.moveSounds")}
+                        options={soundOptions}
+                        value={soundOptions.find(option => option.value === sound)}
+                        onSelect={option => {
+                            if (!option) return;
+                            setSettings(draft => {
+                                draft.themes.sound = option.value;
+                                return draft;
+                            });
+                            previewBoardSound();
                         }}
                     />
                 </div>

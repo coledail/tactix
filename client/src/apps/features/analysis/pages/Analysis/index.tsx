@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
+import { prepareBoardAudio, releaseBoardAudio } from "@/lib/boardAudio";
 import useResizeObserver from "@/hooks/useResizeObserver";
 import AnalysisPanel from "@analysis/components/AnalysisPanel";
 import { prioritizeInteraction } from "@analysis/lib/analysisResponsiveness";
@@ -25,6 +26,17 @@ function Analysis() {
                 window.removeEventListener(event, prioritizeInteraction, true);
             }
             window.removeEventListener("pointermove", prioritizeDrag, true);
+        };
+    }, []);
+
+    useEffect(() => {
+        const gestures = ["touchend", "mousedown", "keydown", "pointerup"];
+        for (const event of gestures) {
+            window.addEventListener(event, prepareBoardAudio, { capture: true, passive: true });
+        }
+        return () => {
+            for (const event of gestures) window.removeEventListener(event, prepareBoardAudio, true);
+            releaseBoardAudio();
         };
     }, []);
 

@@ -7,6 +7,7 @@
         "saveError": "Unable to save analysis. Check browser storage and try again."
     },
     "settings": {
+        "moveSounds": "Move sounds",
         "title": "Analysis Settings",
         "appearance": {
             "title": "Board Appearance"

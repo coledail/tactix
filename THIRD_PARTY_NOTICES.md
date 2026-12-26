@@ -58,3 +58,10 @@ Source: https://github.com/lichess-org/chessground
 The bundled standard chess pieces are Cburnett's SVGs
 (https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces),
 CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/.
+
+## Lichess standard move sounds
+
+The unmodified move.mp3 and capture.mp3 in client/public/audio/lichess
+are copyright © 2022–2023 Lichess Mobile contributors, GPL-3.0-or-later.
+See LICENSE and https://github.com/lichess-org/mobile/blob/main/COPYING.md.
+Source: https://github.com/lichess-org/mobile/tree/main/assets/sounds/standard

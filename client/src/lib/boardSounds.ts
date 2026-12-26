@@ -1,37 +1,32 @@
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import { parseSanMove } from "shared/lib/utils/chess";
 
+import useSettingsStore from "@/stores/SettingsStore";
+import { playSound } from "./boardAudio";
 import iconMove from "@assets/audio/move.mp3";
 import iconCheck from "@assets/audio/check.mp3";
 import iconCapture from "@assets/audio/capture.mp3";
 import iconCastle from "@assets/audio/castle.mp3";
 import iconPromote from "@assets/audio/promote.mp3";
+import lichessMove from "@assets/audio/lichess/move.mp3";
+import lichessCapture from "@assets/audio/lichess/capture.mp3";
 
-const moveSounds = {
-    move: iconMove,
-    check: iconCheck,
-    capture: iconCapture,
-    castle: iconCastle,
-    promote: iconPromote
-};
-
-function playBoardSound(node: StateTreeNode) {
-    const move = node.state.move;
-    if (!move) return;
-
-    const parsedMove = parseSanMove(move.san);
-
-    if (parsedMove.check || parsedMove.checkmate) {
-        new Audio(moveSounds.check).play();
-    } else if (parsedMove.castling) {
-        new Audio(moveSounds.castle).play();
-    } else if (parsedMove.promotion) {
-        new Audio(moveSounds.promote).play();
-    } else if (parsedMove.capture) {
-        new Audio(moveSounds.capture).play();
-    } else {
-        new Audio(moveSounds.move).play();
+function soundFor(move?: ReturnType<typeof parseSanMove>) {
+    if (useSettingsStore.getState().settings.themes.sound === "lichess") {
+        return move?.capture ? lichessCapture : lichessMove;
     }
+    if (move?.check || move?.checkmate) return iconCheck;
+    if (move?.castling) return iconCastle;
+    if (move?.promotion) return iconPromote;
+    if (move?.capture) return iconCapture;
+    return iconMove;
 }
 
-export default playBoardSound;
+export function previewBoardSound() {
+    void playSound(soundFor());
+}
+
+export default function playBoardSound(node: StateTreeNode) {
+    const move = node.state.move;
+    if (move) void playSound(soundFor(parseSanMove(move.san)));
+}

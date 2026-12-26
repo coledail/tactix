@@ -44,6 +44,7 @@ const settingsSchema = z.object({
             darkSquareColour: z.string().regex(/^#.{6}$/),
             lightSquareColour: z.string().regex(/^#.{6}$/)
         }),
+        sound: z.enum(["tactix", "lichess"]),
         piece: z.enum(pieceThemes)
     }),
     bugReportingMode: z.boolean()
@@ -80,6 +81,7 @@ export const defaultSettings: Settings = {
             darkSquareColour: "#b58863",
             lightSquareColour: "#f0d9b5"
         },
+        sound: "tactix",
         piece: defaultPieceTheme
     },
     bugReportingMode: false
@@ -96,6 +98,7 @@ function fetchSettings() {
         const stored = JSON.parse(value);
         const merged = merge(defaultSettingsCopy, omit(stored, "engineDefaultsVersion"));
         merged.themes.piece = normalizePieceTheme(stored.themes?.piece);
+        if (merged.themes.sound !== "lichess") merged.themes.sound = "tactix";
 
         // Migrate previous Tactix palettes without changing custom saved boards.
         const board = merged.themes.board;
