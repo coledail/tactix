@@ -32,6 +32,7 @@ Use Node.js 24 from the repository root. Run `npm ci` for a fresh checkout.
 ## Working Copy review workflow
 
 - Before editing, fetch origin and switch to `dev`. Fast-forward from `origin/dev` and preserve any local work. Resolve divergence with the user if needed.
-- Run the relevant checks above. At the end of each request that changes files, commit only the requested changes with a descriptive message and push to `origin/dev` for review in Working Copy.
-- Never merge into `main` without explicit approval for the merge. Never force-push on any branch.
+- Run the relevant checks above and commit only the requested changes with a descriptive message.
+- Unless the user specifies otherwise, every request that changes files includes a request to push the resulting commits to `origin/dev` for review in Working Copy, even when the user does not mention pushing or name a branch.
+- Never push to or merge into `main` without explicit approval for that specific action. Never force-push on any branch.
 - Verify the remote commit and report its hash, changed files and check results. If syncing or pushing fails, explain what remains local.
