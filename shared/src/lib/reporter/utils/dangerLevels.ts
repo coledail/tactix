@@ -1,6 +1,7 @@
 import { Chess, Move, QUEEN } from "chess.js";
 import { differenceWith, isEqual } from "lodash-es";
 
+import { tryMove } from "./tryMove";
 import { BoardPiece } from "../types/BoardPiece";
 import { RawMove } from "../types/RawMove";
 import { pieceValues } from "@/constants/utils";
@@ -51,11 +52,8 @@ export function moveCreatesGreaterThreat(
         adaptPieceColour(actingMove.color)
     );
 
-    try {
-        var bakedMove = actionBoard.move(actingMove);
-    } catch {
-        return false;
-    }
+    const bakedMove = tryMove(actionBoard, actingMove);
+    if (!bakedMove) return false;
 
     // Attacks on unsafe pieces >= in value to threatened piece that
     // now exist after the acting move has been played
@@ -90,11 +88,7 @@ export function moveLeavesGreaterThreat(
 ) {
     const actionBoard = new Chess(board.fen());
 
-    try {
-        actionBoard.move(actingMove);
-    } catch {
-        return false;
-    }
+    if (!tryMove(actionBoard, actingMove)) return false;
 
     // Attacks on unsafe pieces >= in value to threatened piece after move
     const relativeAttacks = relativeUnsafePieceAttacks(

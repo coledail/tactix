@@ -12,8 +12,6 @@ import iconClassificationsForced from "@assets/img/classifications/forced.svg";
 import iconClassificationsTheory from "@assets/img/classifications/theory.svg";
 import iconClassificationsTricky from "@assets/img/classifications/tricky.svg";
 
-import iconClassificationsLoading from "@assets/img/classifications/loading.svg";
-
 export const classificationImages = {
     [Classification.BRILLIANT]: iconClassificationsBrilliant,
     [Classification.CRITICAL]: iconClassificationsCritical,
@@ -27,8 +25,6 @@ export const classificationImages = {
     [Classification.THEORY]: iconClassificationsTheory,
     [Classification.TRICKY]: iconClassificationsTricky
 };
-
-export const loadingClassificationIcon = iconClassificationsLoading;
 
 export const classificationColours = {
     [Classification.BRILLIANT]: "#29b6ad",

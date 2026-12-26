@@ -1,6 +1,7 @@
 import { Chess } from "chess.js";
 import { minBy } from "lodash-es";
 
+import { tryMove } from "./tryMove";
 import { BoardPiece } from "../types/BoardPiece";
 import { adaptPieceColour, flipPieceColour } from "@/constants/PieceColour";
 import { setFenTurn } from "@/lib/utils/chess";
@@ -26,11 +27,7 @@ export function getDefendingMoves(
                 )
             );
 
-            try {
-                captureBoard.move(attackingMove);
-            } catch {
-                return;
-            }
+            if (!tryMove(captureBoard, attackingMove)) return;
 
             return getAttackingMoves(
                 captureBoard,

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Chess } from "chess.js";
+import { classify } from "../shared/dist/lib/reporter/classify.js";
 import { getGameAnalysis } from "../shared/dist/lib/reporter/report.js";
 import { deserializeNode, serializeNode } from "../shared/dist/types/game/position/StateTreeNode.js";
 
@@ -133,4 +134,65 @@ test("an Excellent sacrifice still needs a large reply gap", () => {
     assert.equal(report(position(sacrifice, 30)).classification, "tricky");
     assert.equal(report(closeDefenses(sacrifice)).classification, "excellent");
     assert.equal(report(position(sacrifice, 0), { includeBrilliant: false }).classification, "best");
+});
+
+test("root and incomplete positions are unavailable without errors or fallback grades", t => {
+    const log = t.mock.method(console, "error", () => {});
+    assert.deepEqual(classify(position(white)), { status: "unavailable", reason: "root" });
+    for (const remove of [
+        (before, after) => before.engineLines = [],
+        (before, after) => after.engineLines = [],
+        (before, after) => after.engineLines.shift(),
+        (before, after) => delete before.engineLines[0].evaluation,
+        (before, after) => delete after.engineLines[0].evaluation,
+        (before, after) => after.engineLines[0].evaluation.value = NaN,
+        (before, after) => before.engineLines[0].moves = [],
+        (before, after) => delete after.move,
+        (before, after) => after.move.san = "illegal"
+    ]) {
+        const root = position(white);
+        const node = root.children[0];
+        remove(root.state, node.state);
+        assert.deepEqual(classify(node), { status: "unavailable", reason: "incomplete" });
+        assert.equal(report(root).classification, undefined);
+        assert.equal(node.state.accuracy, undefined);
+    }
+    assert.equal(log.mock.callCount(), 0);
+});
+
+test("a saved tricky move can lose its evaluations and be successfully reclassified", () => {
+    const root = position(white);
+    const result = classify(root.children[0]);
+    assert.equal(result.status, "classified");
+    assert.equal(result.classification, "tricky");
+    assert.equal(result.trickyDetails.motif, "fork");
+    assert.equal(report(root).accuracy, result.accuracy);
+
+    const saved = deserializeNode(serializeNode(root));
+    const state = saved.children[0].state;
+    const lines = state.engineLines;
+    state.engineLines = [];
+    report(saved);
+    assert.equal(state.classification, undefined);
+    assert.equal(state.trickyDetails, undefined);
+    assert.equal(state.accuracy, undefined);
+    state.engineLines = lines;
+    assert.equal(report(saved).classification, "tricky");
+    assert.deepEqual(state.trickyDetails, result.trickyDetails);
+    assert.equal(state.accuracy, result.accuracy);
+});
+
+test("a failure after computing tricky evidence cannot publish a partial grade", t => {
+    const log = t.mock.method(console, "error", () => {});
+    const root = position(white);
+    const state = report(root);
+    const error = new Error("rating lookup failed");
+    const options = { ratings: { get white() { throw error; } } };
+    assert.throws(() => classify(root.children[0], options), error);
+    report(root, options);
+    assert.equal(log.mock.callCount(), 1);
+    assert.equal(log.mock.calls[0].arguments.at(-1), error);
+    assert.equal(state.classification, undefined);
+    assert.equal(state.trickyDetails, undefined);
+    assert.equal(state.accuracy, undefined);
 });

@@ -13,7 +13,6 @@ import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import {
     classificationColours,
     classificationImages,
-    loadingClassificationIcon,
     inalterableClassifications
 } from "@analysis/constants/classifications";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -67,17 +66,8 @@ function ClassifiedMoveCard() {
         true
     )?.state.opening;
 
-    const playedMoveMessage = (
-        node.state.move?.san
-        + " "
-        + t(
-            "classifiedMoveCard.classifications."
-            + node.state.classification,
-            { ns: "analysis" }
-        )
-    );
-
-    const topAlternativeMove = getTopAlternativeMove(node);
+    const { classification, move } = node.state;
+    const topAlternativeMove = classification && getTopAlternativeMove(node);
 
     function playTopAlternative() {
         if (!node.parent) return;
@@ -94,30 +84,22 @@ function ClassifiedMoveCard() {
             className={styles.classificationSection}
             style={{
                 borderRadius: nearestOpeningName ? "10px 10px 0 0" : undefined,
-                borderInlineStartColor: node.state.classification
-                    ? classificationColours[node.state.classification]
-                    : realtimeClassifyError ? classificationColours[Classification.BLUNDER] : undefined
+                borderInlineStartColor: classification ? classificationColours[classification] : undefined
             }}
         >
             <div className={styles.classification}>
-                {node.state.classification
-                    ? <img src={classificationImages[node.state.classification]} />
-                    : !realtimeClassifyError && <img src={loadingClassificationIcon} />
-                }
+                {classification && <img src={classificationImages[classification]} />}
 
                 <span className={styles.classificationName}>
-                    {node.state.classification
-                        ? playedMoveMessage
-                        : (realtimeClassifyError
-                            ? t("error") : t("loading")
-                        )
-                    }
+                    {move?.san} {classification
+                        ? t("classifiedMoveCard.classifications." + classification, { ns: "analysis" })
+                        : "—"}
                 </span>
 
                 {topAlternativeMove
-                    && node.state.classification
+                    && classification
                     && topAlternativeMove.san != node.state.move?.san
-                    && !inalterableClassifications.includes(node.state.classification)
+                    && !inalterableClassifications.includes(classification)
                     && <div className={styles.bestAlternativeComment}>
                         <span>
                             {t("classifiedMoveCard.alternative", { ns: "analysis" })}
@@ -133,7 +115,7 @@ function ClassifiedMoveCard() {
                 }
             </div>
 
-            {node.state.classification == Classification.TRICKY
+            {classification == Classification.TRICKY
                 && node.state.trickyDetails?.motif
                 && <span style={{ color: "var(--color-text)", fontSize: "0.9rem" }}>
                     {t("classifiedMoveCard." + node.state.trickyDetails.motif, {
@@ -144,7 +126,7 @@ function ClassifiedMoveCard() {
                 </span>
             }
 
-            {realtimeClassifyError
+            {!classification && realtimeClassifyError
                 && <LogMessage style={{ marginTop: "5px" }}>
                     {t(realtimeClassifyError, { ns: "analysis" })}
                 </LogMessage>
