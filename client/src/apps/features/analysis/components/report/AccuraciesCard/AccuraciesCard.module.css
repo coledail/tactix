@@ -1,56 +1,36 @@
 .wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 10px;
-
+    padding: 8px 12px;
     border-radius: 10px;
     background-color: var(--color-surface-raised);
 }
 
-.accuraciesTitle {
+.stats {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
     text-align: center;
-    font-size: 0.9rem;
-    font-weight: 600;
     color: var(--color-text);
 }
 
-.accuracies {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.stats thead td {
+    width: 46%;
 }
 
-.accuracy {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 0 4px;
+.stats th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
-.accuracy + .accuracy {
-    border-inline-start: 1px solid var(--color-border);
-}
-
-.side {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.sideLabel {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+.stats thead th {
+    padding-bottom: 6px;
 }
 
 .sideMarker {
+    display: inline-block;
     width: 10px;
     height: 10px;
+    margin-inline-end: 5px;
     border: 1px solid var(--color-border-strong);
     border-radius: 3px;
     background-color: var(--color-evaluation-light);
@@ -60,8 +40,19 @@
     background-color: var(--color-evaluation-dark);
 }
 
-.value {
-    color: var(--color-text);
+.stats tbody tr {
+    border-top: 1px solid var(--color-border);
+}
+
+.stats tbody th {
+    text-align: start;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stats tbody td {
+    padding: 5px 0;
+    border-inline-start: 1px solid var(--color-border);
     font: 600 1.2rem var(--font-score);
     white-space: nowrap;
 }

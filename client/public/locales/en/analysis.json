@@ -113,10 +113,10 @@
         "analysis": "Analysis"
     },
     "accuraciesCard": {
-        "performance": "Estimated performance rating",
+        "performance": "Estimated rating",
         "white": "White",
         "black": "Black",
-        "title": "Accuracies"
+        "title": "Accuracy"
     },
     "classificationDescriptions": {
         "brilliant": "The only winning move found by a modern engine but missed by a shallow, older engine. No sacrifice is required.",
