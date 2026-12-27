@@ -1,0 +1,11 @@
+{
+    "title": "Reintentar errores",
+    "pick": "Elige una jugada para reintentar.",
+    "empty": "Aún no hay errores con alternativa. Completa el análisis para encontrar ejercicios.",
+    "prompt": "Busca en el tablero la primera opción de Stockfish. Los intentos no cambian la partida.",
+    "white": "Juegan blancas",
+    "black": "Juegan negras",
+    "yes": "¡Lo encontraste!",
+    "again": "Prueba otra jugada",
+    "answer": "Opción del motor"
+}
