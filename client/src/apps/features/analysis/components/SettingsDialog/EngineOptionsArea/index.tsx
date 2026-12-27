@@ -39,11 +39,10 @@ function EngineOptionsArea() {
     const logicalProcessors = navigator.hardwareConcurrency;
     const workerLimits = getAnalysisWorkerLimits(logicalProcessors);
     const workerCount = getAnalysisWorkerCount(logicalProcessors, settings.analysis.engine.workers);
-    const automaticWorkers = settings.analysis.engine.workers === null;
 
-    function setWorkers(workers: number | null) {
+    function setWorkers(workers: number) {
         setSettings(draft => {
-            draft.analysis.engine.workers = workers;
+            draft.analysis.engine.workers = workers === workerLimits.automatic ? null : workers;
             return draft;
         });
     }
@@ -138,10 +137,10 @@ function EngineOptionsArea() {
                         className={styles.settingDescription}
                     />
                     <div className={styles.subsetting}>
-                        <output htmlFor={id} className={styles.rangeValue}>{value}</output>
                         {value !== defaultValue && <Button onClick={() => setValue(defaultValue)}>
                             {t("reset", { ns: "common" })}
                         </Button>}
+                        <output htmlFor={id} className={styles.rangeValue}>{value}</output>
                     </div>
                 </div>
                 <input
@@ -175,12 +174,12 @@ function EngineOptionsArea() {
                     className={styles.settingDescription}
                 />
                 <div className={styles.subsetting}>
+                    {workerCount !== workerLimits.automatic && <Button onClick={() => setWorkers(workerLimits.automatic)}>
+                        {t("reset", { ns: "common" })}
+                    </Button>}
                     <output htmlFor="settings-engine-workers" className={styles.rangeValue}>
                         {workerCount}
                     </output>
-                    {!automaticWorkers && <Button onClick={() => setWorkers(null)}>
-                        {t("reset", { ns: "common" })}
-                    </Button>}
                 </div>
             </div>
             <input
