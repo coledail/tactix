@@ -35,6 +35,8 @@
         }
     },
     "archive": {
+        "search": "Player, opening or moves…",
+        "noMatches": "No matching games.",
         "title": "Archive",
         "import": "Import Analysis",
         "export": "Export Analysis",

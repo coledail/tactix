@@ -10,6 +10,7 @@ import Button from "@/components/common/Button";
 import GameListing from "@/components/chess/GameListing";
 import useCopy from "@/hooks/useCopy";
 import { deleteArchivedGame, exportArchivedGame, importArchivedGame, listArchivedGames } from "@/lib/gameArchive";
+import { archiveQuery, archiveSearchText } from "./search";
 import * as styles from "./ArchiveDialog.module.css";
 
 import iconDownload from "@assets/img/interface/download.svg";
@@ -34,6 +35,7 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
 }) {
     const { t, i18n } = useTranslation("common");
     const [records, setRecords] = useState<ArchiveRecord[]>([]);
+    const [query, setQuery] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [armedDeleteId, setArmedDeleteId] = useState<string>();
@@ -64,9 +66,11 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                     black: percent.format(accuracy.black / 100)
                 }));
             }
-            return { record, metadata: metadata.join(" | ") };
+            return { record, search: archiveSearchText(record.game), metadata: metadata.join(" | ") };
         });
     }, [records, i18n.resolvedLanguage, t]);
+    const search = archiveQuery(query);
+    const matches = summaries.filter(summary => summary.search.includes(search));
 
     useEffect(() => {
         if (!armedDeleteId) return;
@@ -120,6 +124,12 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
         <h2>{t("archive.title")}</h2>
         <div className={styles.content}>
             <div className={styles.toolbar}>
+                {!!records.length && <input type="search" className={styles.search}
+                    aria-label={t("archive.search")} placeholder={t("archive.search")} value={query}
+                    onChange={event => {
+                        setArmedDeleteId(undefined);
+                        setQuery(event.target.value);
+                    }}/>}
                 <Button icon={iconUpload} iconSize="20px" className={styles.import}
                     onClick={() => {
                         setArmedDeleteId(undefined);
@@ -140,8 +150,9 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                 style={{ zIndex: 1100 }}
             />, document.body)}
             {error && <p role="alert">{t(error)}</p>}
+            {!loading && !!records.length && !matches.length && <p role="status">{t("archive.noMatches")}</p>}
             {loading ? <p>{t("loading")}</p> : !records.length ? <p>{t("archive.empty")}</p> :
-                <div className={styles.list}>{summaries.map(({ record, metadata }) =>
+                <div className={styles.list}>{matches.map(({ record, metadata }) =>
                     <div key={record.id} className={styles.record}>
                         <GameListing action="open" className={styles.game} game={record.game}
                             onClick={() => onOpen(record, restoreArchiveRecord(record))}/>

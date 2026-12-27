@@ -35,6 +35,8 @@
         }
     },
     "archive": {
+        "search": "棋手、开局或走法…",
+        "noMatches": "未找到对局。",
         "title": "存档",
         "import": "导入分析",
         "export": "导出分析",

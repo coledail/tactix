@@ -35,6 +35,8 @@
         }
     },
     "archive": {
+        "search": "Jogador, abertura ou lances…",
+        "noMatches": "Nenhuma partida encontrada.",
         "title": "Arquivo",
         "import": "Importar análise",
         "export": "Exportar análise",

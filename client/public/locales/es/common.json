@@ -35,6 +35,8 @@
         }
     },
     "archive": {
+        "search": "Jugador, apertura o jugadas…",
+        "noMatches": "No hay partidas que coincidan.",
         "title": "Archivo",
         "import": "Importar análisis",
         "export": "Exportar análisis",
