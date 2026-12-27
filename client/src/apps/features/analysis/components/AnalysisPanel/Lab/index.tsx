@@ -30,8 +30,12 @@ for (const path of locales.keys()) {
     i18next.addResourceBundle(language, file.slice(0, -5), locales(path));
 }
 
-const practice = ["labKnight", "labSpar", "labRetry", "labRecall", "labBlindfold", "labWorksheet"];
-const board = ["labCompare", "labPawns", "labControl", "labForcing", "labDraw", "labTrail", "labLine"];
+const practice = ["labMate", "labKnight", "labSpar", "labRetry", "labRecall", "labBlindfold", "labWorksheet"];
+const board = ["labRays", "labCompare", "labPawns", "labControl", "labForcing", "labDraw", "labTrail", "labLine"];
+
+function normalize(text: string) {
+    return text.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
 
 function jump(target: StateTreeNode) {
     const board = useAnalysisBoardStore.getState();
@@ -46,11 +50,24 @@ export default function Lab() {
     const { t } = useTranslation("analysis");
     const [favorites, setFavorites] = useState(readFavorites);
     const [selected, setSelected] = useState("");
+    const [query, setQuery] = useState("");
     const tool = tools.find(item => item.name === selected);
 
+    const results = !query ? tools : tools.filter(item =>
+        normalize(t("title", { ns: item.name })).includes(normalize(query))
+    );
+
     if (!tool) return <section className={styles.lab}>
+        <input type="search" aria-label={t("labMenu.search")} placeholder={t("labMenu.search")}
+            value={query} onChange={event => setQuery(event.target.value)}
+            onKeyDown={event => {
+                if (event.key === "Enter" && !event.nativeEvent.isComposing && results.length === 1) {
+                    setSelected(results[0].name);
+                }
+            }}/>
+        {!results.length && <p role="status">{t("labMenu.none")}</p>}
         {["favorites", "practice", "board", "review"].map(group => {
-            const items = tools.filter(item => {
+            const items = results.filter(item => {
                 if (favorites.includes(item.name)) return group === "favorites";
                 if (practice.includes(item.name)) return group === "practice";
                 if (board.includes(item.name)) return group === "board";
@@ -67,7 +84,10 @@ export default function Lab() {
 
     return <section className={styles.lab}>
         <div className={styles.toolbar}>
-            <button aria-label={t("labMenu.all")} title={t("labMenu.all")} onClick={() => setSelected("")}>
+            <button aria-label={t("labMenu.all")} title={t("labMenu.all")} onClick={() => {
+                setQuery("");
+                setSelected("");
+            }}>
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
                     <path d="M1 1h7v7H1z M10 1h7v7h-7z M1 10h7v7H1z M10 10h7v7h-7z"/>
                 </svg>

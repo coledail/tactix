@@ -118,6 +118,8 @@
         "completeNotification": "复盘分析完成"
     },
     "labMenu": {
+        "search": "搜索工具…",
+        "none": "没有匹配的工具。",
         "favorites": "收藏",
         "favorite": "收藏工具",
         "practice": "训练",

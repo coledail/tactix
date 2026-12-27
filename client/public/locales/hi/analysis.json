@@ -118,6 +118,8 @@
         "completeNotification": "विश्लेषण पूरा हो गया है"
     },
     "labMenu": {
+        "search": "उपकरण खोजें…",
+        "none": "कोई उपकरण नहीं मिला।",
         "favorites": "पसंदीदा",
         "favorite": "पसंदीदा उपकरण",
         "practice": "अभ्यास",

@@ -118,6 +118,8 @@
         "completeNotification": "Análise completa"
     },
     "labMenu": {
+        "search": "Buscar ferramentas…",
+        "none": "Nenhuma ferramenta encontrada.",
         "favorites": "Favoritos",
         "favorite": "Ferramenta favorita",
         "practice": "Treinar",
