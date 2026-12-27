@@ -48,6 +48,8 @@
         }
     },
     "gameSelector": {
+        "opera": "Probar la partida de la ópera",
+        "saavedra": "Probar el estudio de Saavedra",
         "sourceLabel": "Cargar partida desde",
         "sourcePlaceholders": {
             "pgn": "Pegar PGN...",

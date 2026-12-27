@@ -48,6 +48,8 @@
         }
     },
     "gameSelector": {
+        "opera": "Try the Opera Game",
+        "saavedra": "Try the Saavedra study",
         "sourceLabel": "Load game from",
         "sourcePlaceholders": {
             "pgn": "Paste PGN...",

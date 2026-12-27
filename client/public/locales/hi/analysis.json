@@ -48,6 +48,8 @@
         }
     },
     "gameSelector": {
+        "opera": "ओपेरा खेल आज़माएँ",
+        "saavedra": "सावेद्रा अध्ययन आज़माएँ",
         "sourceLabel": "गेम लोड करें यहाँ से",
         "sourcePlaceholders": {
             "pgn": "पीजीएन पेस्ट करें...",

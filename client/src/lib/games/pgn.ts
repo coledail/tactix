@@ -1,7 +1,7 @@
 import { validateFen } from "chess.js";
 import { parseGame } from "@mliebelt/pgn-parser";
 
-import Game from "shared/types/game/Game";
+import type Game from "shared/types/game/Game";
 import { GameResult } from "shared/constants/game/GameResult";
 import { PieceColour } from "shared/constants/PieceColour";
 import Variant from "shared/constants/game/Variant";
