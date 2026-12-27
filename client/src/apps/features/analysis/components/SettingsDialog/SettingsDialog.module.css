@@ -88,6 +88,16 @@
     width: 100%;
 }
 
+/* Keep the track steady when Reset appears during a drag. */
+.rangeSetting .subsetting {
+    min-height: 2rem;
+}
+
+.rangeSetting button {
+    padding: 0 10px;
+    height: 2rem;
+}
+
 .slider {
     width: 100%;
     margin: 4px 0;

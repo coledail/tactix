@@ -14,7 +14,6 @@
         },
         "engine": {
             "workers": "Workers",
-            "workersAuto": "Auto ({{count}})",
             "workersLimit": "Recommended maximum: {{recommended}} of {{maximum}}",
             "workersDescription": "Parallel Stockfish instances for full-game analysis. Changes apply to the next analysis.",
             "workersWarning": "Exceeding the recommended maximum may reduce responsiveness and increase memory usage.",

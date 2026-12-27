@@ -14,7 +14,6 @@
         },
         "engine": {
             "workers": "Processos de análise",
-            "workersAuto": "Auto ({{count}})",
             "workersLimit": "Máximo recomendado: {{recommended}} de {{maximum}}",
             "workersDescription": "Instâncias paralelas do Stockfish para analisar partidas completas. As alterações valem para a próxima análise.",
             "workersWarning": "Ultrapassar o máximo recomendado pode reduzir a capacidade de resposta e aumentar o uso de memória.",

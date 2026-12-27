@@ -5,7 +5,7 @@ import { floor } from "lodash-es";
 
 import EngineVersion from "shared/constants/EngineVersion";
 import EngineArrowType from "@analysis/constants/EngineArrowType";
-import useSettingsStore from "@/stores/SettingsStore";
+import useSettingsStore, { defaultSettings } from "@/stores/SettingsStore";
 import LogMessage from "@/components/common/LogMessage";
 import DropdownSetting from "@/components/settings/DropdownSetting";
 import NumberSetting from "@/components/settings/NumberSetting";
@@ -117,6 +117,14 @@ function EngineOptionsArea() {
         ] as const).map(({ key, min, max }) => {
             const id = `settings-engine-${key}`;
             const value = settings.analysis.engine[key];
+            const defaultValue = defaultSettings.analysis.engine[key];
+
+            function setValue(nextValue: number) {
+                setSettings(draft => {
+                    draft.analysis.engine[key] = nextValue;
+                    return draft;
+                });
+            }
 
             return <div key={key} className={styles.rangeSetting}>
                 <div className={styles.setting}>
@@ -129,7 +137,12 @@ function EngineOptionsArea() {
                         delayShow={500}
                         className={styles.settingDescription}
                     />
-                    <output htmlFor={id} className={styles.rangeValue}>{value}</output>
+                    <div className={styles.subsetting}>
+                        <output htmlFor={id} className={styles.rangeValue}>{value}</output>
+                        {value !== defaultValue && <Button onClick={() => setValue(defaultValue)}>
+                            {t("reset", { ns: "common" })}
+                        </Button>}
+                    </div>
                 </div>
                 <input
                     id={id}
@@ -139,13 +152,7 @@ function EngineOptionsArea() {
                     max={max}
                     step={1}
                     value={value}
-                    onChange={event => {
-                        const nextValue = event.currentTarget.valueAsNumber;
-                        setSettings(draft => {
-                            draft.analysis.engine[key] = nextValue;
-                            return draft;
-                        });
-                    }}
+                    onChange={event => setValue(event.currentTarget.valueAsNumber)}
                 />
             </div>;
         })}
@@ -169,7 +176,7 @@ function EngineOptionsArea() {
                 />
                 <div className={styles.subsetting}>
                     <output htmlFor="settings-engine-workers" className={styles.rangeValue}>
-                        {automaticWorkers ? t("settings.engine.workersAuto", { count: workerCount }) : workerCount}
+                        {workerCount}
                     </output>
                     {!automaticWorkers && <Button onClick={() => setWorkers(null)}>
                         {t("reset", { ns: "common" })}
