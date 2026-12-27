@@ -1,0 +1,11 @@
+{
+    "title": "Play Stockfish",
+    "w": "White to move",
+    "b": "Black to move",
+    "hint": "Ask for one move or play a line against the engine. Moves are added to this game.",
+    "auto": "Reply after each move I play",
+    "play": "Make one engine move",
+    "cancel": "Stop thinking",
+    "wait": "Available after game analysis finishes.",
+    "done": "Game over. Go back to try another line."
+}

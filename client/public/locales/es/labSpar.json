@@ -1,0 +1,11 @@
+{
+    "title": "Jugar con Stockfish",
+    "w": "Juegan blancas",
+    "b": "Juegan negras",
+    "hint": "Pide una jugada o juega contra el motor. Las jugadas se añaden a la partida.",
+    "auto": "Responder después de cada jugada mía",
+    "play": "Jugar un movimiento del motor",
+    "cancel": "Detener cálculo",
+    "wait": "Disponible al finalizar el análisis.",
+    "done": "Partida terminada. Retrocede para probar otra línea."
+}

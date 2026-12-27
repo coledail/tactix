@@ -1,0 +1,11 @@
+{
+    "title": "Jogar com Stockfish",
+    "w": "Brancas jogam",
+    "b": "Pretas jogam",
+    "hint": "Peça um lance ou jogue contra o motor. Os lances entram na partida.",
+    "auto": "Responder após cada lance meu",
+    "play": "Fazer um lance do motor",
+    "cancel": "Parar cálculo",
+    "wait": "Disponível após a análise.",
+    "done": "Fim da partida. Volte para tentar outra linha."
+}
