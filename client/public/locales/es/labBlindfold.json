@@ -1,0 +1,11 @@
+{
+    "title": "Tablero a ciegas",
+    "white": "Juegan blancas",
+    "black": "Juegan negras",
+    "hint": "Oculta piezas y sigue la partida de memoria. Puedes jugar. Sal para restaurar el tablero.",
+    "all": "Ocultar todo",
+    "whitePieces": "Ocultar blancas",
+    "blackPieces": "Ocultar negras",
+    "pawns": "Ocultar peones",
+    "peek": "Ver 2 s"
+}
