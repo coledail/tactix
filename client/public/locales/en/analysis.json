@@ -116,6 +116,12 @@
         "report": "Report",
         "analysis": "Analysis"
     },
+    "swings": {
+        "title": "Turning points",
+        "caption": "White’s expected score. Select a percentage to see the position before or after each move.",
+        "before": "Before {{move}}",
+        "after": "After {{move}}"
+    },
     "accuraciesCard": {
         "performance": "Estimated rating",
         "white": "White",

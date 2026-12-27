@@ -116,6 +116,12 @@
         "report": "报告",
         "analysis": "复盘分析"
     },
+    "swings": {
+        "title": "转折点",
+        "caption": "白方预期得分。选择百分比查看走棋前后的局面。",
+        "before": "{{move}} 前",
+        "after": "{{move}} 后"
+    },
     "accuraciesCard": {
         "performance": "预估表现分",
         "white": "白方",

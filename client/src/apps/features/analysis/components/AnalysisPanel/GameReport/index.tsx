@@ -8,6 +8,7 @@ import ClassificationCountCard from "@analysis/components/report/ClassificationC
 
 import Comparison from "@analysis/components/report/Comparison";
 import EvaluationGraphArea from "./EvaluationGraphArea";
+import Swings from "./Swings";
 
 function GameReport() {
     const analysisGame = useAnalysisGameStore(state => state.analysisGame);
@@ -26,6 +27,7 @@ function GameReport() {
         />
 
         <ClassificationCountCard analysisGame={analysisGame} />
+        <Swings root={analysisGame.stateTree}/>
         <Comparison key={analysisGame.stateTree.id}/>
     </>;
 }
