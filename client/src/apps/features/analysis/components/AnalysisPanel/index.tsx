@@ -66,7 +66,7 @@ function AnalysisPanel({
                 {gameAnalysisOpen && (activeTab == AnalysisTab.REPORT
                     ? <GameReport/>
                     : inLab ? <React.Suspense fallback={null}><Lab/></React.Suspense>
-                    : <GameAnalysis/>
+                        : <GameAnalysis/>
                 )}
             </div>
 
