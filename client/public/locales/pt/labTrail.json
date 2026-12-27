@@ -1,0 +1,7 @@
+{
+    "title": "Trajetórias das peças",
+    "hint": "Escolha uma peça inicial para seguir seu caminho na linha principal. Selecione uma parada para ver o lance.",
+    "white": "Brancas",
+    "black": "Pretas",
+    "lost": "Capturada"
+}

@@ -1,0 +1,7 @@
+{
+    "title": "Recorridos de piezas",
+    "hint": "Elige una pieza inicial para ver su recorrido en la línea principal. Selecciona una parada para ir a esa jugada.",
+    "white": "Blancas",
+    "black": "Negras",
+    "lost": "Capturada"
+}
