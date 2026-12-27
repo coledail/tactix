@@ -1,0 +1,8 @@
+{
+    "title": "Cuaderno de posiciones",
+    "hint": "Las notas siguen esta posición en otras partidas de este navegador. Vacía el texto para borrar la nota. No se exporta al PGN.",
+    "here": "Posiciones con notas en esta partida",
+    "start": "Inicio",
+    "saved": "Guardado localmente",
+    "failed": "Almacenamiento no disponible. No se guardarán los cambios."
+}

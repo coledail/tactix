@@ -1,0 +1,8 @@
+{
+    "title": "Position notebook",
+    "hint": "Notes follow this position across games in this browser. Clear the text to delete a note. PGN exports exclude notes.",
+    "here": "Noted positions in this game",
+    "start": "Start",
+    "saved": "Saved locally",
+    "failed": "Storage unavailable. Changes won’t be saved."
+}
