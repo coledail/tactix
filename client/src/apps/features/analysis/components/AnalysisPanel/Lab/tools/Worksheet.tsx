@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { Chess } from "chess.js";
 import { useTranslation } from "react-i18next";
-import type { StateTreeNode } from "shared/types/game/position/StateTreeNode";
+import { getNodeChain, type StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import * as paper from "../Worksheet.module.css";
 import type { ToolProps } from "..";
 import * as styles from "../Lab.module.css";
@@ -23,9 +23,12 @@ function Diagram({ fen }: { fen: string }) {
     </div>;
 }
 
-export default function Worksheet({ node, jump }: ToolProps) {
+export default function Worksheet({ root, node, jump }: ToolProps) {
     const { t } = useTranslation("labWorksheet");
-    const [cards, setCards] = useState<StateTreeNode[]>([]);
+    // Analysis replaces the entire tree while preserving node IDs.
+    const [ids, setIds] = useState<string[]>([]);
+    const tree = getNodeChain(root, true);
+    const cards = ids.map(id => tree.find(item => item.id === id)).filter(card => !!card);
     const selected = cards.includes(node);
     function label(card: StateTreeNode) {
         const [, turn, , , , number] = card.state.fen.split(" ");
@@ -35,7 +38,7 @@ export default function Worksheet({ node, jump }: ToolProps) {
     return <>
         <p>{t("hint")}</p>
         <button disabled={!selected && cards.length === 4}
-            onClick={() => setCards(selected ? cards.filter(card => card !== node) : [...cards, node])}>
+            onClick={() => setIds(selected ? ids.filter(id => id !== node.id) : [...ids, node.id])}>
             {selected ? t("remove") : t("add")} · {cards.length}/4
         </button>
         {cards.map((card, index) => <button key={card.id}
