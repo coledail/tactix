@@ -99,6 +99,11 @@
         },
         "addNodePrompt": "कुछ चालें खेलें..."
     },
+    "jump": {
+        "title": "चाल पर जाएँ",
+        "close": "बंद करें",
+        "missing": "इस लाइन में यह चाल नहीं है।"
+    },
     "stateTreeTraverser": {
         "beginning": "शुरुआत पर जाएँ",
         "back": "आखिरी चाल",

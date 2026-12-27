@@ -99,6 +99,11 @@
         },
         "addNodePrompt": "走棋……"
     },
+    "jump": {
+        "title": "跳转到回合",
+        "close": "关闭",
+        "missing": "当前线路没有此回合。"
+    },
     "stateTreeTraverser": {
         "beginning": "到开头",
         "back": "上一步",
