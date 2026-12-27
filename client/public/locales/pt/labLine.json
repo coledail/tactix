@@ -1,0 +1,7 @@
+{
+    "title": "Colar variante",
+    "hint": "Insira uma linha em SAN ou UCI a partir desta posição. Verifique antes de adicionar.",
+    "check": "Verificar lances",
+    "error": "Nada adicionado. Confira a notação em",
+    "add": "Adicionar linha"
+}
