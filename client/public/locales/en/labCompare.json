@@ -1,0 +1,10 @@
+{
+    "title": "Compare positions",
+    "hint": "Move through the game. The pinned diagram stays put and marks squares where pieces differ.",
+    "pin": "Pinned",
+    "live": "Current",
+    "changed": "Changed squares",
+    "replace": "Pin current position",
+    "w": "White to move",
+    "b": "Black to move"
+}
