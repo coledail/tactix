@@ -15,6 +15,7 @@ test("Lichess search covers exactly the requested UTC month", async t => {
         assert.equal(Number(params.get("since")), Date.UTC(year, month - 1, 1));
         assert.equal(Number(params.get("until")), Date.UTC(year, month, 1));
         assert.equal(params.get("max"), "51");
+        assert.equal(params.get("clocks"), "true");
     }
 });
 

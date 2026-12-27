@@ -53,7 +53,7 @@ async function getLichessGames(
         + `?since=${monthStart}`
         + `&until=${until}`
         + `&max=${pageSize + 1 + seenIds.size}`
-        + "&pgnInJson=true",
+        + "&pgnInJson=true&clocks=true",
         { headers: { Accept: "application/x-ndjson" }, signal }
     );
 

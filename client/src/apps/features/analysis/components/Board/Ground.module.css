@@ -130,3 +130,30 @@
 .surface[data-pieces="merida"] :global(piece.bishop.black) { background-image: url("@assets/img/pieces/merida/bB.svg"); }
 .surface[data-pieces="merida"] :global(piece.knight.black) { background-image: url("@assets/img/pieces/merida/bN.svg"); }
 .surface[data-pieces="merida"] :global(piece.pawn.black) { background-image: url("@assets/img/pieces/merida/bP.svg"); }
+
+.surface[data-mask="all"] cg-board piece,
+.surface[data-mask="white"] cg-board :global(piece.white),
+.surface[data-mask="black"] cg-board :global(piece.black),
+.surface[data-mask="pawns"] cg-board :global(piece.pawn),
+.surface[data-mask] :global(piece.ghost),
+.surface[data-mask] cg-board square { opacity: 0 !important; }
+
+.inspection {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    z-index: 10;
+}
+.inspection button {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    cursor: crosshair;
+}
+.inspection button:is(:hover, :focus-visible, [aria-pressed=true]) {
+    outline: 0.65cqw solid var(--color-accent);
+    outline-offset: -0.65cqw;
+}

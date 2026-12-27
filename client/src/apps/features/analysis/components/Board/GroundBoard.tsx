@@ -1,4 +1,12 @@
 import React, { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
+import { SQUARES } from "chess.js";
+import useSettingsStore from "@/stores/SettingsStore";
+import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
+import { useTranslation } from "react-i18next";
+import { clockHistory } from "../AnalysisPanel/Lab/clocks";
+import { material } from "../AnalysisPanel/Lab/material";
+import { inspectDraw } from "../AnalysisPanel/Lab/draw";
 import { Chessground } from "@lichess-org/chessground";
 import * as draw from "@lichess-org/chessground/draw";
 import type { Api } from "@lichess-org/chessground/api";
@@ -168,26 +176,53 @@ export default function GroundBoard({
 }: BoardProps) {
     const { resolvedTheme } = usePieceTheme(theme?.pieceSet ?? defaultPieceTheme);
     const { fen, move, classification, moveColour } = node.state;
+    const inspection = useAnalysisBoardStore(state => state.inspection);
+    const mask = useSettingsStore(state => state.settings.themes.blindfold);
+    const game = useAnalysisGameStore(state => state.analysisGame);
+    const open = useAnalysisGameStore(state => state.gameAnalysisOpen);
+    const { t } = useTranslation("analysis");
+    const clocks = useMemo(() => new Map(clockHistory(game.stateTree, game.pgn)
+        .map(row => [row.node.id, row])), [game.stateTree, game.pgn]);
+    const drawInfo = useMemo(() => open ? inspectDraw(node) : undefined, [node, open]);
+    const totals = material(fen);
+    function details(side: "white" | "black") {
+        if (!open) return;
+        const last = node.state.moveColour === side ? node : node.parent;
+        const clock = last && clocks.get(last.id);
+        const lead = side === "white" ? totals.balance : -totals.balance;
+        return <span className={styles.details}>
+            <span title={t("reviewTools.material")}><span aria-hidden="true">♟ </span>{totals[side]}{lead > 0 && " (+" + lead + ")"}</span>
+            {clock && <strong title={clock.spent === undefined ? undefined : t("reviewTools.spent") + " " + clock.spent + "s"}>
+                ◷ {Math.floor(clock.time / 60)}:{String(Math.floor(clock.time % 60)).padStart(2, "0")}
+            </strong>}
+        </span>;
+    }
     const top = flipped ? whiteProfile : blackProfile;
     const bottom = flipped ? blackProfile : whiteProfile;
     const colours = {
         "--light": theme?.lightSquareColour ?? "#f0d9b5",
         "--dark": theme?.darkSquareColour ?? "#b58863",
         "--notation": isTactixBoard(theme) ? "var(--color-text-muted)" : undefined,
-        "--last": classification ? classificationColours[classification] : "var(--color-accent)"
+        "--last": enableClassifications && classification ? classificationColours[classification] : "var(--color-accent)"
     } as React.CSSProperties;
 
     return <div className={`${styles.wrapper} ${className}`} style={style}>
         {top && <div className={`${styles.profile} ${profileClassName}`}
             style={{ borderRadius: "7px 7px 0 0", ...profileStyle }}>
-            <PlayerProfile profile={top} />
+            <PlayerProfile profile={top} />{details(flipped ? "white" : "black")}
         </div>}
         <div className={styles.boardContainer}>
             {evaluation && <EvaluationBar evaluation={evaluation}
                 moveColour={moveColour} flipped={flipped} />}
-            <div className={ground.surface} data-pieces={resolvedTheme} style={colours}>
+            <div className={ground.surface} data-mask={mask === "off" ? undefined : mask} data-pieces={resolvedTheme} style={colours}>
                 <Surface fen={fen} uci={move?.uci} flipped={flipped}
                     draggable={piecesDraggable} arrows={arrows} onMove={onAddMove} />
+                {inspection && <div className={ground.inspection}>
+                    {(flipped ? [...SQUARES].reverse() : SQUARES).map(square =>
+                        <button key={square} aria-label={square} aria-pressed={inspection.target === square}
+                            style={{ backgroundColor: inspection.colors[square] }}
+                            onClick={() => inspection.select(square)}/>)}
+                </div>}
                 {enableClassifications && classification && move?.uci && <img
                     className={ground.badge} alt="" src={classificationImages[classification]}
                     style={squarePosition(parseUciMove(move.uci).to, flipped)} />}
@@ -196,6 +231,14 @@ export default function GroundBoard({
         {bottom && <div className={`${styles.profile} ${profileClassName}`}
             style={{ borderRadius: "0 0 7px 7px", ...profileStyle }}>
             <PlayerProfile profile={bottom} />
+            {drawInfo && drawInfo.status !== "mate" && (drawInfo.status !== "live"
+                || drawInfo.clock >= 90 || drawInfo.visits.length >= 2 || drawInfo.candidates.length > 0) &&
+                <span className={styles.draw} title={t("labDraw.hint")}>
+                    {drawInfo.status !== "live" ? t("labDraw." + drawInfo.status)
+                        : drawInfo.candidates.length ? t("labDraw.before") + " " + drawInfo.candidates.join(", ")
+                            : drawInfo.clock >= 90 ? drawInfo.clock + "/100" : t("labDraw.visits") + " " + drawInfo.visits.length}
+                </span>}
+            {details(flipped ? "black" : "white")}
         </div>}
     </div>;
 }

@@ -1,4 +1,6 @@
 import React, { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { getExpectedPoints } from "shared/lib/reporter/expectedPoints";
 import { clamp } from "lodash-es";
 
 import PieceColour from "shared/constants/PieceColour";
@@ -14,6 +16,10 @@ function EvaluationBar({
     moveColour,
     flipped = false
 }: EvaluationBarProps) {
+    const { t } = useTranslation("analysis");
+    const [expected, setExpected] = React.useState(false);
+    const score = getExpectedPoints(evaluation, moveColour ? { moveColour } : undefined);
+    const label = t("reviewTools.expected") + " " + Math.round(score * 100) + "%";
     const evaluationText = useMemo(() => (
         stringifyEvaluation({
             ...evaluation,
@@ -22,6 +28,7 @@ function EvaluationBar({
     ), [evaluation]);
 
     const overBarHeight = useMemo(() => {
+        if (expected) return 100 * (1 - score);
         if (evaluation.type == "centipawn") {
             return clamp(
                 50 - (evaluation.value / 20),
@@ -32,11 +39,12 @@ function EvaluationBar({
                 ? (moveColour == PieceColour.WHITE ? 0 : 100)
                 : (evaluation.value > 0 ? 0 : 100);
         }
-    }, [evaluation]);
+    }, [evaluation, expected, score, moveColour]);
 
     const textBottom = overBarHeight > 50 == flipped;
 
-    return <div
+    return <button type="button" aria-label={label} title={label} aria-pressed={expected}
+        onClick={() => setExpected(!expected)}
         className={`${styles.evaluationBar} ${className}`}
         style={{
             backgroundColor: flipped ? "var(--color-evaluation-dark)" : "var(--color-evaluation-light)",
@@ -60,9 +68,9 @@ function EvaluationBar({
                 color: overBarHeight > 50 ? "var(--color-evaluation-light)" : "var(--color-evaluation-dark)"
             }}
         >
-            {evaluationText}
+            {expected ? Math.round(score * 100) + "%" : evaluationText}
         </span>
-    </div>;
+    </button>;
 }
 
 export default EvaluationBar;

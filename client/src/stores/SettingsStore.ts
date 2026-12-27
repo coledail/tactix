@@ -43,6 +43,7 @@ const settingsSchema = z.object({
             darkSquareColour: z.string().regex(/^#.{6}$/),
             lightSquareColour: z.string().regex(/^#.{6}$/)
         }),
+        blindfold: z.enum(["off", "all", "white", "black", "pawns"]),
         sound: z.enum(["tactix", "lichess"]),
         piece: z.enum(pieceThemes)
     })
@@ -78,6 +79,7 @@ export const defaultSettings: Settings = {
             darkSquareColour: "#b58863",
             lightSquareColour: "#f0d9b5"
         },
+        blindfold: "off",
         sound: "tactix",
         piece: defaultPieceTheme
     }

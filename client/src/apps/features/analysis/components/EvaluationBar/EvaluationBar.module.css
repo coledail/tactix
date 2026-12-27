@@ -1,4 +1,9 @@
 .evaluationBar {
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
     position: relative;
     flex: 0 0 34px;
     min-width: 0;
@@ -12,6 +17,7 @@
 }
 
 .evaluationText {
+    left: 0;
     display: flex;
     justify-content: center;
     position: absolute;

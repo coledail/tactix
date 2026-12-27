@@ -26,6 +26,7 @@ const soundOptions = [
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t, i18n } = useTranslation(["analysis", "common"]);
     const [ appearanceOpen, setAppearanceOpen ] = useState(false);
+    const blindfold = useSettingsStore(state => state.settings.themes.blindfold);
     const sound = useSettingsStore(state => state.settings.themes.sound);
     const setSettings = useSettingsStore(state => state.setSettings);
     const selectedLanguage = i18n.language?.split("-")[0].toLowerCase();
@@ -61,6 +62,20 @@ function SettingsDialog({ onClose }: SettingsDialogProps) {
         <div key={String(appearanceOpen)} className={styles.content}>
             {appearanceOpen ? (
                 <Suspense fallback={<LoadingPlaceholder style={{ height: "auto" }}/>}>
+                    <label className={styles.setting}>
+                        {t("labBlindfold.title")}
+                        <select value={blindfold} onChange={event => {
+                            const value = event.target.value as typeof blindfold;
+                            setSettings(draft => {
+                                draft.themes.blindfold = value;
+                                return draft;
+                            });
+                        }}>
+                            {(["off", "all", "white", "black", "pawns"] as const).map(key =>
+                                <option key={key} value={key}>{key === "off" ? t("reviewTools.off")
+                                    : t("labBlindfold." + (key === "white" || key === "black" ? key + "Pieces" : key))}</option>)}
+                        </select>
+                    </label>
                     <BoardAndPieces/>
                 </Suspense>
             ) : <>
