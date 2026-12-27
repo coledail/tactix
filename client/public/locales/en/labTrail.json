@@ -1,0 +1,7 @@
+{
+    "title": "Piece journeys",
+    "hint": "Pick a starting piece to trace its main line. Select any stop to visit the move.",
+    "white": "White",
+    "black": "Black",
+    "lost": "Captured"
+}
