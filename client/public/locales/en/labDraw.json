@@ -1,0 +1,13 @@
+{
+    "title": "Draw checker",
+    "live": "No current draw detected",
+    "mate": "Checkmate",
+    "stalemate": "Stalemate",
+    "material": "Insufficient material",
+    "automatic": "Automatic draw",
+    "claim": "Draw can be claimed",
+    "visits": "Visits on this line",
+    "clock": "Half-moves since capture or pawn move",
+    "before": "Declare one of these moves to claim a draw before playing it",
+    "hint": "FIDE repetition and move counts use only the loaded history and FEN clock."
+}

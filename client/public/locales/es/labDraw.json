@@ -1,0 +1,13 @@
+{
+    "title": "Comprobar tablas",
+    "live": "No se detectan tablas",
+    "mate": "Jaque mate",
+    "stalemate": "Ahogado",
+    "material": "Material insuficiente",
+    "automatic": "Tablas automáticas",
+    "claim": "Se pueden reclamar tablas",
+    "visits": "Apariciones en esta línea",
+    "clock": "Medias jugadas desde captura o avance de peón",
+    "before": "Declara una de estas jugadas para reclamar tablas antes de mover",
+    "hint": "Los recuentos FIDE usan solo el historial cargado y el contador FEN."
+}
