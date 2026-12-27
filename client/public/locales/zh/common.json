@@ -7,6 +7,7 @@
     "enabled": "已启用",
     "disabled": "已禁用",
     "shareGame": {
+        "downloadPGN": "下载 PGN",
         "copy": "复制",
         "copied": "已复制",
         "copyPGN": "复制 PGN",

@@ -9,6 +9,8 @@ import Dialog from "@/components/common/Dialog";
 import TextField from "@/components/common/TextField";
 import useCopy from "@/hooks/useCopy";
 
+import downloadPGN from "@/lib/downloadPGN";
+import download from "@assets/img/interface/download.svg";
 import ShareDialogProps from "./ShareDialogProps";
 import * as styles from "./ShareDialog.module.css";
 
@@ -58,6 +60,8 @@ function ShareField({ label, value, fullGame }: {
 function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
     const { t } = useTranslation(["common", "analysis"]);
 
+    const pgn = renderStateTree(game.stateTree, game);
+
     return <Dialog
         className={styles.wrapper}
         onClose={onClose}
@@ -69,7 +73,8 @@ function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
         <div className={styles.content}>
             <ShareField label="FEN" value={currentNode.state.fen} />
 
-            <ShareField label="PGN" value={renderStateTree(game.stateTree, game)} fullGame />
+            <ShareField label="PGN" value={pgn} fullGame />
+            <Button icon={download} onClick={() => downloadPGN(pgn)}>{t("shareGame.downloadPGN")}</Button>
         </div>
     </Dialog>;
 }
