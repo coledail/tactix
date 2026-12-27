@@ -1,0 +1,7 @@
+{
+    "title": "Lances forçantes",
+    "hint": "Xeques, capturas e promoções por número de respostas legais. Selecione para ver as respostas.",
+    "play": "Jogar {{move}} no tabuleiro",
+    "replies": "Respostas legais",
+    "empty": "Não há xeques, capturas ou promoções."
+}

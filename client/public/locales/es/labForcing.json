@@ -1,0 +1,7 @@
+{
+    "title": "Jugadas forzantes",
+    "hint": "Jaques, capturas y promociones por número de respuestas legales. Elige una para verlas.",
+    "play": "Jugar {{move}} en el tablero",
+    "replies": "Respuestas legales",
+    "empty": "No hay jaques, capturas ni promociones."
+}
