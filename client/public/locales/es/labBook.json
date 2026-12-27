@@ -1,0 +1,6 @@
+{
+    "title": "Explorador del archivo",
+    "hint": "Primera visita en líneas principales guardadas. Blancas / tablas / negras / desconocido. Elige una jugada para jugarla.",
+    "empty": "No hay jugadas archivadas aquí. Guarda una partida o retrocede.",
+    "refresh": "Actualizar archivo"
+}
