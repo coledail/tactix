@@ -118,6 +118,8 @@
         "completeNotification": "Analysis Complete"
     },
     "labMenu": {
+        "search": "Search tools…",
+        "none": "No matching tools.",
         "favorites": "Favorites",
         "favorite": "Favorite tool",
         "practice": "Practice",
