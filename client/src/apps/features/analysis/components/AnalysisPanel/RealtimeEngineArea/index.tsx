@@ -7,7 +7,7 @@ import { isEngineLineEqual, pickEngineLines } from "shared/types/game/position/E
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useRealtimeAnalyzer from "@analysis/hooks/useRealtimeAnalyzer";
-import { shouldPauseRealtimeEngine } from "@analysis/lib/realtimeEnginePolicy";
+import { needsCachedClassification, shouldPauseRealtimeEngine } from "@analysis/lib/realtimeEnginePolicy";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
@@ -48,6 +48,14 @@ function RealtimeEngineArea() {
     );
 
     const considerRealtimeAnalyze = useRealtimeAnalyzer();
+
+    // A cache hit skips onEvaluationComplete. Retry on entry, since the
+    // previous position may have finished evaluating while we were away.
+    useEffect(() => {
+        if (!paused && needsCachedClassification(currentStateTreeNode)) {
+            considerRealtimeAnalyze();
+        }
+    }, [currentStateTreeNode, paused]);
 
     // Keep board arrows and the evaluation bar working without a live search.
     const { version } = settings.analysis.engine;

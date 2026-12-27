@@ -19,9 +19,8 @@ function StateTreeEditor({ stateTreeRootNode, onMoveClick }: StateTreeEditorProp
 
     // Nodes are mutated in place. Rebuild for tree edits and classification updates.
     const lines = useMemo(() => {
-        function onMenu(event: React.MouseEvent, node: StateTreeNode) {
-            event.preventDefault();
-            setMenu({ node, x: event.clientX, y: event.clientY });
+        function onMenu(node: StateTreeNode, x: number, y: number) {
+            setMenu({ node, x, y });
         }
 
         return groupMoves(stateTreeRootNode).map(group => <LineGroup

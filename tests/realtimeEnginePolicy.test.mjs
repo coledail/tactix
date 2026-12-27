@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shouldPauseRealtimeEngine } from "../client/src/apps/features/analysis/lib/realtimeEnginePolicy.ts";
+import { needsCachedClassification, shouldPauseRealtimeEngine } from "../client/src/apps/features/analysis/lib/realtimeEnginePolicy.ts";
 
 const root = { mainline: true, state: { engineLines: [] } };
 const mainline = { mainline: true, state: { move: {}, classification: "best" } };
@@ -26,4 +26,16 @@ test("Analysis tab stays active unless a full-game analysis is running", () => {
         assert.equal(shouldPauseRealtimeEngine(false, true, node), true);
         assert.equal(shouldPauseRealtimeEngine(true, true, node), true);
     }
+});
+
+test("returning to a cached move retries a grade missed during rapid input", () => {
+    const parent = { state: { engineLines: [] } };
+    const move = { parent, state: { engineLines: [] } };
+    assert.equal(needsCachedClassification(move), false);
+    move.state.engineLines.push({});
+    parent.state.engineLines.push({});
+    assert.equal(needsCachedClassification(parent), false);
+    assert.equal(needsCachedClassification(move), true);
+    move.state.classification = "best";
+    assert.equal(needsCachedClassification(move), false);
 });

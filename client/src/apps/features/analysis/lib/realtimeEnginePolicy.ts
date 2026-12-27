@@ -13,3 +13,7 @@ export function shouldPauseRealtimeEngine(
         && (!node.state.move || !!node.state.classification)
     );
 }
+
+export function needsCachedClassification(node: StateTreeNode) {
+    return !!node.parent && !node.state.classification && node.state.engineLines.length > 0;
+}

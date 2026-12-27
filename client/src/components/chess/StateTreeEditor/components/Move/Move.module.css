@@ -20,6 +20,8 @@
     color: var(--color-text);
 
     cursor: pointer;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .wrapper:not(.current):hover {
