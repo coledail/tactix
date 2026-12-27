@@ -1,0 +1,27 @@
+.table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.table th, .table td {
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+    padding: 8px 2px;
+}
+
+.table tbody th {
+    text-align: left;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.table td {
+    font-family: var(--font-score);
+}
+
+.table th:first-child {
+    width: 38%;
+}

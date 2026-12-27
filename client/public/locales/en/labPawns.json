@@ -1,0 +1,12 @@
+{
+    "title": "Pawn structure",
+    "white": "White",
+    "black": "Black",
+    "islands": "Islands",
+    "isolated": "Isolated",
+    "doubled": "Doubled",
+    "passed": "Passed",
+    "protected": "Pawn support",
+    "open": "Open files",
+    "hint": "Both doubled pawns are listed. Only the front pawn can count as passed."
+}

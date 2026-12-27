@@ -1,0 +1,12 @@
+{
+    "title": "Estrutura de peões",
+    "white": "Brancas",
+    "black": "Pretas",
+    "islands": "Ilhas",
+    "isolated": "Isolados",
+    "doubled": "Dobrados",
+    "passed": "Passados",
+    "protected": "Apoio de peão",
+    "open": "Colunas abertas",
+    "hint": "Ambos os peões dobrados aparecem. Só o da frente pode contar como passado."
+}
