@@ -19,3 +19,14 @@
     gap: 8px;
     margin-top: auto;
 }
+
+.collection {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 10px;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    font: inherit;
+}
