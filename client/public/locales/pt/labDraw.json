@@ -1,0 +1,13 @@
+{
+    "title": "Verificar empate",
+    "live": "Nenhum empate detectado",
+    "mate": "Xeque-mate",
+    "stalemate": "Afogamento",
+    "material": "Material insuficiente",
+    "automatic": "Empate automático",
+    "claim": "Pode reivindicar empate",
+    "visits": "Ocorrências nesta linha",
+    "clock": "Meios-lances desde captura ou lance de peão",
+    "before": "Declare um destes lances para reivindicar empate antes de jogar",
+    "hint": "A contagem FIDE usa apenas o histórico carregado e o contador FEN."
+}
