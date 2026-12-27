@@ -25,12 +25,13 @@ function GameAnalysis() {
         const activeMove = list?.querySelector<HTMLElement>("[data-current-move=true]");
         if (!list || !activeMove) return;
 
-        const bounds = list.getBoundingClientRect();
+        const visibleTop = list.getBoundingClientRect().top + list.clientTop;
+        const visibleBottom = visibleTop + list.clientHeight;
         const moveBounds = activeMove.getBoundingClientRect();
-        if (moveBounds.top < bounds.top) {
-            list.scrollTop += moveBounds.top - bounds.top - 6;
-        } else if (moveBounds.bottom > bounds.bottom) {
-            list.scrollTop += moveBounds.bottom - bounds.bottom + 6;
+        if (moveBounds.top < visibleTop) {
+            list.scrollTop += moveBounds.top - visibleTop - 4;
+        } else if (moveBounds.bottom > visibleBottom) {
+            list.scrollTop += moveBounds.bottom - visibleBottom + 4;
         }
     }, [currentStateTreeNode]);
 

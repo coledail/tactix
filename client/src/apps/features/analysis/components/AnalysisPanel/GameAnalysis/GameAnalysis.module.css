@@ -6,8 +6,10 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     background-color: var(--color-surface-raised);
+    /* Keep the inset focus outline outside the scrollport. */
+    border: 2px solid transparent;
     border-radius: 10px;
-    padding: 6px 8px;
+    padding: 4px 6px;
     scrollbar-gutter: stable;
 }
 
