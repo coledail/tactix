@@ -112,7 +112,14 @@
         "reportFailed": "रिपोर्ट बनाते समय त्रुटि हुई। पेज फिर से लोड करें।",
         "completeNotification": "विश्लेषण पूरा हो गया है"
     },
+    "labMenu": {
+        "practice": "अभ्यास",
+        "board": "बोर्ड देखें",
+        "review": "खेल की समीक्षा",
+        "all": "सभी उपकरण"
+    },
     "analysisTabBar": {
+        "lab": "प्रयोग",
         "report": "रिपोर्ट ",
         "analysis": "विश्लेषण"
     },

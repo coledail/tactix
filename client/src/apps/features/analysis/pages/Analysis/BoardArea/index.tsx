@@ -33,10 +33,16 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         boardFlipped
     } = useAnalysisBoardStore();
 
-    const evaluation = useEvaluation();
+    const activeTab = useAnalysisTabStore(state => state.activeTab);
+    const inLab = gameAnalysisOpen && activeTab === AnalysisTab.LAB;
+    const score = useEvaluation();
+    const evaluation = inLab ? undefined : score;
     const suggestionArrows = useSuggestionArrows();
 
     const addMove = useCallback((move: Move) => {
+        const practiceMove = useAnalysisBoardStore.getState().practiceMove;
+        if (inLab && practiceMove) return practiceMove(move) === true;
+
         if (!gameAnalysisOpen) {
             setGameAnalysisOpen(true);
             setActiveTab(AnalysisTab.ANALYSIS);
@@ -50,7 +56,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
 
         return true;
     }, [
-        gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
+        inLab, gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
         currentStateTreeNode, setCurrentStateTreeNode, dispatchCurrentNodeUpdate
     ]);
 
@@ -73,8 +79,8 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         node={currentStateTreeNode}
         flipped={boardFlipped}
         evaluation={evaluation}
-        arrows={suggestionArrows}
-        enableClassifications={!settings.classifications.hide}
+        arrows={inLab ? [] : suggestionArrows}
+        enableClassifications={!inLab && !settings.classifications.hide}
         onAddMove={addMove}
     />;
 }

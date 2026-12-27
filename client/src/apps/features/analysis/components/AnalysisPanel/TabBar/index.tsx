@@ -34,6 +34,13 @@ function TabBar() {
         >
             {t("analysisTabBar.analysis")}
         </Button>
+        <Button
+            className={styles.button}
+            pressed={activeTab === AnalysisTab.LAB}
+            onClick={() => setActiveTab(AnalysisTab.LAB)}
+        >
+            {t("analysisTabBar.lab")}
+        </Button>
     </div>;
 }
 

@@ -1,3 +1,4 @@
+import type { Move } from "chess.js";
 import { Dispatch, SetStateAction } from "react";
 import { create } from "zustand";
 
@@ -5,6 +6,7 @@ import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import useAnalysisGameStore from "./AnalysisGameStore";
 
 interface AnalysisBoardStore {
+    practiceMove?: (move: Move) => boolean | void;
     currentStateTreeNode: StateTreeNode;
     currentStateTreeNodeUpdate: number;
     boardFlipped: boolean;
