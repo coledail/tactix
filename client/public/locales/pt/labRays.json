@@ -1,0 +1,11 @@
+{
+    "title": "Cravadas e espetos",
+    "empty": "Nenhuma cravada ou espeto detectado.",
+    "hint": "Selecione um padrão para ver o ataque. Confira as defesas antes de supor uma vantagem.",
+    "absolute": "Cravada absoluta",
+    "relative": "Cravada relativa",
+    "skewer": "Espeto",
+    "absoluteTip": "A peça da frente não pode sair da linha sem expor o rei.",
+    "relativeTip": "A peça da frente protege outra de maior valor.",
+    "skewerTip": "A peça de maior valor é atacada primeiro. Movê-la pode expor a próxima."
+}

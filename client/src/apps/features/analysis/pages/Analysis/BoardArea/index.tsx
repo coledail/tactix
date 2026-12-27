@@ -30,7 +30,8 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         currentStateTreeNode,
         setCurrentStateTreeNode,
         dispatchCurrentNodeUpdate,
-        boardFlipped
+        boardFlipped,
+        labArrows
     } = useAnalysisBoardStore();
 
     const activeTab = useAnalysisTabStore(state => state.activeTab);
@@ -79,7 +80,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         node={currentStateTreeNode}
         flipped={boardFlipped}
         evaluation={evaluation}
-        arrows={inLab ? [] : suggestionArrows}
+        arrows={inLab ? labArrows : suggestionArrows}
         enableClassifications={!inLab && !settings.classifications.hide}
         onAddMove={addMove}
     />;
