@@ -74,3 +74,10 @@
 .aboutPanel p {
     margin: 0 0 10px;
 }
+
+@media (max-width: 900px) {
+    .site {
+        box-sizing: border-box;
+        padding-bottom: 86px;
+    }
+}
