@@ -5,7 +5,6 @@ import { parseGame, ParseTree } from "@mliebelt/pgn-parser";
 import {
     StateTreeNode,
     getNodeChain,
-    getNodeMoveNumber,
     getNodeSiblings
 } from "@/types/game/position/StateTreeNode";
 import Game from "@/types/game/Game";
@@ -57,14 +56,9 @@ function renderStateTree(
     ) {
         const renderedParts: string[] = [];
 
-        const moveNumber = getNodeMoveNumber(node);
-        const whiteMove = moveNumber % 1 == 0;
-
-        if (whiteMove || forceNumber) {
-            renderedParts.push(
-                Math.floor(moveNumber)
-                + (whiteMove ? "." : "...")
-            );
+        const [, turn, , , , number] = (node.parent ?? stateTree).state.fen.split(" ");
+        if (turn === "w" || forceNumber || node.parent === stateTree) {
+            renderedParts.push(number + (turn === "w" ? "." : "..."));
         }
 
         renderedParts.push(node.state.move!.san);
@@ -123,6 +117,7 @@ function renderStateTree(
         headers = { ...headers, ...board.getHeaders() };
     }
 
+    if (headers.FEN) headers.SetUp = "1";
     return trim(`${renderHeaders(headers)}\n\n${moves} ${result}`);
 }
 
