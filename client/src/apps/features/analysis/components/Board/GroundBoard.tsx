@@ -174,7 +174,7 @@ export default function GroundBoard({
         "--light": theme?.lightSquareColour ?? "#f0d9b5",
         "--dark": theme?.darkSquareColour ?? "#b58863",
         "--notation": isTactixBoard(theme) ? "var(--color-text-muted)" : undefined,
-        "--last": classification ? classificationColours[classification] : "var(--color-accent)"
+        "--last": enableClassifications && classification ? classificationColours[classification] : "var(--color-accent)"
     } as React.CSSProperties;
 
     return <div className={`${styles.wrapper} ${className}`} style={style}>
