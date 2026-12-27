@@ -60,13 +60,11 @@ function AnalysisPanel({
                 !gameAnalysisOpen ? styles.gameSelectionBody
                     : activeTab == AnalysisTab.ANALYSIS ? styles.analysisBody : ""
             }`}>
-                {gameAnalysisOpen
-                    ? (activeTab == AnalysisTab.REPORT
-                        ? <GameReport/>
-                        : <GameAnalysis/>
-                    )
-                    : <GameSelection/>
-                }
+                <GameSelection hidden={gameAnalysisOpen}/>
+                {gameAnalysisOpen && (activeTab == AnalysisTab.REPORT
+                    ? <GameReport/>
+                    : <GameAnalysis/>
+                )}
             </div>
 
             {gameAnalysisOpen

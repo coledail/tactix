@@ -8,6 +8,10 @@
     gap: 8px;
 }
 
+.wrapper[hidden] {
+    display: none;
+}
+
 .actionFooter {
     display: flex;
     flex-shrink: 0;

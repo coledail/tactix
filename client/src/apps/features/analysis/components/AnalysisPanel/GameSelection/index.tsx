@@ -40,7 +40,7 @@ function save(key: LocalStorageKey, value: string) {
     }
 }
 
-function GameSelection() {
+function GameSelection({ hidden }: { hidden: boolean }) {
     const [gameSource, setGameSource] = useState(readSource);
     const [inputs, setInputs] = useState(readInputs);
     const [serviceGame, setServiceGame] = useState<Game | null>(null);
@@ -67,7 +67,8 @@ function GameSelection() {
         setEvaluationController(await evaluateGame(importedGame));
     }
 
-    return <div className={styles.wrapper}>
+    // Preserve the search results, selection and scroll position while analysis is open.
+    return <div className={styles.wrapper} hidden={hidden}>
         <GameSelector
             gameSource={gameSource}
             currentFieldInput={currentInput}
