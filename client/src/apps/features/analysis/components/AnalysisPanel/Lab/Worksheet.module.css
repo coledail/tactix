@@ -1,0 +1,55 @@
+.sheet {
+    display: none;
+}
+
+@media print {
+    body:has(> .sheet) > :not(.sheet) {
+        display: none !important;
+    }
+
+    body:has(> .sheet) {
+        background: white;
+    }
+
+    .sheet {
+        display: block;
+        padding: 4mm;
+        color: black;
+        font: 11pt "Noto Sans", sans-serif;
+        print-color-adjust: exact;
+    }
+
+    .sheet h2 {
+        margin: 0 0 4mm;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6mm;
+    }
+
+    .board {
+        margin: 2mm 0;
+        width: min(76mm, 100%);
+        aspect-ratio: 1;
+        border: 1px solid black;
+        background: conic-gradient(#ccc 25%, white 0 50%, #ccc 0 75%, white 0) 0 0 / 25% 25%;
+    }
+
+    .grid hr {
+        margin: 7mm 0 0;
+        border: none;
+        border-top: 1px solid #999;
+    }
+}
+
+@media screen {
+    .board {
+        width: min(100%, 220px);
+        aspect-ratio: 1;
+        justify-self: center;
+        background: conic-gradient(#aaa 25%, white 0 50%, #aaa 0 75%, white 0) 0 0 / 25% 25%;
+    }
+}
+.board piece { width: 12.5%; height: 12.5%; }

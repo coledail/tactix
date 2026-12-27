@@ -1,29 +1,36 @@
-import React from "react";
+import React, { useState } from "react";
+import Postcard from "../AnalysisPanel/Lab/tools/Postcard";
+import Worksheet from "../AnalysisPanel/Lab/tools/Worksheet";
+import * as lab from "../AnalysisPanel/Lab/Lab.module.css";
 import { createPortal } from "react-dom";
 import Tooltip from "@/components/common/Tooltip";
 import { useTranslation } from "react-i18next";
 
 import renderStateTree from "shared/lib/stateTree/render";
+import { positionLink } from "@/lib/positionLink";
 import Button from "@/components/common/Button";
 import Dialog from "@/components/common/Dialog";
 import TextField from "@/components/common/TextField";
 import useCopy from "@/hooks/useCopy";
 
+import downloadPGN from "@/lib/downloadPGN";
+import download from "@assets/img/interface/download.svg";
 import ShareDialogProps from "./ShareDialogProps";
 import * as styles from "./ShareDialog.module.css";
 
-function ShareField({ label, value, fullGame }: {
+function ShareField({ label, value, fullGame, id = label }: {
+    id?: string;
     label: string;
     value: string;
     fullGame?: boolean;
 }) {
     const { t } = useTranslation("common");
     const clipboard = useCopy(value, t("shareGame.copy"));
-    const tooltipId = "share-copy-" + label;
+    const tooltipId = "share-copy-" + id;
 
     return <section className={styles.section}>
         <div className={styles.sectionHeader}>
-            <label className={styles.fieldLabel} htmlFor={"share-" + label}>{label}</label>
+            <label className={styles.fieldLabel} htmlFor={"share-" + id}>{label}</label>
             <Button
                 className={styles.copyButton}
                 icon={clipboard.icon}
@@ -44,7 +51,7 @@ function ShareField({ label, value, fullGame }: {
         />, document.body)}
 
         <TextField
-            id={"share-" + label}
+            id={"share-" + id}
             wrapperClassName={styles.fieldWrapper}
             className={fullGame ? `${styles.field} ${styles.pgn}` : styles.field}
             value={value}
@@ -58,6 +65,12 @@ function ShareField({ label, value, fullGame }: {
 function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
     const { t } = useTranslation(["common", "analysis"]);
 
+    const [mode, setMode] = useState("links");
+    const [notes, setNotes] = useState(false);
+    const [node, setNode] = useState(currentNode);
+    const pgn = renderStateTree(game.stateTree, game, notes);
+    const props = { root: game.stateTree, node, jump: setNode };
+
     return <Dialog
         className={styles.wrapper}
         onClose={onClose}
@@ -67,9 +80,27 @@ function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
         </h2>
 
         <div className={styles.content}>
-            <ShareField label="FEN" value={currentNode.state.fen} />
+            <div className={lab.lab}>
+                <div className={lab.row}>
+                    {["links", "image", "sheet"].map(key => <button key={key} aria-pressed={mode === key}
+                        onClick={() => setMode(key)}>{key === "links" ? "PGN / FEN" : key === "image"
+                            ? t("analysis:reviewTools.image") : t("analysis:labWorksheet.title")}</button>)}
+                </div>
+                {mode === "image" && <Postcard {...props} node={currentNode}/>}
+                <div hidden={mode !== "sheet"}>
+                    <section className={lab.lab}><Worksheet {...props}/></section>
+                </div>
+            </div>
+            {mode === "links" && <>
+                <ShareField label="FEN" value={currentNode.state.fen} />
 
-            <ShareField label="PGN" value={renderStateTree(game.stateTree, game)} fullGame />
+                <ShareField id="position" label={t("shareGame.position")}
+                    value={positionLink(location.href, currentNode.state.fen)}/>
+                <label><input type="checkbox" checked={notes}
+                    onChange={event => setNotes(event.target.checked)}/> {t("analysis:reviewTools.include")}</label>
+                <ShareField label="PGN" value={pgn} fullGame />
+                <Button icon={download} onClick={() => downloadPGN(pgn)}>{t("shareGame.downloadPGN")}</Button>
+            </>}
         </div>
     </Dialog>;
 }
