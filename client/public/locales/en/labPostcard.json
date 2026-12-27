@@ -1,0 +1,8 @@
+{
+    "title": "Position postcard",
+    "caption": "Add a caption…",
+    "white": "White to move",
+    "black": "Black to move",
+    "save": "Download PNG",
+    "error": "Couldn’t load pieces."
+}
