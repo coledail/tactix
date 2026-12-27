@@ -1,0 +1,10 @@
+{
+    "title": "Comparar posições",
+    "hint": "Navegue pela partida. O diagrama fixado marca casas onde as peças diferem.",
+    "pin": "Fixada",
+    "live": "Atual",
+    "changed": "Casas alteradas",
+    "replace": "Fixar posição atual",
+    "w": "Brancas jogam",
+    "b": "Pretas jogam"
+}

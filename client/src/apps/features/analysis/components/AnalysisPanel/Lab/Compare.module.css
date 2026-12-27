@@ -1,0 +1,24 @@
+.diagram.diagram {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    justify-self: center;
+    width: min(100%, 280px);
+}
+
+.square {
+    position: relative;
+}
+
+.square piece {
+    width: 100%;
+    height: 100%;
+}
+
+.square[data-changed="true"]::after {
+    position: absolute;
+    inset: 1px;
+    content: "";
+    border: 3px solid #247571;
+    box-shadow: inset 0 0 0 1px white;
+    z-index: 3;
+}

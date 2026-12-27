@@ -1,0 +1,10 @@
+{
+    "title": "Comparar posiciones",
+    "hint": "Recorre la partida. El diagrama fijado marca las casillas donde cambian las piezas.",
+    "pin": "Fijada",
+    "live": "Actual",
+    "changed": "Casillas distintas",
+    "replace": "Fijar posición actual",
+    "w": "Juegan blancas",
+    "b": "Juegan negras"
+}
