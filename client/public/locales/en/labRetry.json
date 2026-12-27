@@ -1,0 +1,11 @@
+{
+    "title": "Retry mistakes",
+    "pick": "Choose a move to retry.",
+    "empty": "No graded errors with an alternative yet. Finish game analysis to find drills.",
+    "prompt": "Find Stockfish’s first choice on the board. Guesses here don’t change the game.",
+    "white": "White to move",
+    "black": "Black to move",
+    "yes": "You found it!",
+    "again": "Try another move",
+    "answer": "Engine choice"
+}

@@ -1,0 +1,11 @@
+{
+    "title": "Refazer erros",
+    "pick": "Escolha um lance para refazer.",
+    "empty": "Ainda não há erros com alternativa. Conclua a análise para ver exercícios.",
+    "prompt": "Encontre a primeira escolha do Stockfish no tabuleiro. Tentativas não alteram a partida.",
+    "white": "Brancas jogam",
+    "black": "Pretas jogam",
+    "yes": "Acertou!",
+    "again": "Tente outro lance",
+    "answer": "Escolha do motor"
+}

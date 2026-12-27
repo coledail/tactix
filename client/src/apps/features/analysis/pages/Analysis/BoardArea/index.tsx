@@ -40,6 +40,12 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
     const suggestionArrows = useSuggestionArrows();
 
     const addMove = useCallback((move: Move) => {
+        const practiceMove = useAnalysisBoardStore.getState().practiceMove;
+        if (inLab && practiceMove) {
+            practiceMove(move);
+            return false;
+        }
+
         if (!gameAnalysisOpen) {
             setGameAnalysisOpen(true);
             setActiveTab(AnalysisTab.ANALYSIS);
@@ -53,7 +59,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
 
         return true;
     }, [
-        gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
+        inLab, gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
         currentStateTreeNode, setCurrentStateTreeNode, dispatchCurrentNodeUpdate
     ]);
 
