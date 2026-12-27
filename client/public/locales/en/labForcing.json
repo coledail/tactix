@@ -1,0 +1,7 @@
+{
+    "title": "Forcing moves",
+    "hint": "Checks, captures and promotions by number of legal replies. Select one to preview the replies.",
+    "play": "Play {{move}} on the board",
+    "replies": "Legal replies",
+    "empty": "No checks, captures or promotions here."
+}
