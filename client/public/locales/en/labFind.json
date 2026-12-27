@@ -1,0 +1,10 @@
+{
+    "title": "Find moves",
+    "all": "All",
+    "capture": "Captures",
+    "check": "Checks",
+    "castle": "Castling",
+    "promotion": "Promotions",
+    "results": "Matches",
+    "variation": "Variation"
+}
