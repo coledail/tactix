@@ -1,0 +1,7 @@
+{
+    "title": "Square control",
+    "white": "White",
+    "black": "Black",
+    "both": "Both",
+    "hint": "Select a square to see who covers it. Pinned pieces count. Gray squares have no attackers."
+}

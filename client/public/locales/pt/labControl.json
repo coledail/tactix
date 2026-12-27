@@ -1,0 +1,7 @@
+{
+    "title": "Controle das casas",
+    "white": "Brancas",
+    "black": "Pretas",
+    "both": "Ambos",
+    "hint": "Escolha uma casa para ver quem a controla. Peças cravadas contam. Cinza indica casas sem ataques."
+}

@@ -1,0 +1,7 @@
+{
+    "title": "Control de casillas",
+    "white": "Blancas",
+    "black": "Negras",
+    "both": "Ambos",
+    "hint": "Elige una casilla para ver quién la controla. Se cuentan piezas clavadas. Gris indica que nadie la ataca."
+}
