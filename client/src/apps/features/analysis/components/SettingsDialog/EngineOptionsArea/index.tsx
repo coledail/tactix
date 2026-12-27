@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Tooltip from "@/components/common/Tooltip";
-import { floor, clamp } from "lodash-es";
+import { floor } from "lodash-es";
 
 import EngineVersion from "shared/constants/EngineVersion";
 import EngineArrowType from "@analysis/constants/EngineArrowType";
@@ -111,61 +111,44 @@ function EngineOptionsArea() {
             />
         </div>
 
-        <div className={styles.setting}>
-            <span data-tooltip-id="settings-engine-depth">
-                {t("settings.engine.depth")}
-            </span>
+        {([
+            { key: "depth", min: 10, max: 99 },
+            { key: "lines", min: 1, max: 5 }
+        ] as const).map(({ key, min, max }) => {
+            const id = `settings-engine-${key}`;
+            const value = settings.analysis.engine[key];
 
-            <Tooltip
-                id="settings-engine-depth"
-                content={t("settings.engine.descriptions.depth")}
-                delayShow={500}
-                className={styles.settingDescription}
-            />
-
-            <NumberSetting
-                min={10}
-                max={99}
-                defaultValue={settings.analysis.engine.depth}
-                onChange={value => (
-                    setSettings(draft => {
-                        draft.analysis.engine.depth = floor(
-                            clamp(value, 10, 99)
-                        );
-                        return draft;
-                    })
-                )}
-                style={{ width: "180px" }}
-            />
-        </div>
-
-        <div className={styles.setting}>
-            <span data-tooltip-id="settings-engine-lines">
-                {t("settings.engine.lines")}
-            </span>
-
-            <Tooltip
-                id="settings-engine-lines"
-                content={t("settings.engine.descriptions.lines")}
-                delayShow={500}
-                className={styles.settingDescription}
-            />
-
-            <NumberSetting
-                min={0}
-                max={5}
-                defaultValue={settings.analysis.engine.lines}
-                onChange={value => (
-                    setSettings(draft => {
-                        draft.analysis.engine.lines = floor(
-                            clamp(value, 1, 5)
-                        );
-                        return draft;
-                    })
-                )}
-                style={{ width: "180px" }}
-            />
-        </div>
+            return <div key={key} className={styles.rangeSetting}>
+                <div className={styles.setting}>
+                    <label htmlFor={id} data-tooltip-id={`${id}-info`}>
+                        {t(`settings.engine.${key}`)}
+                    </label>
+                    <Tooltip
+                        id={`${id}-info`}
+                        content={t(`settings.engine.descriptions.${key}`)}
+                        delayShow={500}
+                        className={styles.settingDescription}
+                    />
+                    <output htmlFor={id} className={styles.rangeValue}>{value}</output>
+                </div>
+                <input
+                    id={id}
+                    className={styles.slider}
+                    type="range"
+                    min={min}
+                    max={max}
+                    step={1}
+                    value={value}
+                    onChange={event => {
+                        const nextValue = event.currentTarget.valueAsNumber;
+                        setSettings(draft => {
+                            draft.analysis.engine[key] = nextValue;
+                            return draft;
+                        });
+                    }}
+                />
+            </div>;
+        })}
 
         {settings.analysis.engine.lines < 2
             && <LogMessage theme="warn">
@@ -173,7 +156,7 @@ function EngineOptionsArea() {
             </LogMessage>
         }
 
-        <div className={styles.workerSetting}>
+        <div className={styles.rangeSetting}>
             <div className={styles.setting}>
                 <label htmlFor="settings-engine-workers" data-tooltip-id="settings-engine-workers-info">
                     {t("settings.engine.workers")}
@@ -185,7 +168,7 @@ function EngineOptionsArea() {
                     className={styles.settingDescription}
                 />
                 <div className={styles.subsetting}>
-                    <output htmlFor="settings-engine-workers" className={styles.workerCount}>
+                    <output htmlFor="settings-engine-workers" className={styles.rangeValue}>
                         {automaticWorkers ? t("settings.engine.workersAuto", { count: workerCount }) : workerCount}
                     </output>
                     {!automaticWorkers && <Button onClick={() => setWorkers(null)}>
@@ -195,7 +178,7 @@ function EngineOptionsArea() {
             </div>
             <input
                 id="settings-engine-workers"
-                className={styles.workerSlider}
+                className={styles.slider}
                 type="range"
                 min={1}
                 max={workerLimits.maximum}
