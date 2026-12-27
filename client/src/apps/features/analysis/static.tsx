@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import Analysis from "./pages/Analysis";
+import returnToGameSelection from "@analysis/lib/returnToGameSelection";
 import "@/i18n";
 import "@/index.css";
 import * as styles from "./static.module.css";
@@ -49,7 +50,7 @@ function App() {
         <main className={styles.site}>
             <header className={styles.header}>
                 <div className={styles.brand}>
-                    <strong>tactix</strong>
+                    <button type="button" className={styles.homeButton} onClick={returnToGameSelection}>tactix</button>
                     <span className={styles.attribution}>
                         <Trans t={t} i18nKey="site.from" components={{ studio: <a href="../"/> }}/>
                     </span>

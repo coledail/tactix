@@ -49,6 +49,7 @@ function GameListing({
     const timeControlIcon = game.timeControl && timeControlIcons[game.timeControl];
     const timeControlLabel = t("gameListing.timeControl." + (timeControlIcon ? game.timeControl : "unknown"));
     const showAction = action === "open" || !!game.pgn;
+    const tooltipId = action === "open" ? "archive-actions" : "analysis-controls";
     const date = game.date ? new Date(game.date) : undefined;
     const dateLabel = date
         ? date.toLocaleDateString(i18n.resolvedLanguage, {
@@ -61,13 +62,12 @@ function GameListing({
         data-selected={selected}
         onClick={() => onClick(game)}
     >
-        <div className={styles.timeControl}>
+        <div className={styles.timeControl} data-tooltip-id={tooltipId} data-tooltip-content={timeControlLabel}>
             {timeControlIcon ? <img
                 className={styles.timeControlIcon}
                 src={timeControlIcon}
-                title={timeControlLabel}
                 alt={timeControlLabel}
-            /> : <span className={styles.unknownTimeControl} title={timeControlLabel} aria-label={timeControlLabel}>?</span>}
+            /> : <span className={styles.unknownTimeControl} aria-label={timeControlLabel}>?</span>}
         </div>
 
         <div
@@ -110,7 +110,8 @@ function GameListing({
                     <span
                         className={styles.score}
                         data-result={player.result}
-                        title={resultLabel}
+                        data-tooltip-id={tooltipId}
+                        data-tooltip-content={resultLabel}
                         aria-label={resultLabel}
                     >
                         {score[player.result]}
@@ -120,7 +121,10 @@ function GameListing({
         </div>
 
         <div className={styles.date} id={dateId}>
-            <span title={date?.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "long", year: "numeric" })}>
+            <span
+                data-tooltip-id={date ? tooltipId : undefined}
+                data-tooltip-content={date?.toLocaleDateString(i18n.resolvedLanguage, { day: "numeric", month: "long", year: "numeric" })}
+            >
                 {dateLabel}
             </span>
         </div>
@@ -129,7 +133,7 @@ function GameListing({
             className={styles.actionButton}
             icon={action === "open" ? iconOpen : clipboard.icon}
             tooltipContent={action === "open" ? t("archive.open") : clipboard.label}
-            tooltipId={action === "open" ? "archive-actions" : "analysis-controls"}
+            tooltipId={tooltipId}
             onClick={event => {
                 event.stopPropagation();
                 if (action === "open") onClick(game);

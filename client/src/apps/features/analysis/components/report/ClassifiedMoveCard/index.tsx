@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 
 import { findNodeRecursively } from "shared/types/game/position/StateTreeNode";
 import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";

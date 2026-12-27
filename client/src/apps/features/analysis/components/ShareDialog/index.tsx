@@ -1,6 +1,6 @@
 import React from "react";
 import { createPortal } from "react-dom";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 import { useTranslation } from "react-i18next";
 
 import renderStateTree from "shared/lib/stateTree/render";

@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 
 import { Classification } from "shared/constants/Classification";
 import PieceColour from "shared/constants/PieceColour";

@@ -1,6 +1,6 @@
 import React, { lazy } from "react";
 import { createPortal } from "react-dom";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useSettingsStore from "@/stores/SettingsStore";

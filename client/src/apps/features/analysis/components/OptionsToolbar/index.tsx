@@ -1,9 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useShallow } from "zustand/react/shallow";
-import { cloneDeep } from "lodash-es";
 
-import { defaultAnalyzedGame } from "shared/constants/utils";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useAnalysisProgressStore from "../../stores/AnalysisProgressStore";
 import { useAnalysisGameStore } from "@analysis/stores/AnalysisGameStore";
@@ -19,6 +16,7 @@ import ArchiveDialog from "../ArchiveDialog";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import { deferAnalysisWhileDialogOpen } from "@analysis/lib/analysisResponsiveness";
+import returnToGameSelection from "@analysis/lib/returnToGameSelection";
 
 import * as styles from "./OptionsToolbar.module.css";
 
@@ -38,18 +36,6 @@ function OptionsToolbar() {
     useEffect(() => {
         void i18n.loadNamespaces("settings");
     }, [i18n, i18n.language]);
-
-    const {
-        evaluationController,
-        setAnalysisStatus,
-        setAnalysisError
-    } = useAnalysisProgressStore(
-        useShallow(state => ({
-            evaluationController: state.evaluationController,
-            setAnalysisStatus: state.setAnalysisStatus,
-            setAnalysisError: state.setAnalysisError
-        }))
-    );
 
     const {
         analysisGame,
@@ -93,25 +79,6 @@ function OptionsToolbar() {
     useLayoutEffect(() => {
         if (dialogOpen) return deferAnalysisWhileDialogOpen();
     }, [dialogOpen]);
-
-    function back() {
-        useAnalysisGameStore.getState().setArchiveId(undefined);
-        useAnalysisGameStore.getState().setAnalysisSettings(undefined);
-
-        // Abort any ongoing evaluations or analyses
-        evaluationController?.abort();
-
-        setAnalysisStatus(AnalysisStatus.INACTIVE);
-        setAnalysisError();
-
-        // Reset analysis game & evaluation bar
-        const freshAnalysisGame = cloneDeep(defaultAnalyzedGame);
-
-        setGameAnalysisOpen(false);
-        setAnalysisGame(freshAnalysisGame);
-        setCurrentStateTreeNode(freshAnalysisGame.stateTree);
-        setDisplayedEngineLines([]);
-    }
 
     async function saveToArchive() {
         setSaveResult(undefined);
@@ -160,7 +127,7 @@ function OptionsToolbar() {
                 className={styles.backButton}
                 tooltipId="analysis-controls"
                 tooltipContent={t("back", { ns: "common" })}
-                onClick={back}
+                onClick={returnToGameSelection}
             />}
 
             <Button

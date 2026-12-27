@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 import { uniqueId } from "lodash-es";
 
 import BoardColourPresetProps from "./BoardColourPresetProps";

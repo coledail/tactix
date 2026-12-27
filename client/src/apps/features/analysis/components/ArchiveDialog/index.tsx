@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Tooltip } from "react-tooltip";
+import Tooltip from "@/components/common/Tooltip";
 import { useTranslation } from "react-i18next";
 import { ArchiveRecord, restoreArchiveRecord } from "shared/lib/archive";
 import { getGameAccuracy } from "shared/lib/reporter/accuracy";
