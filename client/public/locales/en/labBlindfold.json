@@ -1,0 +1,11 @@
+{
+    "title": "Blindfold board",
+    "white": "White to move",
+    "black": "Black to move",
+    "hint": "Hide pieces and follow the game from memory. You can still play moves. Leave this tool to restore the board.",
+    "all": "Hide all",
+    "whitePieces": "Hide White",
+    "blackPieces": "Hide Black",
+    "pawns": "Hide pawns",
+    "peek": "Peek for 2s"
+}

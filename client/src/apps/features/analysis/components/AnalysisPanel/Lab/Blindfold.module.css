@@ -1,0 +1,9 @@
+/* Keep the squares interactive. Hide the drag ghost and destination dots too. */
+body[data-blindfold="all"] cg-board piece,
+body[data-blindfold="white"] cg-board :global(piece.white),
+body[data-blindfold="black"] cg-board :global(piece.black),
+body[data-blindfold="pawns"] cg-board :global(piece.pawn),
+body[data-blindfold] :global(piece.ghost),
+body[data-blindfold] cg-board square {
+    opacity: 0 !important;
+}

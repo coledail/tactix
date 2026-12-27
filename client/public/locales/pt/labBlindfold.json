@@ -1,0 +1,11 @@
+{
+    "title": "Tabuleiro às cegas",
+    "white": "Brancas jogam",
+    "black": "Pretas jogam",
+    "hint": "Oculte peças e acompanhe a partida de memória. Você pode jogar. Saia para restaurar o tabuleiro.",
+    "all": "Ocultar tudo",
+    "whitePieces": "Ocultar brancas",
+    "blackPieces": "Ocultar pretas",
+    "pawns": "Ocultar peões",
+    "peek": "Ver por 2 s"
+}
