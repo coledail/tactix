@@ -1,0 +1,12 @@
+{
+    "title": "兵形",
+    "white": "白方",
+    "black": "黑方",
+    "islands": "兵岛",
+    "isolated": "孤兵",
+    "doubled": "叠兵",
+    "passed": "通路兵",
+    "protected": "有兵保护",
+    "open": "开放线",
+    "hint": "叠兵均列出，只有最前方的兵可算作通路兵。"
+}

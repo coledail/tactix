@@ -1,0 +1,12 @@
+{
+    "title": "Estructura de peones",
+    "white": "Blancas",
+    "black": "Negras",
+    "islands": "Islas",
+    "isolated": "Aislados",
+    "doubled": "Doblados",
+    "passed": "Pasados",
+    "protected": "Con apoyo de peón",
+    "open": "Columnas abiertas",
+    "hint": "Se muestran ambos peones doblados. Solo el delantero puede contar como pasado."
+}
