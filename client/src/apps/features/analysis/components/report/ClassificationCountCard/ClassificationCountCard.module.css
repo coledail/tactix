@@ -43,6 +43,8 @@
     font: inherit;
     line-height: 1.25;
     cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
     transition: background-color 120ms ease;
 }
 
@@ -54,4 +56,9 @@
     max-width: min(260px, 80vw);
     text-align: left;
     z-index: 10;
+}
+
+.jump[aria-current="step"] {
+    background-color: color-mix(in srgb, currentColor 20%, transparent);
+    text-decoration: none;
 }

@@ -30,15 +30,10 @@ const reportClassifications = [
     Classification.BLUNDER
 ];
 
-const jumpClassifications = [
-    Classification.BRILLIANT,
-    Classification.CRITICAL,
-    Classification.TRICKY
-];
-
 function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps) {
     const { t } = useTranslation("analysis");
 
+    const current = useAnalysisBoardStore(state => state.currentStateTreeNode);
     const setCurrentStateTreeNode = useAnalysisBoardStore(state => state.setCurrentStateTreeNode);
     const nodeChain = getNodeChain(analysisGame.stateTree);
 
@@ -46,12 +41,19 @@ function ClassificationCountCard({ analysisGame }: ClassificationCountCardProps)
         const moves = nodeChain.filter(node =>
             node.state.moveColour == colour && node.state.classification == classification
         );
-        if (!moves.length || !jumpClassifications.includes(classification)) return moves.length;
+        if (!moves.length) return 0;
+        const index = moves.indexOf(current);
+        const next = moves[(index + 1) % moves.length];
+        const player = reportPlayerName(analysisGame.players, colour) || t("accuraciesCard." + colour);
+        const label = player + " · " + t(classificationNames[classification]) + " · " + moves.length;
 
         return <button
             type="button"
             className={styles.jump}
-            onClick={() => setCurrentStateTreeNode(moves[0])}
+            aria-current={index >= 0 ? "step" : undefined}
+            aria-label={label + " · " + t("stateTreeTraverser.next") + " " + next.state.move?.san}
+            title={t("stateTreeTraverser.next") + " · " + next.state.move?.san}
+            onClick={() => setCurrentStateTreeNode(next)}
         >{moves.length}</button>;
     }
 
