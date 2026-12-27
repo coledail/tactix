@@ -64,6 +64,18 @@
             "invalidGame": "Failed to parse invalid game."
         }
     },
+    "editor": {
+        "title": "Set up board",
+        "cancel": "Cancel",
+        "clear": "Clear",
+        "erase": "Eraser",
+        "start": "Start position",
+        "castle": "Castling",
+        "w": "White to move",
+        "b": "Black to move",
+        "invalid": "Check the kings, pawns and side to move.",
+        "apply": "Use this position"
+    },
     "gameSearchMenu": {
         "title": "Select a game",
         "loading": "Searching for games...",

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -23,6 +23,8 @@ import iconRefresh from "@assets/img/interface/refresh.svg";
 import iconInterfaceSearch from "@assets/img/interface/search.svg";
 import iconInterfaceUpload from "@assets/img/interface/upload.svg";
 
+const FenEditor = lazy(() => import("./FenEditor"));
+
 const sourcePlaceholderKeys: Record<GameSourceType, string> = {
     PGN: "pgn",
     FEN: "fen",
@@ -43,6 +45,7 @@ function GameSelector({
     const setBoardFlipped = useAnalysisBoardStore(state => state.setBoardFlipped);
     const queryClient = useQueryClient();
     const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+    const [editing, setEditing] = useState(false);
     const username = currentFieldInput.trim();
 
     function updateFieldInput(value: string) {
@@ -138,6 +141,16 @@ function GameSelector({
                 }}
             />
         }
+
+        {gameSource.key === "FEN" && <Button onClick={() => setEditing(true)}>
+            {t("editor.title")}
+        </Button>}
+        {editing && <Suspense fallback={null}>
+            <FenEditor initial={currentFieldInput} close={fen => {
+                if (fen) updateFieldInput(fen);
+                setEditing(false);
+            }}/>
+        </Suspense>}
 
         {gameSource.selectorButton == GameSelectorButton.UPLOAD_FILE
             && <div className={styles.uploadToolbar}>

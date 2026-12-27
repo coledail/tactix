@@ -64,6 +64,18 @@
             "invalidGame": "Falha ao analisar jogo inválido."
         }
     },
+    "editor": {
+        "title": "Configurar tabuleiro",
+        "cancel": "Cancelar",
+        "clear": "Limpar",
+        "erase": "Borracha",
+        "start": "Posição inicial",
+        "castle": "Roque",
+        "w": "Brancas jogam",
+        "b": "Pretas jogam",
+        "invalid": "Verifique os reis, peões e a vez de jogar.",
+        "apply": "Usar posição"
+    },
     "gameSearchMenu": {
         "title": "Escolha um jogo",
         "loading": "Procurando jogos...",

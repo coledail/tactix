@@ -64,6 +64,18 @@
             "invalidGame": "解析无效棋局失败。"
         }
     },
+    "editor": {
+        "title": "摆棋",
+        "cancel": "取消",
+        "clear": "清空",
+        "erase": "擦除",
+        "start": "初始局面",
+        "castle": "易位",
+        "w": "白先",
+        "b": "黑先",
+        "invalid": "请检查王、兵和走棋方。",
+        "apply": "使用此局面"
+    },
     "gameSearchMenu": {
         "title": "选择棋局",
         "loading": "搜索棋局……",
