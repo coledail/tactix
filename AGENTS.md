@@ -21,6 +21,7 @@ Tactix runs chess analysis in the browser using React, TypeScript and Stockfish.
 Use Node.js 24 from the repository root. Run `npm ci` for a fresh checkout.
 
 - UI: `npm run dev`, then exercise the changed flow at `/tactix/`.
+- Client TypeScript: if shared output is missing or stale, run `npm run build -w shared` first. Use `npm run check -w client` for a quick type check.
 - Logic: add or adjust a focused regression test for changed behavior. Rebuild shared code before running a single test, for example:
   ```sh
   npm run build -w shared
@@ -29,10 +30,17 @@ Use Node.js 24 from the repository root. Run `npm ci` for a fresh checkout.
 - For broader changes, run `npm test` and `npm run lint`. Check production builds with `npm run build` (first run downloads Stockfish 19).
 - For documentation-only changes, verify links and commands against the repository instead of rebuilding the app.
 
-## Working Copy review workflow
+## GitHub Codespaces review workflow
 
 - Before editing, fetch origin and switch to `dev`. Fast-forward from `origin/dev` and preserve any local work. Resolve divergence with the user if needed.
 - Run the relevant checks above and commit only the requested changes with a descriptive message.
-- Unless the user specifies otherwise, every request that changes files includes a request to push the resulting commits to `origin/dev` for review in Working Copy, even when the user does not mention pushing or name a branch.
+- Unless the user specifies otherwise, every request that changes files includes a request to push the resulting commits to `origin/dev` for [browser review in Codespaces](readme.md#review-dev-in-github-codespaces), even when the user does not mention pushing or name a branch.
 - Never push to or merge into `main` without explicit approval for that specific action. Never force-push on any branch.
 - Verify the remote commit and report its hash, changed files and check results. If syncing or pushing fails, explain what remains local.
+
+## Context efficiency
+
+- Start with the map above or a targeted `rg` search. Read relevant sections and skip generated files, lockfiles and bundled assets unless the task involves them.
+- Check `git diff --stat`, then review the actual changes. Keep successful logs short and show actionable failure details.
+- Use progress updates for discoveries, decisions and blockers. Make the final reply a self-contained handoff for a fresh chat. Include the behavior changed, key paths or symbols, why consequential decisions were made, checks and results, and any remaining risks or next step. Include the verified commit when pushed.
+- Record lasting constraints near the code or in relevant docs. Avoid duplicating them in chat or relying on chat history alone.
