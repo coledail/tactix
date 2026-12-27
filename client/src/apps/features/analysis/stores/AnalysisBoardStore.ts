@@ -3,6 +3,7 @@ import { Dispatch, SetStateAction } from "react";
 import { create } from "zustand";
 
 import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
+import type { Arrow } from "@analysis/components/Board/BoardProps";
 import useAnalysisGameStore from "./AnalysisGameStore";
 
 interface AnalysisBoardStore {
@@ -10,6 +11,7 @@ interface AnalysisBoardStore {
     currentStateTreeNode: StateTreeNode;
     currentStateTreeNodeUpdate: number;
     boardFlipped: boolean;
+    labArrows?: Arrow[];
 
     setCurrentStateTreeNode: Dispatch<SetStateAction<StateTreeNode>>;
     dispatchCurrentNodeUpdate: () => void;

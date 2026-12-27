@@ -1,0 +1,11 @@
+{
+    "title": "Clavadas y enfiladas",
+    "empty": "No se detectaron clavadas ni enfiladas.",
+    "hint": "Elige un patrón para ver el ataque. Revisa las defensas antes de contar ganancias.",
+    "absolute": "Clavada absoluta",
+    "relative": "Clavada relativa",
+    "skewer": "Enfilada",
+    "absoluteTip": "La pieza delantera no puede salir de la línea sin exponer al rey.",
+    "relativeTip": "La pieza delantera protege a otra de más valor.",
+    "skewerTip": "La pieza de mayor valor está delante. Al moverla se puede exponer la siguiente."
+}

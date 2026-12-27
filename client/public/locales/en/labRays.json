@@ -1,0 +1,11 @@
+{
+    "title": "Pins and skewers",
+    "empty": "No pins or skewers detected here.",
+    "hint": "Select a pattern to trace the attack. Check defenses before assuming a gain.",
+    "absolute": "Absolute pin",
+    "relative": "Relative pin",
+    "skewer": "Skewer",
+    "absoluteTip": "The front piece cannot leave this line without exposing its king.",
+    "relativeTip": "The front piece shields a more valuable piece.",
+    "skewerTip": "The more valuable piece is attacked first. Moving it may expose the next piece."
+}
