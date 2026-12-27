@@ -5,6 +5,11 @@ const pages = require("./webpack.config");
 const sharedSource = resolve(__dirname, "../shared/src");
 const publicPath = "/tactix/";
 
+const { CODESPACE_NAME, GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN } = process.env;
+const codespaceHost = CODESPACE_NAME && GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+    ? `${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`
+    : undefined;
+
 module.exports = {
     ...pages,
     mode: "development",
@@ -39,8 +44,9 @@ module.exports = {
     plugins: [pages.plugins[0], new ReactRefreshPlugin({ overlay: false })],
     devServer: {
         host: "127.0.0.1",
-        port: "auto",
-        open: publicPath,
+        port: codespaceHost ? 3000 : "auto",
+        open: codespaceHost ? false : publicPath,
+        allowedHosts: codespaceHost ? [codespaceHost] : "auto",
         hot: true,
         client: { overlay: { errors: true, warnings: false } },
         static: ["engines", "locales", "img/pieces"].map(name => ({

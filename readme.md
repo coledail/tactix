@@ -4,17 +4,14 @@ A free client-side chess analysis tool built with React, TypeScript, and Stockfi
 
 ## Development
 
-Requires Node.js 24.
+Use Node.js 24 and run commands from the repository root.
 
-```sh
-npm ci
-npm run dev
-```
+- `npm run dev` starts the browser preview. See the device instructions below.
+- `npm run check` prepares shared output and checks client types.
+- `npm test` runs regressions. Use `npm run lint` for linting and `npm run build` for production.
 
-```sh
-npm test
-npm run build
-```
+These commands run `npm ci` when the npm install metadata or key tools are missing, or a package manifest or lockfile is newer than the installation. Stop running servers before updating dependencies. For a damaged install, run `npm ci` manually.
+For a single test, run `npm run setup` then `node --experimental-strip-types --test tests/classifier.test.mjs`. Setup also rebuilds missing or outdated shared outputs. Only the preview and production build download missing Stockfish assets.
 
 Publish the contents of `client/dist/tactix/` to the site's `tactix/` directory.
 Build from a clean, publicly accessible commit and publish that exact version
@@ -30,14 +27,18 @@ may be deleted when clearing site data.
 
 1. On GitHub, select `dev` and open **Code → Codespaces**. Create a codespace on `dev` using a 2-core machine, or resume your existing one.
 2. In the browser terminal, run `git status -sb`. Save any local edits before switching branches or pulling. Run `git switch dev`, `git pull --ff-only origin dev` and `git log -1 --oneline`. Compare the commit with the one Codex reported. If the branches diverge, stop and inspect the changes.
-3. Use Node.js 24 (`nvm install 24` if needed). Run `npm ci` on first setup and after dependency changes. Run `npm run build -w shared` before type checking if shared output is missing or stale. From the repository root, start the preview with
+3. Use Node.js 24 (`nvm install 24` if needed). Run `npm run dev`. In **Ports**, forward 3000 if needed, keep it private and open the forwarded URL in Safari. The root redirects to `/tactix/`.
+4. Exercise the changed flow. Report the commit, device, steps, expected result and observed behavior with any bug. Stop the codespace from [Your codespaces](https://github.com/codespaces) when finished. Stopped codespaces still use storage.
 
-   ```sh
-   npm run dev -- --port 3000 --no-open --allowed-hosts "$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"
-   ```
+## Review dev in VS Code on Windows
 
-4. In **Ports**, forward port 3000 if needed, keep it private and open its URL in the browser. The root redirects to `/tactix/`. Exercise the changed flow. In a second terminal, run `npm run check -w client` for client types, `npm test` for regressions or `npm run build` for a production build.
-5. For later reviews, pull the latest `dev` as above. Report the commit, steps, expected result and observed behavior with any bug. When finished, stop the codespace from [Your codespaces](https://github.com/codespaces) to end compute usage. Stopped codespaces still use storage.
+For local development, install Git, Node.js 24 and VS Code. Use **Git: Clone** in the Command Palette with `https://github.com/coledail/tactix.git`. Open the cloned folder and use the integrated terminal. Select **Command Prompt** if PowerShell blocks npm scripts.
+
+Run the same Git checks and sync commands as in step 2 above, then `npm run dev`. The browser opens on a free local port at `/tactix/`. Run checks in a second terminal.
+
+For the same remote workspace as your iPad, install the **GitHub Codespaces** extension and run **Codespaces: Connect to Codespace**. This uses Codespaces compute while running.
+
+Before moving between separate checkouts, commit and push your changes, then pull on the other device. Git does not sync uncommitted edits or the browser game archive. Export and import games if needed.
 
 ## License and attribution
 

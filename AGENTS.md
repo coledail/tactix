@@ -18,13 +18,13 @@ Tactix runs chess analysis in the browser using React, TypeScript and Stockfish.
 
 ## Fast feedback
 
-Use Node.js 24 from the repository root. Run `npm ci` for a fresh checkout.
+Use Node.js 24 from the repository root. Skip setup for docs and read-only reviews. Root dev, check, test, lint and build commands handle dependency setup. Only dev and production builds need Stockfish.
 
 - UI: `npm run dev`, then exercise the changed flow at `/tactix/`.
-- Client TypeScript: if shared output is missing or stale, run `npm run build -w shared` first. Use `npm run check -w client` for a quick type check.
-- Logic: add or adjust a focused regression test for changed behavior. Rebuild shared code before running a single test, for example:
+- Client TypeScript: use `npm run check` for a quick type check.
+- Logic: add or adjust a focused regression test for changed behavior. Prepare dependencies and shared output before a single test, for example:
   ```sh
-  npm run build -w shared
+  npm run setup
   node --experimental-strip-types --test tests/classifier.test.mjs
   ```
 - For broader changes, run `npm test` and `npm run lint`. Check production builds with `npm run build` (first run downloads Stockfish 19).

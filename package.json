@@ -4,10 +4,16 @@
         "./client"
     ],
     "scripts": {
+        "setup": "node scripts/setup.mjs",
+        "check": "npm run setup && npm run check -w client",
+        "predev": "node scripts/setup.mjs --deps-only",
         "dev": "npm run dev -w client --",
+        "prebuild": "node scripts/setup.mjs --deps-only",
         "build": "npm run build -w shared && npm run build -w client",
+        "pretest": "node scripts/setup.mjs --deps-only",
         "test": "npm run build -w shared && node --experimental-strip-types --test tests/*.test.mjs",
         "compare": "node --experimental-strip-types scripts/compare.mjs",
+        "prelint": "node scripts/setup.mjs --deps-only",
         "lint": "eslint ."
     },
     "devDependencies": {
