@@ -1,0 +1,8 @@
+{
+    "title": "Revisión del reloj",
+    "empty": "Abre un PGN con marcas [%clk] para ver el uso del tiempo.",
+    "game": "Orden de jugadas",
+    "low": "Menos tiempo restante",
+    "long": "Mayor reflexión",
+    "hint": "Tiempo restante / tiempo usado estimado en segundos. Una raya indica que falta el reloj o incremento."
+}

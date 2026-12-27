@@ -1,0 +1,8 @@
+{
+    "title": "Clock review",
+    "empty": "Open a PGN with [%clk] timestamps to see time usage.",
+    "game": "Move order",
+    "low": "Least time left",
+    "long": "Longest thinks",
+    "hint": "Time left / estimated time spent, in seconds. A dash means the clock or increment is missing."
+}
