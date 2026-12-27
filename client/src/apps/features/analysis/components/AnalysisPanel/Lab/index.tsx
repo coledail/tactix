@@ -29,7 +29,7 @@ for (const path of locales.keys()) {
     i18next.addResourceBundle(language, file.slice(0, -5), locales(path));
 }
 
-const practice = ["labRetry", "labRecall", "labBlindfold", "labWorksheet"];
+const practice = ["labSpar", "labRetry", "labRecall", "labBlindfold", "labWorksheet"];
 const board = ["labCompare", "labPawns", "labControl", "labForcing", "labDraw", "labTrail", "labLine"];
 
 function jump(target: StateTreeNode) {

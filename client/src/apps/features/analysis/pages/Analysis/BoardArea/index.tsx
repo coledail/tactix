@@ -41,10 +41,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
 
     const addMove = useCallback((move: Move) => {
         const practiceMove = useAnalysisBoardStore.getState().practiceMove;
-        if (inLab && practiceMove) {
-            practiceMove(move);
-            return false;
-        }
+        if (inLab && practiceMove) return practiceMove(move) === true;
 
         if (!gameAnalysisOpen) {
             setGameAnalysisOpen(true);

@@ -6,7 +6,7 @@ import { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import useAnalysisGameStore from "./AnalysisGameStore";
 
 interface AnalysisBoardStore {
-    practiceMove?: (move: Move) => void;
+    practiceMove?: (move: Move) => boolean | void;
     currentStateTreeNode: StateTreeNode;
     currentStateTreeNodeUpdate: number;
     boardFlipped: boolean;
