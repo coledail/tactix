@@ -113,6 +113,8 @@
         "completeNotification": "विश्लेषण पूरा हो गया है"
     },
     "labMenu": {
+        "favorites": "पसंदीदा",
+        "favorite": "पसंदीदा उपकरण",
         "practice": "अभ्यास",
         "board": "बोर्ड देखें",
         "review": "खेल की समीक्षा",
