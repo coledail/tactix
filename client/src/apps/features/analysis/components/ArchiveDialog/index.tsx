@@ -10,6 +10,8 @@ import Button from "@/components/common/Button";
 import GameListing from "@/components/chess/GameListing";
 import useCopy from "@/hooks/useCopy";
 import { deleteArchivedGame, exportArchivedGame, importArchivedGame, listArchivedGames } from "@/lib/gameArchive";
+import downloadPGN from "@/lib/downloadPGN";
+import { archivePgn } from "./archivePgn";
 import { archiveQuery, archiveSearchText } from "./search";
 import * as styles from "./ArchiveDialog.module.css";
 
@@ -78,6 +80,16 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
         return () => clearTimeout(timer);
     }, [armedDeleteId]);
 
+    function downloadMatches() {
+        setArmedDeleteId(undefined);
+        setError("");
+        try {
+            downloadPGN(archivePgn(matches.map(({ record }) => record)));
+        } catch {
+            setError("archive.exportError");
+        }
+    }
+
     async function refresh() {
         setLoading(true);
         try {
@@ -130,6 +142,10 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                         setArmedDeleteId(undefined);
                         setQuery(event.target.value);
                     }}/>}
+                {matches.length > 0 && <Button icon={iconDownload} className={styles.import}
+                    onClick={downloadMatches}>
+                    {t("shareGame.downloadPGN")} ({matches.length})
+                </Button>}
                 <Button icon={iconUpload} iconSize="20px" className={styles.import}
                     onClick={() => {
                         setArmedDeleteId(undefined);

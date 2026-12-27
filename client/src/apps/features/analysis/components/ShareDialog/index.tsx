@@ -9,6 +9,7 @@ import Dialog from "@/components/common/Dialog";
 import TextField from "@/components/common/TextField";
 import useCopy from "@/hooks/useCopy";
 
+import downloadPGN from "@/lib/downloadPGN";
 import download from "@assets/img/interface/download.svg";
 import ShareDialogProps from "./ShareDialogProps";
 import * as styles from "./ShareDialog.module.css";
@@ -61,15 +62,6 @@ function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
 
     const pgn = renderStateTree(game.stateTree, game);
 
-    function downloadPGN() {
-        const url = URL.createObjectURL(new Blob([pgn + "\n"], { type: "application/x-chess-pgn" }));
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "tactix-" + new Date().toISOString().slice(0, 10) + ".pgn";
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
     return <Dialog
         className={styles.wrapper}
         onClose={onClose}
@@ -82,7 +74,7 @@ function ShareDialog({ game, currentNode, onClose }: ShareDialogProps) {
             <ShareField label="FEN" value={currentNode.state.fen} />
 
             <ShareField label="PGN" value={pgn} fullGame />
-            <Button icon={download} onClick={downloadPGN}>{t("shareGame.downloadPGN")}</Button>
+            <Button icon={download} onClick={() => downloadPGN(pgn)}>{t("shareGame.downloadPGN")}</Button>
         </div>
     </Dialog>;
 }

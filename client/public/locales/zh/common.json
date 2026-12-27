@@ -35,6 +35,7 @@
         }
     },
     "archive": {
+        "exportError": "无法导出这些对局。请缩小搜索范围。",
         "search": "棋手、开局或走法…",
         "noMatches": "未找到对局。",
         "title": "存档",
