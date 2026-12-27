@@ -26,6 +26,13 @@
     padding: 12px;
 }
 
+.refreshStatus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+}
+
 .moreGames {
     display: grid;
     justify-items: center;

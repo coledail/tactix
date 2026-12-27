@@ -58,7 +58,10 @@ function GameSearchMenu({
 
     const [ isLongFetch, setIsLongFetch ] = useState(false);
 
-    const { data, status, fetchStatus, error, fetchNextPage, hasNextPage, isFetchNextPageError } = useInfiniteQuery({
+    const {
+        data, status, fetchStatus, error, fetchNextPage, hasNextPage,
+        isRefetching, isFetchingNextPage, isFetchNextPageError
+    } = useInfiniteQuery({
         queryKey: ["games", gameSource.key, username, month, year],
         initialPageParam: null as LichessGameCursor | null,
         queryFn: async ({ pageParam, signal }) => {
@@ -130,6 +133,11 @@ function GameSearchMenu({
             locked={status === "error" && !data}
         />
 
+        {isRefetching && <div className={styles.refreshStatus} role="status">
+            <Loader size="18px" style={{ borderWidth: "3px" }}/>
+            {t("gameSearchMenu.loading")}
+        </div>}
+
         <div
             key={`${year}-${month}`}
             className={styles.list}
@@ -172,7 +180,7 @@ function GameSearchMenu({
             {canLoadMore && <div className={styles.moreGames}>
                 {isFetchNextPageError && !isFetching && <LogMessage>{error?.message}</LogMessage>}
                 <Button onClick={loadMore} disabled={fetchStatus !== "idle"}>
-                    {t(isFetching ? "gameSearchMenu.loading" : "gameSearchMenu.loadMore")}
+                    {t(isFetchingNextPage ? "gameSearchMenu.loading" : "gameSearchMenu.loadMore")}
                 </Button>
             </div>}
         </div>
