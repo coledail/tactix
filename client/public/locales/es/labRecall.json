@@ -1,0 +1,11 @@
+{
+    "title": "Adivina la jugada",
+    "white": "¿Qué jugaron las blancas?",
+    "black": "¿Qué jugaron las negras?",
+    "yes": "¡Correcto!",
+    "miss": "Elegiste {{choice}}. Se jugó {{answer}}.",
+    "next": "Jugar {{answer}}",
+    "reset": "Reiniciar",
+    "end": "No hay más jugadas. Retrocede para practicar.",
+    "hint": "Elige un botón. La respuesta sigue la primera línea, aunque haya una jugada mejor."
+}
