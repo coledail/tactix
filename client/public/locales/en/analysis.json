@@ -98,6 +98,12 @@
         "reportFailed": "Unknown error while generating the game report; try refreshing the page.",
         "completeNotification": "Analysis Complete"
     },
+    "labMenu": {
+        "practice": "Practice",
+        "board": "Explore the board",
+        "review": "Review the game",
+        "all": "All tools"
+    },
     "analysisTabBar": {
         "lab": "Lab",
         "report": "Report",

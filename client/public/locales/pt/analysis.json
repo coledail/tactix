@@ -98,6 +98,12 @@
         "reportFailed": "Erro ao gerar o relatório. Tente recarregar a página.",
         "completeNotification": "Análise completa"
     },
+    "labMenu": {
+        "practice": "Treinar",
+        "board": "Explorar o tabuleiro",
+        "review": "Rever a partida",
+        "all": "Todas as ferramentas"
+    },
     "analysisTabBar": {
         "lab": "Lab",
         "report": "Relatório",

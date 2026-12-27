@@ -7,7 +7,37 @@
     border-radius: 10px;
 }
 
-.lab > select:first-child {
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: 6px;
+}
+
+.menu h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+}
+
+.lab .menu button {
+    min-height: 44px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+}
+
+.toolbar {
+    display: flex;
+    gap: 6px;
+}
+
+.toolbar button {
+    display: grid;
+    place-items: center;
+}
+
+.lab .toolbar select {
     width: 100%;
     font-weight: 700;
     color: var(--color-accent);

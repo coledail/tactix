@@ -98,6 +98,12 @@
         "reportFailed": "Error al generar el informe. Prueba a recargar la página.",
         "completeNotification": "Análisis Completo"
     },
+    "labMenu": {
+        "practice": "Practicar",
+        "board": "Explorar el tablero",
+        "review": "Revisar la partida",
+        "all": "Todas las herramientas"
+    },
     "analysisTabBar": {
         "lab": "Lab",
         "report": "Informe",

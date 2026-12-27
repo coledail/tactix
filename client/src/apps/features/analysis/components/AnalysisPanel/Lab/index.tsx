@@ -21,6 +21,9 @@ const tools = modules.keys().map(path => ({
     Component: (modules(path) as { default: React.ComponentType<ToolProps> }).default
 }));
 
+const practice = ["labRetry", "labRecall", "labBlindfold", "labWorksheet"];
+const board = ["labControl", "labForcing", "labDraw", "labTrail", "labLine"];
+
 function jump(target: StateTreeNode) {
     const board = useAnalysisBoardStore.getState();
     if (board.currentStateTreeNode === target) return;
@@ -32,16 +35,39 @@ export default function Lab() {
     const root = useAnalysisGameStore(state => state.analysisGame.stateTree);
     const node = useAnalysisBoardStore(state => state.currentStateTreeNode);
     const { t } = useTranslation(["analysis", ...tools.map(tool => tool.name)]);
-    const [selected, setSelected] = useState("labReplay");
-    const { Component, name } = tools.find(tool => tool.name === selected) ?? tools[0];
+    const [selected, setSelected] = useState("");
+    const tool = tools.find(item => item.name === selected);
+
+    if (!tool) return <section className={styles.lab}>
+        {["practice", "board", "review"].map(group => {
+            const items = tools.filter(item => {
+                if (practice.includes(item.name)) return group === "practice";
+                if (board.includes(item.name)) return group === "board";
+                return group === "review";
+            });
+            return items.length > 0 && <div key={group} className={styles.menu}>
+                <h3>{t("labMenu." + group)}</h3>
+                {items.map(item => <button key={item.name} onClick={() => setSelected(item.name)}>
+                    {t("title", { ns: item.name })}
+                </button>)}
+            </div>;
+        })}
+    </section>;
 
     return <section className={styles.lab}>
-        <select aria-label={t("analysisTabBar.lab")} value={name}
-            onChange={event => setSelected(event.target.value)}>
-            {tools.map(tool => <option value={tool.name} key={tool.name}>
-                {t("title", { ns: tool.name })}
-            </option>)}
-        </select>
-        <Component root={root} node={node} jump={jump}/>
+        <div className={styles.toolbar}>
+            <button aria-label={t("labMenu.all")} title={t("labMenu.all")} onClick={() => setSelected("")}>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                    <path d="M1 1h7v7H1z M10 1h7v7h-7z M1 10h7v7H1z M10 10h7v7h-7z"/>
+                </svg>
+            </button>
+            <select aria-label={t("analysisTabBar.lab")} value={tool.name}
+                onChange={event => setSelected(event.target.value)}>
+                {tools.map(item => <option value={item.name} key={item.name}>
+                    {t("title", { ns: item.name })}
+                </option>)}
+            </select>
+        </div>
+        <tool.Component root={root} node={node} jump={jump}/>
     </section>;
 }

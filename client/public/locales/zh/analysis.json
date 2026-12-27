@@ -98,6 +98,12 @@
         "reportFailed": "生成报告时出错，请尝试刷新页面。",
         "completeNotification": "复盘分析完成"
     },
+    "labMenu": {
+        "practice": "训练",
+        "board": "探索棋盘",
+        "review": "复盘",
+        "all": "全部工具"
+    },
     "analysisTabBar": {
         "lab": "实验室",
         "report": "报告",
