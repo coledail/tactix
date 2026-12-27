@@ -7,6 +7,7 @@
     "enabled": "चालू",
     "disabled": "बंद",
     "shareGame": {
+        "downloadPGN": "PGN डाउनलोड करें",
         "copy": "कॉपी करें",
         "copied": "कॉपी हो गया",
         "copyPGN": "PGN कॉपी करें",

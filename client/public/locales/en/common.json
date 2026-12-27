@@ -7,6 +7,7 @@
     "enabled": "Enabled",
     "disabled": "Disabled",
     "shareGame": {
+        "downloadPGN": "Download PGN",
         "copy": "Copy",
         "copied": "Copied",
         "copyPGN": "Copy PGN",
