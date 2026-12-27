@@ -1,0 +1,11 @@
+{
+    "title": "Mate em um",
+    "hint": "Escolha uma posição e dê mate no tabuleiro. Qualquer mate vale.",
+    "empty": "Nenhum mate em um nesta linha principal.",
+    "w": "Brancas dão mate",
+    "b": "Pretas dão mate",
+    "show": "Mostrar soluções",
+    "yes": "Xeque-mate!",
+    "again": "Tente novamente",
+    "missed": "Perdido"
+}
