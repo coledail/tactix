@@ -66,6 +66,7 @@
     "gameSearchMenu": {
         "title": "选择棋局",
         "loading": "搜索棋局……",
+        "loadMore": "加载更多棋局",
         "loadingLong": "这将花费一点时间，请等待……",
         "userNotFound": "我们未能找到这个用户名的账户。",
         "noGamesFound": "我们未能找到这个月的任何棋局。",

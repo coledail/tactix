@@ -30,20 +30,31 @@ const variantCodes: Record<string, Variant | undefined> = {
     chess960: Variant.CHESS960
 };
 
+export interface LichessGameCursor {
+    until: number;
+    seenIds: string[];
+}
+
 async function getLichessGames(
     username: string,
     month: number,
-    year: number
-): APIResponse<{ games: Game[] }> {
+    year: number,
+    pageSize: number,
+    cursor?: LichessGameCursor,
+    signal?: AbortSignal
+): APIResponse<{ games: Game[]; nextCursor: LichessGameCursor }> {
     const monthStart = Date.UTC(year, month - 1, 1);
-    const monthEnd = Date.UTC(year, month, 1) - 1;
+    const monthEnd = Date.UTC(year, month, 1);
+    const until = cursor?.until ?? monthEnd;
+    const seenIds = new Set(cursor?.seenIds);
 
     const gamesResponse = await fetch(
         `https://lichess.org/api/games/user/${username}`
         + `?since=${monthStart}`
-        + `&until=${monthEnd}`
+        + `&until=${until}`
+        + `&max=${pageSize + 1 + seenIds.size}`
         + "&pgnInJson=true",
-        { headers: { Accept: "application/x-ndjson" } }
+        { headers: { Accept: "application/x-ndjson" }, signal }
     );
 
     if (!gamesResponse.ok) return { status: gamesResponse.status };
@@ -54,9 +65,26 @@ async function getLichessGames(
     const games = undelimitedGames
         .split("\n")
         .filter(game => game.length > 0)
-        .map(game => JSON.parse(game));
+        .map(game => JSON.parse(game))
+        .filter(game => !seenIds.has(game.id));
 
-    const parsedGames = games.map(game => {
+    const page = games.slice(0, pageSize);
+    let nextCursor: LichessGameCursor | undefined;
+    if (games.length > pageSize) {
+        // Lichess sorts and filters by creation time and treats `until` as exclusive.
+        const lastCreatedAt = page[page.length - 1].createdAt;
+        nextCursor = { until: lastCreatedAt, seenIds: [] };
+        if (games[pageSize].createdAt === lastCreatedAt) {
+            // Include this timestamp again when it straddles two pages.
+            nextCursor.until++;
+            nextCursor.seenIds = [
+                ...(cursor?.until === nextCursor.until ? seenIds : []),
+                ...page.filter(game => game.createdAt === lastCreatedAt).map(game => game.id)
+            ];
+        }
+    }
+
+    const parsedGames = page.map(game => {
         const results = {
             [PieceColour.WHITE]: GameResult.DRAW,
             [PieceColour.BLACK]: GameResult.DRAW
@@ -105,7 +133,8 @@ async function getLichessGames(
 
     return {
         status: StatusCodes.OK,
-        games: parsedGames
+        games: parsedGames,
+        nextCursor
     };
 }
 

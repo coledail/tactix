@@ -66,6 +66,7 @@
     "gameSearchMenu": {
         "title": "Escolha um jogo",
         "loading": "Procurando jogos...",
+        "loadMore": "Carregar mais partidas",
         "loadingLong": "Isto está demorando um pouco, por favor, aguarde...",
         "userNotFound": "Não foi possível encontrar uma conta com esse nome de usuário",
         "noGamesFound": "Não foi possível encontrar jogos para este mês.",

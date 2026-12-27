@@ -26,6 +26,13 @@
     padding: 12px;
 }
 
+.moreGames {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+
 @media (max-width: 900px) {
     .list {
         max-height: 45dvh;

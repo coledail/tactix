@@ -42,11 +42,13 @@ const futureFetchError = "Date cannot be set in the future";
 async function getChessComGames(
     username: string,
     month: number,
-    year: number
+    year: number,
+    signal?: AbortSignal
 ): APIResponse<{ games: Game[] }> {
     const gamesResponse = await fetch(
         `https://api.chess.com/pub/player/${username}`
-        + `/games/${year}/${String(month).padStart(2, "0")}`
+        + `/games/${year}/${String(month).padStart(2, "0")}`,
+        { signal }
     );
 
     if (gamesResponse.status == StatusCodes.NOT_FOUND) {

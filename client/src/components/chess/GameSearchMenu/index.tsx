@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { StatusCodes } from "http-status-codes";
 
 import { Game } from "shared/types/game/Game";
 import APIResponse from "@/types/APIResponse";
 import { GameSourceType } from "@/components/chess/GameSelector/GameSource";
 import getChessComGames from "@/lib/games/chessCom";
-import getLichessGames from "@/lib/games/lichess";
+import getLichessGames, { type LichessGameCursor } from "@/lib/games/lichess";
+import Button from "@/components/common/Button";
 import Loader from "@/components/common/Loader";
 import LogMessage from "@/components/common/LogMessage";
 import MonthSelector from "@/components/settings/MonthSelector";
@@ -19,17 +20,21 @@ import * as styles from "./GameSearchMenu.module.css";
 
 class UserNotFoundError extends Error {}
 
+const pageSize = 50;
+
 async function fetchGames(
     gameSourceKey: GameSourceType,
     username: string,
     month: number,
-    year: number
-): APIResponse<{ games: Game[] }> {
+    year: number,
+    cursor: LichessGameCursor | null,
+    signal: AbortSignal
+): APIResponse<{ games: Game[]; nextCursor: LichessGameCursor }> {
     switch (gameSourceKey) {
         case "CHESS_COM":
-            return await getChessComGames(username, month, year);
+            return await getChessComGames(username, month, year, signal);
         case "LICHESS":
-            return await getLichessGames(username, month, year);
+            return await getLichessGames(username, month, year, pageSize, cursor ?? undefined, signal);
         default:
             return { status: StatusCodes.OK };
     }
@@ -48,14 +53,17 @@ function GameSearchMenu({
     const [ date, setDate ] = useState(() => new Date());
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
+    const isChessCom = gameSource.key === "CHESS_COM";
+    const [ visibleCount, setVisibleCount ] = useState(pageSize);
 
     const [ isLongFetch, setIsLongFetch ] = useState(false);
 
-    const { data: games, status, fetchStatus, error } = useQuery({
-        queryKey: ["games", gameSource.key, username, month, year], 
-        queryFn: async () => {
+    const { data, status, fetchStatus, error, fetchNextPage, hasNextPage, isFetchNextPageError } = useInfiniteQuery({
+        queryKey: ["games", gameSource.key, username, month, year],
+        initialPageParam: null as LichessGameCursor | null,
+        queryFn: async ({ pageParam, signal }) => {
             const response = await fetchGames(
-                gameSource.key, username, month, year
+                gameSource.key, username, month, year, pageParam, signal
             );
 
             switch (response.status) {
@@ -64,19 +72,35 @@ function GameSearchMenu({
                         t("gameSearchMenu.userNotFound")
                     );
                 case StatusCodes.OK:
-                    return response.games || [];
+                    return { games: response.games || [], nextCursor: response.nextCursor };
                 default:
                     throw new Error(
                         t("gameSearchMenu.unknownError")
                     );
             }
         },
+        getNextPageParam: lastPage => lastPage.nextCursor,
         retry: (failureCount, error) => {
             return failureCount < 2 && !(error instanceof UserNotFoundError);
         },
         retryDelay: 2000,
         staleTime: Infinity
     });
+
+    // Chess.com's monthly archive has no pagination parameters.
+    const games = useMemo(() => isChessCom
+        ? data?.pages[0].games.slice(0, visibleCount)
+        : data?.pages.flatMap(page => page.games), [data, isChessCom, visibleCount]);
+    const canLoadMore = isChessCom
+        ? (data?.pages[0].games.length ?? 0) > visibleCount
+        : hasNextPage;
+    const isFetching = fetchStatus === "fetching";
+
+    function loadMore() {
+        if (!canLoadMore || fetchStatus !== "idle") return;
+        if (isChessCom) setVisibleCount(visibleCount + pageSize);
+        else void fetchNextPage({ cancelRefetch: false });
+    }
 
     useEffect(() => {
         setIsLongFetch(false);
@@ -100,13 +124,22 @@ function GameSearchMenu({
                 queryClient.cancelQueries({ queryKey: ["games"] });
 
                 onGameSelect(null);
+                setVisibleCount(pageSize);
                 setDate(next);
             }}
-            locked={status == "error"}
+            locked={status === "error" && !data}
         />
 
-        <div className={styles.list} aria-busy={fetchStatus == "fetching"}>
-            {status == "error" && fetchStatus == "idle"
+        <div
+            key={`${year}-${month}`}
+            className={styles.list}
+            aria-busy={isFetching}
+            onScroll={({ currentTarget }) => {
+                const remaining = currentTarget.scrollHeight - currentTarget.clientHeight - currentTarget.scrollTop;
+                if (remaining <= 1 && !isFetchNextPageError) loadMore();
+            }}
+        >
+            {error && !isFetching && !isFetchNextPageError
                 && <LogMessage>{error.message}</LogMessage>
             }
 
@@ -135,6 +168,13 @@ function GameSearchMenu({
                     : t("gameSearchMenu.noGamesFound")
                 )
             }
+
+            {canLoadMore && <div className={styles.moreGames}>
+                {isFetchNextPageError && !isFetching && <LogMessage>{error?.message}</LogMessage>}
+                <Button onClick={loadMore} disabled={fetchStatus !== "idle"}>
+                    {t(isFetching ? "gameSearchMenu.loading" : "gameSearchMenu.loadMore")}
+                </Button>
+            </div>}
         </div>
     </section>;
 }
