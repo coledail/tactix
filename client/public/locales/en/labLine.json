@@ -1,0 +1,7 @@
+{
+    "title": "Paste a variation",
+    "hint": "Enter one line from the current position in SAN or UCI. Check it before adding it to the game.",
+    "check": "Check moves",
+    "error": "No moves added. Check the notation at",
+    "add": "Add line"
+}

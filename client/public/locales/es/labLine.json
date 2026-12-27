@@ -1,0 +1,7 @@
+{
+    "title": "Pegar variante",
+    "hint": "Escribe una línea en SAN o UCI desde la posición actual. Compruébala antes de añadirla.",
+    "check": "Verificar jugadas",
+    "error": "No se añadió nada. Revisa la notación en",
+    "add": "Añadir línea"
+}
