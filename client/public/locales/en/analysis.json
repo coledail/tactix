@@ -99,6 +99,7 @@
         "completeNotification": "Analysis Complete"
     },
     "analysisTabBar": {
+        "lab": "Lab",
         "report": "Report",
         "analysis": "Analysis"
     },

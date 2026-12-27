@@ -99,6 +99,7 @@
         "completeNotification": "复盘分析完成"
     },
     "analysisTabBar": {
+        "lab": "实验室",
         "report": "报告",
         "analysis": "复盘分析"
     },

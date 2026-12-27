@@ -21,6 +21,7 @@ import GameAnalysis from "./GameAnalysis";
 import AnalysisPanelProps from "./AnalysisPanelProps";
 import * as styles from "./AnalysisPanel.module.css";
 
+const Lab = lazy(() => import("./Lab"));
 const OptionsToolbar = lazy(() => import("@analysis/components/OptionsToolbar"));
 
 function AnalysisPanel({
@@ -38,6 +39,7 @@ function AnalysisPanel({
     );
 
     const { activeTab } = useAnalysisTabStore();
+    const inLab = activeTab === AnalysisTab.LAB;
     
     return <div
         className={`${styles.wrapper} ${className}`}
@@ -51,7 +53,7 @@ function AnalysisPanel({
             <div className={styles.details}>
                 <AnalysisProgress/>
 
-                {(gameAnalysisOpen && settings.engine.enabled)
+                {(gameAnalysisOpen && !inLab && settings.engine.enabled)
                     && <RealtimeEngineArea/>
                 }
             </div>
@@ -63,11 +65,13 @@ function AnalysisPanel({
                 <GameSelection hidden={gameAnalysisOpen}/>
                 {gameAnalysisOpen && (activeTab == AnalysisTab.REPORT
                     ? <GameReport/>
+                    : inLab ? <React.Suspense fallback={null}><Lab/></React.Suspense>
                     : <GameAnalysis/>
                 )}
             </div>
 
             {gameAnalysisOpen
+                && !inLab
                 && currentNode.state.move
                 && !settings.classifications.hide
                 && (

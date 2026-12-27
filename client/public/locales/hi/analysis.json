@@ -99,6 +99,7 @@
         "completeNotification": "विश्लेषण पूरा हो गया है"
     },
     "analysisTabBar": {
+        "lab": "प्रयोग",
         "report": "रिपोर्ट ",
         "analysis": "विश्लेषण"
     },

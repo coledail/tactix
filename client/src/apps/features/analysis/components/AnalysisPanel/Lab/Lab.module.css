@@ -1,0 +1,64 @@
+.lab {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--color-surface-raised);
+    border-radius: 10px;
+}
+
+.lab > select:first-child {
+    width: 100%;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-surface);
+}
+
+.lab :is(button, select, textarea, input) {
+    font: inherit;
+    color: inherit;
+    background: var(--color-control);
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    padding: 7px 10px;
+    min-width: 0;
+    box-sizing: border-box;
+    accent-color: var(--color-accent);
+}
+
+.lab :is(button, select, input[type="range"]) {
+    cursor: pointer;
+}
+
+.lab button:enabled:hover {
+    border-color: var(--color-accent);
+}
+
+.lab button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.lab button[aria-pressed="true"], .lab button.primary {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+}
+
+.lab p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.moves {
+    composes: row;
+    font: 0.9rem var(--font-score);
+}
