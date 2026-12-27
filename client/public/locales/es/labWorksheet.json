@@ -1,0 +1,9 @@
+{
+    "title": "Hoja de práctica",
+    "hint": "Añade hasta cuatro posiciones. El jugador que mueve está abajo. Al salir se borra la hoja.",
+    "white": "Juegan blancas",
+    "black": "Juegan negras",
+    "add": "Añadir posición",
+    "remove": "Quitar posición",
+    "print": "Imprimir o guardar PDF"
+}

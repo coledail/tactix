@@ -1,0 +1,9 @@
+{
+    "title": "Folha de treino",
+    "hint": "Adicione até quatro posições. Quem joga fica embaixo. Sair limpa a folha.",
+    "white": "Brancas jogam",
+    "black": "Pretas jogam",
+    "add": "Adicionar posição",
+    "remove": "Remover posição",
+    "print": "Imprimir ou salvar PDF"
+}
