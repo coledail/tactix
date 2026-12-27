@@ -1,0 +1,11 @@
+{
+    "title": "Mate en una",
+    "hint": "Elige una posición y da mate en el tablero. Vale cualquier mate.",
+    "empty": "No hay mate en una en esta línea principal.",
+    "w": "Blancas dan mate",
+    "b": "Negras dan mate",
+    "show": "Ver soluciones",
+    "yes": "¡Jaque mate!",
+    "again": "Inténtalo otra vez",
+    "missed": "Omitido"
+}

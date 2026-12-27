@@ -1,0 +1,11 @@
+{
+    "title": "Mate in one",
+    "hint": "Choose a position and deliver mate on the board. Any mating move counts.",
+    "empty": "No mate in one on this main line.",
+    "w": "White to mate",
+    "b": "Black to mate",
+    "show": "Show solutions",
+    "yes": "Checkmate!",
+    "again": "Try again",
+    "missed": "Missed"
+}
