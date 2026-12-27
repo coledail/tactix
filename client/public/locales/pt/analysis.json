@@ -111,6 +111,12 @@
         "report": "Relatório",
         "analysis": "Análise"
     },
+    "swings": {
+        "title": "Momentos decisivos",
+        "caption": "Pontuação esperada das brancas. Selecione uma porcentagem para ver a posição antes ou depois do lance.",
+        "before": "Antes de {{move}}",
+        "after": "Depois de {{move}}"
+    },
     "accuraciesCard": {
         "performance": "Rating de desempenho estimado",
         "white": "Brancas",

@@ -111,6 +111,12 @@
         "report": "Informe",
         "analysis": "Análisis"
     },
+    "swings": {
+        "title": "Puntos de inflexión",
+        "caption": "Puntuación esperada de las blancas. Elige un porcentaje para ver la posición antes o después de cada jugada.",
+        "before": "Antes de {{move}}",
+        "after": "Después de {{move}}"
+    },
     "accuraciesCard": {
         "performance": "Elo de rendimiento estimado",
         "white": "Blancas",
