@@ -48,6 +48,8 @@
         }
     },
     "gameSelector": {
+        "opera": "Testar a partida da ópera",
+        "saavedra": "Testar o estudo de Saavedra",
         "sourceLabel": "Carregar jogo de",
         "sourcePlaceholders": {
             "pgn": "Colar PGN...",

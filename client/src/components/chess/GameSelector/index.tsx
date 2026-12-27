@@ -15,6 +15,7 @@ import Button from "@/components/common/Button";
 import FileUploader from "@/components/common/FileUploader";
 import GameSearchMenu from "../GameSearchMenu";
 
+import { opera, saavedra } from "./examples";
 import GameSelectorProps from "./GameSelectorProps";
 import * as styles from "./GameSelector.module.css";
 
@@ -159,6 +160,11 @@ function GameSelector({
                 </FileUploader>
             </div>
         }
+
+        {gameSource.key === "PGN" && !currentFieldInput.trim() && <div className={styles.examples}>
+            <Button onClick={() => updateFieldInput(opera)}>{t("gameSelector.opera")}</Button>
+            <Button onClick={() => updateFieldInput(saavedra)}>{t("gameSelector.saavedra")}</Button>
+        </div>}
 
         {searchMenuOpen && <GameSearchMenu
             username={username}

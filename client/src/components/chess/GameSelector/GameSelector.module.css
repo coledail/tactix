@@ -105,3 +105,16 @@ textarea.selectorField {
         max-width: none;
     }
 }
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.examples button {
+    flex: 1 1 140px;
+    font-size: 0.85rem;
+    background: var(--color-surface-raised);
+    color: var(--color-accent);
+}

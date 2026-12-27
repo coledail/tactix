@@ -48,6 +48,8 @@
         }
     },
     "gameSelector": {
+        "opera": "试试歌剧院对局",
+        "saavedra": "试试萨维德拉残局",
         "sourceLabel": "加载棋局自",
         "sourcePlaceholders": {
             "pgn": "粘贴PGN……",
