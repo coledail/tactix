@@ -1,0 +1,40 @@
+.score {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chart {
+    display: grid;
+    gap: 4px;
+}
+
+.chart button {
+    display: grid;
+    grid-template-columns: 9ch 1fr 4ch;
+    align-items: center;
+    text-align: left;
+    font: 0.85rem var(--font-score);
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.axis {
+    position: relative;
+    height: 14px;
+    background: var(--color-border-strong);
+}
+
+.axis span {
+    position: absolute;
+    height: 100%;
+}
+
+.axis::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    border-left: 1px solid var(--color-cinnamon);
+}
