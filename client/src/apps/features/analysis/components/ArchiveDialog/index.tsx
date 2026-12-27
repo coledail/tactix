@@ -10,6 +10,9 @@ import Button from "@/components/common/Button";
 import GameListing from "@/components/chess/GameListing";
 import useCopy from "@/hooks/useCopy";
 import { deleteArchivedGame, exportArchivedGame, importArchivedGame, listArchivedGames } from "@/lib/gameArchive";
+import downloadPGN from "@/lib/downloadPGN";
+import { exportCollection } from "./archivePgn";
+import { archiveQuery, archiveSearchText } from "./search";
 import * as styles from "./ArchiveDialog.module.css";
 
 import iconDownload from "@assets/img/interface/download.svg";
@@ -34,8 +37,10 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
 }) {
     const { t, i18n } = useTranslation("common");
     const [records, setRecords] = useState<ArchiveRecord[]>([]);
+    const [query, setQuery] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [failed, setFailed] = useState<string[]>([]);
     const [armedDeleteId, setArmedDeleteId] = useState<string>();
     const [deletingId, setDeletingId] = useState<string>();
     const importInput = useRef<HTMLInputElement>(null);
@@ -54,8 +59,7 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
             const accuracy = getGameAccuracy(tree);
             const savedAt = new Date(record.savedAt);
             const metadata = [
-                dates.format(savedAt),
-                times.format(savedAt),
+                ...(record.example ? [t("analysis:reviewTools.example"), record.game.pgn.match(/\[Event "([^"]+)"/)?.[1]] : [dates.format(savedAt), times.format(savedAt)]),
                 t("archive.plies", { count: getNodeChain(tree).length - 1 })
             ];
             if (Number.isFinite(accuracy.white) && Number.isFinite(accuracy.black)) {
@@ -64,15 +68,33 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                     black: percent.format(accuracy.black / 100)
                 }));
             }
-            return { record, metadata: metadata.join(" | ") };
+            return { record, search: archiveSearchText(record.game), metadata: metadata.join(" | ") };
         });
     }, [records, i18n.resolvedLanguage, t]);
+    const search = archiveQuery(query);
+    const matches = summaries.filter(summary => summary.search.includes(search));
 
     useEffect(() => {
         if (!armedDeleteId) return;
         const timer = setTimeout(() => setArmedDeleteId(undefined), 2000);
         return () => clearTimeout(timer);
     }, [armedDeleteId]);
+
+    function downloadMatches() {
+        setArmedDeleteId(undefined);
+        setError("");
+        const { games, failed } = exportCollection(matches.map(({ record }) => record));
+        setFailed(failed);
+        if (!games.length) return;
+        if (failed.length && !window.confirm(t("analysis:reviewTools.partial", {
+            count: games.length, names: failed.join(", ")
+        }))) return;
+        try {
+            downloadPGN(games.join("\n\n"));
+        } catch {
+            setError("analysis:reviewTools.downloadError");
+        }
+    }
 
     async function refresh() {
         setLoading(true);
@@ -120,6 +142,17 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
         <h2>{t("archive.title")}</h2>
         <div className={styles.content}>
             <div className={styles.toolbar}>
+                {!!records.length && <input type="search" className={styles.search}
+                    aria-label={t("archive.search")} placeholder={t("archive.search")} value={query}
+                    onChange={event => {
+                        setArmedDeleteId(undefined);
+                        setFailed([]);
+                        setQuery(event.target.value);
+                    }}/>}
+                {matches.length > 0 && <Button icon={iconDownload} className={styles.import}
+                    onClick={downloadMatches}>
+                    {t("shareGame.downloadPGN")} ({matches.length})
+                </Button>}
                 <Button icon={iconUpload} iconSize="20px" className={styles.import}
                     onClick={() => {
                         setArmedDeleteId(undefined);
@@ -139,9 +172,11 @@ function ArchiveDialog({ onClose, onOpen, onDelete }: {
                 opacity={1}
                 style={{ zIndex: 1100 }}
             />, document.body)}
+            {!!failed.length && <p role="alert">{t("analysis:reviewTools.failed")} {failed.join(", ")}</p>}
             {error && <p role="alert">{t(error)}</p>}
+            {!loading && !!records.length && !matches.length && <p role="status">{t("archive.noMatches")}</p>}
             {loading ? <p>{t("loading")}</p> : !records.length ? <p>{t("archive.empty")}</p> :
-                <div className={styles.list}>{summaries.map(({ record, metadata }) =>
+                <div className={styles.list}>{matches.map(({ record, metadata }) =>
                     <div key={record.id} className={styles.record}>
                         <GameListing action="open" className={styles.game} game={record.game}
                             onClick={() => onOpen(record, restoreArchiveRecord(record))}/>

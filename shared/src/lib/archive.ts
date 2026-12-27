@@ -11,6 +11,7 @@ const archiveSchema = z.object({
     id: z.string().min(1),
     savedAt: z.iso.datetime(),
     game: analyzedGameSchema,
+    example: z.literal(true).optional(),
     review: reviewSchema.optional(),
     analysisSettings: z.record(z.string(), z.unknown()).optional()
 });

@@ -1,12 +1,25 @@
-import { ArchiveRecord, parseArchiveRecord } from "shared/lib/archive";
+import { opera, saavedra } from "@/components/chess/GameSelector/examples";
+import parseStateTree from "shared/lib/stateTree/parse";
+import parsePgn from "./games/pgn";
+import { ArchiveRecord, makeArchiveRecord, parseArchiveRecord } from "shared/lib/archive";
 
 const dbName = "tactix-archive";
 const storeName = "analyses";
 
 async function openDatabase(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open(dbName, 1);
-        request.onupgradeneeded = () => request.result.createObjectStore(storeName, { keyPath: "id" });
+        const request = indexedDB.open(dbName, 2);
+        // Seed once during the schema upgrade. Deleting either example is permanent.
+        request.onupgradeneeded = event => {
+            const store = event.oldVersion === 0
+                ? request.result.createObjectStore(storeName, { keyPath: "id" })
+                : request.transaction!.objectStore(storeName);
+            for (const pgn of [opera, saavedra]) {
+                const game = parsePgn(pgn);
+                const record = makeArchiveRecord({ ...game, stateTree: parseStateTree(game) }, crypto.randomUUID());
+                store.add({ ...record, example: true });
+            }
+        };
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
         request.onblocked = () => reject(new Error("Close other Tactix tabs and retry."));
@@ -30,7 +43,7 @@ async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjec
 
 export async function listArchivedGames(): Promise<ArchiveRecord[]> {
     const records = await transaction("readonly", store => store.getAll());
-    return records.sort((a: ArchiveRecord, b: ArchiveRecord) => b.savedAt.localeCompare(a.savedAt));
+    return records.sort((a: ArchiveRecord, b: ArchiveRecord) => Number(!!a.example) - Number(!!b.example) || b.savedAt.localeCompare(a.savedAt));
 }
 
 export async function saveArchivedGame(record: ArchiveRecord) {
@@ -45,6 +58,7 @@ export async function importArchivedGame(file: File) {
     const record = parseArchiveRecord(JSON.parse(await file.text()));
     // Import as a separate copy; never overwrite a local record silently.
     record.id = crypto.randomUUID();
+    delete record.example;
     await saveArchivedGame(record);
     return record;
 }

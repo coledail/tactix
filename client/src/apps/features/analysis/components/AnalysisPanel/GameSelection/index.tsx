@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { pgnCollection } from "./collection";
+import { linkedPosition } from "@/lib/positionLink";
 import type Game from "shared/types/game/Game";
 import LocalStorageKey from "@/constants/LocalStorageKey";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
@@ -41,13 +44,31 @@ function save(key: LocalStorageKey, value: string) {
 }
 
 function GameSelection({ hidden }: { hidden: boolean }) {
-    const [gameSource, setGameSource] = useState(readSource);
+    const [incoming, setIncoming] = useState(() => linkedPosition(location.hash));
+    const [gameSource, setGameSource] = useState(() => incoming ? GameSource.FEN : readSource());
     const [inputs, setInputs] = useState(readInputs);
     const [serviceGame, setServiceGame] = useState<Game | null>(null);
     const [importError, setImportError] = useState<string>();
-    const currentInput = inputs[gameSource.key] || "";
+    const currentInput = gameSource.key === "FEN" && incoming ? incoming : inputs[gameSource.key] || "";
+
+    useEffect(() => {
+        function openLink() {
+            const position = linkedPosition(location.hash);
+            setIncoming(position);
+            if (!position) return;
+            setGameSource(GameSource.FEN);
+            setImportError(undefined);
+        }
+        window.addEventListener("hashchange", openLink);
+        return () => window.removeEventListener("hashchange", openLink);
+    }, []);
+
+    const { t } = useTranslation("analysis");
+    const [gameIndex, setGameIndex] = useState(0);
+    const games = useMemo(() => gameSource.key === "PGN" ? pgnCollection(currentInput) : [],
+        [currentInput, gameSource]);
     const selectedGame = gameSource.selectorButton === GameSelectorButton.SEARCH_GAMES
-        ? serviceGame : currentInput.trim() ? currentInput : null;
+        ? serviceGame : games[gameIndex]?.pgn ?? (currentInput.trim() ? currentInput : null);
 
     const setEvaluationController = useAnalysisProgressStore(
         state => state.setEvaluationController
@@ -80,6 +101,8 @@ function GameSelection({ hidden }: { hidden: boolean }) {
                 save(LocalStorageKey.LAST_GAME_SELECTOR_SOURCE, source.key);
             }}
             onInputChange={value => {
+                if (gameSource.key === "FEN") setIncoming(undefined);
+                setGameIndex(0);
                 setImportError(undefined);
                 setServiceGame(null);
                 const next = { ...inputs, [gameSource.key]: value };
@@ -94,6 +117,16 @@ function GameSelection({ hidden }: { hidden: boolean }) {
         />
 
         <div className={styles.actionFooter}>
+            {games.length > 1 && <select className={styles.collection}
+                aria-label={t("gameSelector.chooseGameButton")} value={gameIndex}
+                onChange={event => {
+                    setImportError(undefined);
+                    setGameIndex(Number(event.target.value));
+                }}>
+                {games.map((game, index) => <option value={index} key={index}>
+                    {index + 1}/{games.length} | {game.label}
+                </option>)}
+            </select>}
             {importError && <LogMessage>{importError}</LogMessage>}
             <AnalyzeButton disabled={!selectedGame} onClick={onAnalyzeClick}/>
         </div>

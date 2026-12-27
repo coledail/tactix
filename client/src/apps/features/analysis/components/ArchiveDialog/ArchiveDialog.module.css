@@ -25,6 +25,7 @@
 }
 
 .toolbar {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -109,10 +110,6 @@
         padding: 14px;
     }
 
-    .toolbar {
-        flex-wrap: wrap;
-    }
-
     .record {
         grid-template-areas:
             "game game"
@@ -122,4 +119,15 @@
     .meta {
         padding-inline: 4px;
     }
+}
+
+.search {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 9px;
+    font: inherit;
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
 }

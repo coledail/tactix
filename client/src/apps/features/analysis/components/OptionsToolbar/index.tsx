@@ -7,6 +7,7 @@ import { useAnalysisGameStore } from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useRealtimeEngineStore from "@analysis/stores/RealtimeEngineStore";
 import Button from "@/components/common/Button";
+import useEvaluateGame from "@analysis/hooks/useEvaluateGame";
 import SettingsDialog from "../SettingsDialog";
 import ShareDialog from "../ShareDialog";
 import { saveArchivedGame } from "@/lib/gameArchive";
@@ -72,6 +73,22 @@ function OptionsToolbar() {
     }, [saveResult]);
 
     const [ archiveOpen, setArchiveOpen ] = useState(false);
+    const [suggestExamples, setSuggestExamples] = useState(() => {
+        try {
+            return !localStorage.getItem("tactix_examples_seen") && !location.hash;
+        } catch {
+            return false;
+        }
+    });
+    function dismissExamples() {
+        setSuggestExamples(false);
+        try {
+            localStorage.setItem("tactix_examples_seen", "1");
+        } catch { /* The current session can still dismiss the prompt. */ }
+    }
+    useEffect(() => {
+        if (suggestExamples && (gameAnalysisOpen || archiveOpen)) dismissExamples();
+    }, [gameAnalysisOpen, archiveOpen, suggestExamples]);
     const busy = useAnalysisProgressStore(state => state.analysisStatus !== AnalysisStatus.INACTIVE);
     const archiveId = useAnalysisGameStore(state => state.archiveId);
 
@@ -101,7 +118,8 @@ function OptionsToolbar() {
         }
     }
 
-    function openArchived(record: ArchiveRecord, restored: ReturnType<typeof restoreArchiveRecord>) {
+    const evaluateGame = useEvaluateGame();
+    async function openArchived(record: ArchiveRecord, restored: ReturnType<typeof restoreArchiveRecord>) {
         const progress = useAnalysisProgressStore.getState();
         progress.evaluationController?.abort();
         progress.setEvaluationController(undefined);
@@ -117,6 +135,7 @@ function OptionsToolbar() {
         useAnalysisTabStore.getState().setActiveTab(AnalysisTab.REPORT);
         setGameAnalysisOpen(true);
         setArchiveOpen(false);
+        if (record.example) progress.setEvaluationController(await evaluateGame(restored.game));
     }
 
     return <>
@@ -172,6 +191,10 @@ function OptionsToolbar() {
             />}
         </div>
 
+        {suggestExamples && !gameAnalysisOpen && <div className={styles.examples}>
+            <button disabled={busy} onClick={() => setArchiveOpen(true)}>{t("reviewTools.examples")}</button>
+            <button aria-label={t("editor.cancel")} onClick={dismissExamples}>×</button>
+        </div>}
         {saveResult == "failed" && <div role="alert" className={styles.saveError}>
             {t("optionsToolbar.saveError")}
         </div>}

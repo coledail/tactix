@@ -44,3 +44,21 @@
     .optionButton, .backButton { width: 42px; }
     .optionButton img, .backButton img { max-width: 34px; max-height: 34px; }
 }
+
+.examples {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--analysis-row-radius);
+}
+.examples button {
+    background: none;
+    color: var(--color-accent);
+    border: 0;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-align: start;
+    font: inherit;
+    font-size: 0.875rem;
+}

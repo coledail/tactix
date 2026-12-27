@@ -1,11 +1,10 @@
 import { Chess, BLACK } from "chess.js";
 import { trim } from "lodash-es";
-import { parseGame, ParseTree } from "@mliebelt/pgn-parser";
+import type { ParseTree } from "@mliebelt/pgn-parser";
 
 import {
     StateTreeNode,
     getNodeChain,
-    getNodeMoveNumber,
     getNodeSiblings
 } from "@/types/game/position/StateTreeNode";
 import Game from "@/types/game/Game";
@@ -48,7 +47,8 @@ function renderHeaders(headers: Record<string, string>) {
  */
 function renderStateTree(
     stateTree: StateTreeNode,
-    gameContext?: Partial<Game>
+    gameContext?: Partial<Game>,
+    includeNotes = false
 ) {
     function renderNode(
         node: StateTreeNode,
@@ -57,14 +57,9 @@ function renderStateTree(
     ) {
         const renderedParts: string[] = [];
 
-        const moveNumber = getNodeMoveNumber(node);
-        const whiteMove = moveNumber % 1 == 0;
-
-        if (whiteMove || forceNumber) {
-            renderedParts.push(
-                Math.floor(moveNumber)
-                + (whiteMove ? "." : "...")
-            );
+        const [, turn, , , , number] = (node.parent ?? stateTree).state.fen.split(" ");
+        if (turn === "w" || forceNumber || node.parent === stateTree) {
+            renderedParts.push(number + (turn === "w" ? "." : "..."));
         }
 
         renderedParts.push(node.state.move!.san);
@@ -74,6 +69,9 @@ function renderStateTree(
             : undefined;
 
         if (nag) renderedParts.push(nag);
+        if (includeNotes && node.state.note) {
+            renderedParts.push("{" + node.state.note.replace(/[{}\r\n]/g, " ") + "}");
+        }
 
         if (renderVariations) {
             for (const sibling of getNodeSiblings(node)) {
@@ -112,17 +110,21 @@ function renderStateTree(
     };
 
     if (gameContext?.pgn) {
-        const board = new Chess();
-        board.loadPgn(gameContext.pgn);
-
-        if (nodeChain.at(-1)?.state.fen == board.fen()) {
-            const pgnResult = parseGame(gameContext.pgn).tags?.["Result"];
-            if (pgnResult) result = pgnResult;
+        // The archive tree is authoritative. A source PGN accepted by the importer
+        // may contain annotations or notation unsupported by chess.js.
+        try {
+            const board = new Chess();
+            board.loadPgn(gameContext.pgn);
+            const source = board.getHeaders();
+            if (nodeChain.at(-1)?.state.fen === board.fen() && source.Result) result = source.Result;
+            headers = { ...headers, ...source };
+        } catch {
+            // Retain the computed result and metadata for the saved line.
         }
-
-        headers = { ...headers, ...board.getHeaders() };
     }
 
+    headers.Result = result;
+    if (headers.FEN) headers.SetUp = "1";
     return trim(`${renderHeaders(headers)}\n\n${moves} ${result}`);
 }
 
