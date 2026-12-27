@@ -1,0 +1,11 @@
+{
+    "title": "Guess the move",
+    "white": "What did White play?",
+    "black": "What did Black play?",
+    "yes": "Correct!",
+    "miss": "You chose {{choice}}. The game continued with {{answer}}.",
+    "next": "Play {{answer}}",
+    "reset": "Restart",
+    "end": "No next move. Go back to practice.",
+    "hint": "Choose from the buttons. The answer follows the first line, even if a better move exists."
+}

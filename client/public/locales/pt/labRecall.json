@@ -1,0 +1,11 @@
+{
+    "title": "Adivinhe o lance",
+    "white": "O que as brancas jogaram?",
+    "black": "O que as pretas jogaram?",
+    "yes": "Correto!",
+    "miss": "Você escolheu {{choice}}. O lance foi {{answer}}.",
+    "next": "Jogar {{answer}}",
+    "reset": "Reiniciar",
+    "end": "Sem mais lances. Volte para praticar.",
+    "hint": "Use os botões. A resposta segue a primeira linha, mesmo se houver um lance melhor."
+}
