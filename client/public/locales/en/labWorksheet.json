@@ -1,0 +1,9 @@
+{
+    "title": "Practice sheet",
+    "hint": "Add up to four positions. Each diagram faces the player to move. Leaving this tool clears the sheet.",
+    "white": "White to move",
+    "black": "Black to move",
+    "add": "Add position",
+    "remove": "Remove position",
+    "print": "Print or save PDF"
+}
