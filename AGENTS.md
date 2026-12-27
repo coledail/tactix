@@ -8,6 +8,7 @@ Tactix runs chess analysis in the browser using React, TypeScript and Stockfish.
 - Prefer removing a redundant branch or reusing an existing component over adding another layer. Keep one-off logic local.
 - Add dependencies, settings, abstractions or fallback paths only when the current task needs them. Skip unrelated cleanup and preserve other edits.
 - Document non-obvious decisions briefly where they matter. Link to the source instead of copying it. Update this map when a listed entry point moves.
+- Separate related UI values with ` | `, spacing, or separate rows. Avoid middle dots as separators. Use natural punctuation for screen reader labels.
 
 ## Where to start
 

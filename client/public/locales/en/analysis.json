@@ -62,6 +62,18 @@
             "invalidGame": "Failed to parse invalid game."
         }
     },
+    "editor": {
+        "title": "Set up board",
+        "cancel": "Cancel",
+        "clear": "Clear",
+        "erase": "Eraser",
+        "start": "Start position",
+        "castle": "Castling",
+        "w": "White to move",
+        "b": "Black to move",
+        "invalid": "Check the kings, pawns and side to move.",
+        "apply": "Use this position"
+    },
     "gameSearchMenu": {
         "title": "Select a game",
         "loading": "Searching for games...",
@@ -85,6 +97,11 @@
         },
         "addNodePrompt": "Play some moves..."
     },
+    "jump": {
+        "title": "Go to move",
+        "close": "Close",
+        "missing": "No such move on this line."
+    },
     "stateTreeTraverser": {
         "beginning": "Go to beginning",
         "back": "Last move",
@@ -98,7 +115,11 @@
         "reportFailed": "Unknown error while generating the game report; try refreshing the page.",
         "completeNotification": "Analysis Complete"
     },
+    "labMenu": {
+        "all": "All tools"
+    },
     "analysisTabBar": {
+        "lab": "Lab",
         "report": "Report",
         "analysis": "Analysis"
     },
@@ -166,8 +187,183 @@
         "notTricky": "Not tricky",
         "miss": "Miss",
         "show": "Show Tactix labels",
-        "results": "{{scored}} scored · {{fp}} false alarms · {{fn}} missed",
-        "metrics": "Tricky precision {{precision}} · recall {{recall}}",
+        "results": "{{scored}} scored | {{fp}} false alarms | {{fn}} missed",
+        "metrics": "Tricky precision {{precision}} | recall {{recall}}",
         "export": "Export comparison"
+    },
+    "reviewTools": {
+        "example": "Example game",
+        "partial": "Could not export {{names}}. Download the other {{count}}?",
+        "failed": "Could not export",
+        "downloadError": "Unable to start download.",
+        "off": "Off",
+        "expected": "Expected score for White",
+        "spent": "Time spent",
+        "labRetry": "Replay critical decisions from this game.",
+        "labControl": "Inspect attacks, pawn structure and pins.",
+        "labSpar": "Play from this position and save a variation.",
+        "move": "Move",
+        "note": "Move note",
+        "legacy": "Copy old position note",
+        "persist": "Save the game to the archive to keep your notes.",
+        "apply": "Apply",
+        "play": "Play from here",
+        "control": "Control",
+        "influence": "Majority",
+        "attacks": "Selected piece",
+        "loose": "Undefended",
+        "changes": "What changed?",
+        "king": "King zone",
+        "pawns": "Pawns",
+        "rays": "Pins & skewers",
+        "legend": "Blue — White, red — Black, purple — both or tied.",
+        "delta": "Change in attack count since the last move. Blue favors White, red Black, purple equal changes.",
+        "undefended": "Red pieces are attacked, yellow pieces lack support.",
+        "pinned": "Select a square on the board. Pinned pieces count. Control alone cannot tell you whether a capture is safe.",
+        "pawnKey": "Green passers, red isolated or doubled pawns, yellow open files.",
+        "alternate": "Excellent alternative",
+        "unknown": "This move was not analyzed.",
+        "played": "Played",
+        "hint": "Hint",
+        "start": "Start practice",
+        "complete": "Practice complete",
+        "temporary": "Temporary line. Add it before leaving or navigating away to keep it.",
+        "undo": "Undo",
+        "restart": "Restart",
+        "switch": "Switch sides",
+        "from": "From",
+        "image": "Share image",
+        "include": "Include notes in PGN",
+        "solutions": "Engine solutions",
+        "position": "Position",
+        "solution": "Move highlight",
+        "puzzle": "Puzzle",
+        "review": "Game review",
+        "title": "Title",
+        "custom": "Customize",
+        "format": "Format",
+        "portrait": "Portrait",
+        "square": "Square",
+        "landscape": "Landscape",
+        "pieces": "Pieces",
+        "background": "Background",
+        "accent": "Accent",
+        "light": "Light",
+        "dark": "Dark",
+        "coordinates": "Coordinates",
+        "highlight": "Last move",
+        "grade": "Move badge",
+        "players": "Players",
+        "branding": "App name",
+        "evaluation": "Evaluation",
+        "arrow": "Move arrow",
+        "examples": "Try an example game from the archive →",
+        "try": "Find a stronger move. Your attempts leave the game unchanged.",
+        "material": "Material",
+        "attacker": "Attackers",
+        "defender": "Defenders"
+    },
+    "labBlindfold": {
+        "title": "Blindfold board",
+        "all": "Hide all",
+        "whitePieces": "Hide White",
+        "blackPieces": "Hide Black",
+        "pawns": "Hide pawns"
+    },
+    "labControl": {
+        "title": "Square control",
+        "white": "White",
+        "black": "Black"
+    },
+    "labDraw": {
+        "stalemate": "Stalemate",
+        "material": "Insufficient material",
+        "automatic": "Automatic draw",
+        "claim": "Draw can be claimed",
+        "visits": "Visits on this line",
+        "hint": "FIDE repetition and move counts use only the loaded history and FEN clock.",
+        "before": "Declare one of these moves to claim a draw before playing it"
+    },
+    "labFind": {
+        "title": "Find moves",
+        "all": "All",
+        "capture": "Captures",
+        "check": "Checks",
+        "castle": "Castling",
+        "promotion": "Promotions",
+        "results": "Matches",
+        "variation": "Variation"
+    },
+    "labForcing": {
+        "title": "Forcing moves"
+    },
+    "labLine": {
+        "title": "Paste a variation",
+        "hint": "Enter one line from the current position in SAN or UCI. Check it before adding it to the game.",
+        "check": "Check moves",
+        "error": "No moves added. Check the notation at",
+        "add": "Add line"
+    },
+    "labMate": {
+        "title": "Mate in one"
+    },
+    "labPawns": {
+        "title": "Pawn structure",
+        "white": "White",
+        "black": "Black",
+        "islands": "Islands",
+        "isolated": "Isolated",
+        "doubled": "Doubled",
+        "passed": "Passed",
+        "protected": "Pawn support",
+        "open": "Open files",
+        "hint": "Both doubled pawns are listed. Only the front pawn can count as passed."
+    },
+    "labPostcard": {
+        "title": "Position postcard",
+        "caption": "Add a caption…",
+        "white": "White to move",
+        "black": "Black to move",
+        "save": "Download PNG",
+        "error": "Couldn’t load pieces."
+    },
+    "labRays": {
+        "title": "Pins and skewers",
+        "empty": "No pins or skewers detected here.",
+        "hint": "Select a pattern to trace the attack. Check defenses before assuming a gain.",
+        "absolute": "Absolute pin",
+        "relative": "Relative pin",
+        "skewer": "Skewer",
+        "absoluteTip": "The front piece cannot leave this line without exposing its king.",
+        "relativeTip": "The front piece shields a more valuable piece.",
+        "skewerTip": "The more valuable piece is attacked first. Moving it may expose the next piece."
+    },
+    "labRetry": {
+        "title": "Retry mistakes",
+        "empty": "No graded errors with an alternative yet. Finish game analysis to find drills.",
+        "white": "White to move",
+        "black": "Black to move",
+        "yes": "You found it!",
+        "again": "Try another move",
+        "answer": "Engine choice"
+    },
+    "labSpar": {
+        "title": "Play Stockfish",
+        "w": "White to move",
+        "b": "Black to move",
+        "auto": "Reply after each move I play",
+        "play": "Make one engine move",
+        "cancel": "Stop thinking",
+        "wait": "Available after game analysis finishes.",
+        "done": "Game over. Go back to try another line."
+    },
+    "labWorksheet": {
+        "title": "Practice sheet",
+        "hint": "Add up to four positions. Each diagram faces the player to move. Leaving this tool clears the sheet.",
+        "white": "White to move",
+        "black": "Black to move",
+        "add": "Add position",
+        "remove": "Remove position",
+        "print": "Print or save PDF"
     }
 }

@@ -7,6 +7,8 @@
     "enabled": "Activado",
     "disabled": "Desactivado",
     "shareGame": {
+        "position": "Enlace a la posición",
+        "downloadPGN": "Descargar PGN",
         "copy": "Copiar",
         "copied": "Copiado",
         "copyPGN": "Copiar PGN",
@@ -34,6 +36,8 @@
         }
     },
     "archive": {
+        "search": "Jugador, apertura o jugadas…",
+        "noMatches": "No hay partidas que coincidan.",
         "title": "Archivo",
         "import": "Importar análisis",
         "export": "Exportar análisis",

@@ -7,6 +7,8 @@
     "enabled": "Enabled",
     "disabled": "Disabled",
     "shareGame": {
+        "position": "Position link",
+        "downloadPGN": "Download PGN",
         "copy": "Copy",
         "copied": "Copied",
         "copyPGN": "Copy PGN",
@@ -34,6 +36,8 @@
         }
     },
     "archive": {
+        "search": "Player, opening or moves…",
+        "noMatches": "No matching games.",
         "title": "Archive",
         "import": "Import Analysis",
         "export": "Export Analysis",

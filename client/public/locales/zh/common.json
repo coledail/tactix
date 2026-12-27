@@ -7,6 +7,8 @@
     "enabled": "已启用",
     "disabled": "已禁用",
     "shareGame": {
+        "position": "局面链接",
+        "downloadPGN": "下载 PGN",
         "copy": "复制",
         "copied": "已复制",
         "copyPGN": "复制 PGN",
@@ -34,6 +36,8 @@
         }
     },
     "archive": {
+        "search": "棋手、开局或走法…",
+        "noMatches": "未找到对局。",
         "title": "存档",
         "import": "导入分析",
         "export": "导出分析",

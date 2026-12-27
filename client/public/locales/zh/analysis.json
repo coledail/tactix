@@ -62,6 +62,18 @@
             "invalidGame": "解析无效棋局失败。"
         }
     },
+    "editor": {
+        "title": "摆棋",
+        "cancel": "取消",
+        "clear": "清空",
+        "erase": "擦除",
+        "start": "初始局面",
+        "castle": "易位",
+        "w": "白先",
+        "b": "黑先",
+        "invalid": "请检查王、兵和走棋方。",
+        "apply": "使用此局面"
+    },
     "gameSearchMenu": {
         "title": "选择棋局",
         "loading": "搜索棋局……",
@@ -85,6 +97,11 @@
         },
         "addNodePrompt": "走棋……"
     },
+    "jump": {
+        "title": "跳转到回合",
+        "close": "关闭",
+        "missing": "当前线路没有此回合。"
+    },
     "stateTreeTraverser": {
         "beginning": "到开头",
         "back": "上一步",
@@ -98,7 +115,11 @@
         "reportFailed": "生成报告时出错，请尝试刷新页面。",
         "completeNotification": "复盘分析完成"
     },
+    "labMenu": {
+        "all": "全部工具"
+    },
     "analysisTabBar": {
+        "lab": "实验室",
         "report": "报告",
         "analysis": "复盘分析"
     },
@@ -166,8 +187,183 @@
         "notTricky": "未设陷",
         "miss": "不一致",
         "show": "显示 Tactix 分类",
-        "results": "已评估 {{scored}} 步 · 误报 {{fp}} 步 · 漏报 {{fn}} 步",
-        "metrics": "设陷着法精确率 {{precision}} · 召回率 {{recall}}",
+        "results": "已评估 {{scored}} 步 | 误报 {{fp}} 步 | 漏报 {{fn}} 步",
+        "metrics": "设陷着法精确率 {{precision}} | 召回率 {{recall}}",
         "export": "导出比较结果"
+    },
+    "reviewTools": {
+        "example": "示例棋局",
+        "partial": "{{names}} 导出失败。下载其余 {{count}} 局？",
+        "failed": "导出失败",
+        "downloadError": "无法开始下载。",
+        "off": "关闭",
+        "expected": "白方预期得分",
+        "spent": "用时",
+        "labRetry": "重试本局的关键决策。",
+        "labControl": "查看攻击、兵形与牵制。",
+        "labSpar": "从此处对弈并保存变例。",
+        "move": "移动",
+        "note": "着法笔记",
+        "legacy": "复制旧笔记",
+        "persist": "保存棋局以保留笔记。",
+        "apply": "应用",
+        "play": "从此处对弈",
+        "control": "控制",
+        "influence": "优势",
+        "attacks": "所选棋子",
+        "loose": "无保护",
+        "changes": "变化",
+        "king": "王区",
+        "pawns": "兵形",
+        "rays": "牵制与串击",
+        "legend": "蓝色为白，红色为黑，紫色为双方或平手。",
+        "delta": "攻击数变化。蓝色白优，红色黑优，紫色相同。",
+        "undefended": "红色受攻击，黄色无保护。",
+        "pinned": "点选格子。被牵制的棋子也计入，控制不代表吃子安全。",
+        "pawnKey": "绿色通路兵，红色孤兵或叠兵，黄色开放线。",
+        "alternate": "优秀替代着法",
+        "unknown": "此着尚未分析。",
+        "played": "实战",
+        "hint": "提示",
+        "start": "开始练习",
+        "complete": "练习完成",
+        "temporary": "临时变例，离开或跳转前请添加。",
+        "undo": "悔棋",
+        "restart": "重新开始",
+        "switch": "交换双方",
+        "from": "起点",
+        "image": "分享图片",
+        "include": "在 PGN 中包含笔记",
+        "solutions": "引擎解答",
+        "position": "局面",
+        "solution": "精彩着法",
+        "puzzle": "谜题",
+        "review": "复盘",
+        "title": "标题",
+        "custom": "自定义",
+        "format": "格式",
+        "portrait": "竖向",
+        "square": "正方形",
+        "landscape": "横向",
+        "pieces": "棋子",
+        "background": "背景",
+        "accent": "强调色",
+        "light": "浅色",
+        "dark": "深色",
+        "coordinates": "坐标",
+        "highlight": "上一步",
+        "grade": "着法标记",
+        "players": "棋手",
+        "branding": "应用名称",
+        "evaluation": "评估",
+        "arrow": "箭头",
+        "examples": "从存档中试用示例棋局 →",
+        "try": "寻找更好的着法。尝试不会改变原局。",
+        "material": "子力",
+        "attacker": "攻击方",
+        "defender": "防守方"
+    },
+    "labBlindfold": {
+        "title": "盲棋",
+        "all": "全部隐藏",
+        "whitePieces": "隐藏白棋",
+        "blackPieces": "隐藏黑棋",
+        "pawns": "隐藏兵"
+    },
+    "labControl": {
+        "title": "格子控制",
+        "white": "白方",
+        "black": "黑方"
+    },
+    "labDraw": {
+        "stalemate": "逼和",
+        "material": "子力不足",
+        "automatic": "自动和棋",
+        "claim": "可申和",
+        "visits": "本线路出现次数",
+        "hint": "国际棋联规则计数仅使用已载入的历史和 FEN 计数器。",
+        "before": "走棋前可声明以下走法之一并申和"
+    },
+    "labFind": {
+        "title": "搜索走法",
+        "all": "全部",
+        "capture": "吃子",
+        "check": "将军",
+        "castle": "易位",
+        "promotion": "升变",
+        "results": "匹配",
+        "variation": "变例"
+    },
+    "labForcing": {
+        "title": "强制性走法"
+    },
+    "labLine": {
+        "title": "粘贴变例",
+        "hint": "从当前局面输入一条 SAN 或 UCI 线路。检查后再加入对局。",
+        "check": "检查走法",
+        "error": "未添加任何走法。请检查记谱",
+        "add": "添加线路"
+    },
+    "labMate": {
+        "title": "一步杀"
+    },
+    "labPawns": {
+        "title": "兵形",
+        "white": "白方",
+        "black": "黑方",
+        "islands": "兵岛",
+        "isolated": "孤兵",
+        "doubled": "叠兵",
+        "passed": "通路兵",
+        "protected": "有兵保护",
+        "open": "开放线",
+        "hint": "叠兵均列出，只有最前方的兵可算作通路兵。"
+    },
+    "labPostcard": {
+        "title": "局面明信片",
+        "caption": "添加说明…",
+        "white": "白先",
+        "black": "黑先",
+        "save": "下载 PNG",
+        "error": "无法加载棋子。"
+    },
+    "labRays": {
+        "title": "牵制与串击",
+        "empty": "未发现牵制或串击。",
+        "hint": "选择图案查看攻击路线。获利与否取决于防守。",
+        "absolute": "绝对牵制",
+        "relative": "相对牵制",
+        "skewer": "串击",
+        "absoluteTip": "前面的棋子不能离开这条线，否则王会被将军。",
+        "relativeTip": "前面的棋子挡住了对更高价值棋子的攻击。",
+        "skewerTip": "价值较高的棋子先受到攻击，移开后可能暴露后面的棋子。"
+    },
+    "labRetry": {
+        "title": "错题重练",
+        "empty": "尚无可重练的失误。完成对局分析后查看。",
+        "white": "白先",
+        "black": "黑先",
+        "yes": "答对了！",
+        "again": "再试一步",
+        "answer": "引擎首选"
+    },
+    "labSpar": {
+        "title": "与引擎对弈",
+        "w": "白先",
+        "b": "黑先",
+        "auto": "每次我走棋后自动回招",
+        "play": "引擎走一步",
+        "cancel": "停止思考",
+        "wait": "分析结束后可用。",
+        "done": "对局结束。请后退尝试另一条线路。"
+    },
+    "labWorksheet": {
+        "title": "练习纸",
+        "hint": "最多添加四个局面。轮到走棋的一方在下方。退出此工具将清空练习纸。",
+        "white": "白先",
+        "black": "黑先",
+        "add": "添加局面",
+        "remove": "移除局面",
+        "print": "打印或保存 PDF"
     }
 }

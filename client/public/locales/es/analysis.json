@@ -62,6 +62,18 @@
             "invalidGame": "Error al analizar juego inválido."
         }
     },
+    "editor": {
+        "title": "Configurar tablero",
+        "cancel": "Cancelar",
+        "clear": "Vaciar",
+        "erase": "Borrador",
+        "start": "Inicio",
+        "castle": "Enroque",
+        "w": "Juegan blancas",
+        "b": "Juegan negras",
+        "invalid": "Revisa los reyes, peones y turno.",
+        "apply": "Usar posición"
+    },
     "gameSearchMenu": {
         "title": "Selecciona una partida",
         "loading": "Buscando partidas...",
@@ -85,6 +97,11 @@
         },
         "addNodePrompt": "Reproducir algunos movimientos..."
     },
+    "jump": {
+        "title": "Ir a la jugada",
+        "close": "Cerrar",
+        "missing": "Esa jugada no existe en esta línea."
+    },
     "stateTreeTraverser": {
         "beginning": "Ir al inicio",
         "back": "Última jugada",
@@ -98,7 +115,11 @@
         "reportFailed": "Error al generar el informe. Prueba a recargar la página.",
         "completeNotification": "Análisis Completo"
     },
+    "labMenu": {
+        "all": "Todas las herramientas"
+    },
     "analysisTabBar": {
+        "lab": "Lab",
         "report": "Informe",
         "analysis": "Análisis"
     },
@@ -166,8 +187,183 @@
         "notTricky": "Sin trampa",
         "miss": "Discrepancia",
         "show": "Mostrar clasificaciones de Tactix",
-        "results": "Evaluadas: {{scored}} · Falsos positivos: {{fp}} · Omitidas: {{fn}}",
-        "metrics": "Jugadas con trampa: precisión {{precision}} · sensibilidad {{recall}}",
+        "results": "Evaluadas: {{scored}} | Falsos positivos: {{fp}} | Omitidas: {{fn}}",
+        "metrics": "Jugadas con trampa: precisión {{precision}} | sensibilidad {{recall}}",
         "export": "Exportar comparación"
+    },
+    "reviewTools": {
+        "example": "Partida de ejemplo",
+        "partial": "Error al exportar {{names}}. ¿Descargar el resto ({{count}})?",
+        "failed": "No se pudo exportar",
+        "downloadError": "No se pudo iniciar la descarga.",
+        "off": "No",
+        "expected": "Puntuación esperada de blancas",
+        "spent": "Tiempo usado",
+        "labRetry": "Repite decisiones clave de esta partida.",
+        "labControl": "Explora ataques, peones y clavadas.",
+        "labSpar": "Juega desde aquí y guarda una variante.",
+        "move": "Mover",
+        "note": "Nota",
+        "legacy": "Copiar nota anterior",
+        "persist": "Guarda la partida para conservar las notas.",
+        "apply": "Aplicar",
+        "play": "Jugar desde aquí",
+        "control": "Control",
+        "influence": "Mayoría",
+        "attacks": "Pieza elegida",
+        "loose": "Sin defensa",
+        "changes": "¿Qué cambió?",
+        "king": "Zona del rey",
+        "pawns": "Peones",
+        "rays": "Clavadas y enfiladas",
+        "legend": "Azul — blancas, rojo — negras, morado — ambas o empate.",
+        "delta": "Cambio de ataques. Azul favorece blancas, rojo negras, morado igual.",
+        "undefended": "Rojo bajo ataque, amarillo sin apoyo.",
+        "pinned": "Elige una casilla. Las clavadas cuentan. El control no garantiza una captura segura.",
+        "pawnKey": "Verde pasados, rojo aislados o doblados, amarillo columnas abiertas.",
+        "alternate": "Excelente alternativa",
+        "unknown": "Esta jugada no se analizó.",
+        "played": "Jugada",
+        "hint": "Pista",
+        "start": "Practicar",
+        "complete": "Práctica terminada",
+        "temporary": "Variante temporal. Añádela antes de salir o cambiar de jugada.",
+        "undo": "Deshacer",
+        "restart": "Reiniciar",
+        "switch": "Cambiar lado",
+        "from": "Desde",
+        "image": "Compartir imagen",
+        "include": "Incluir notas en PGN",
+        "solutions": "Soluciones del motor",
+        "position": "Posición",
+        "solution": "Jugada destacada",
+        "puzzle": "Problema",
+        "review": "Resumen",
+        "title": "Título",
+        "custom": "Personalizar",
+        "format": "Formato",
+        "portrait": "Vertical",
+        "square": "Cuadrado",
+        "landscape": "Horizontal",
+        "pieces": "Piezas",
+        "background": "Fondo",
+        "accent": "Acento",
+        "light": "Claras",
+        "dark": "Oscuras",
+        "coordinates": "Coordenadas",
+        "highlight": "Última jugada",
+        "grade": "Insignia",
+        "players": "Jugadores",
+        "branding": "Nombre de la app",
+        "evaluation": "Evaluación",
+        "arrow": "Flecha",
+        "examples": "Prueba una partida de ejemplo en el archivo →",
+        "try": "Busca una jugada mejor. Los intentos no cambian la partida.",
+        "material": "Material",
+        "attacker": "Atacantes",
+        "defender": "Defensores"
+    },
+    "labBlindfold": {
+        "title": "Tablero a ciegas",
+        "all": "Ocultar todo",
+        "whitePieces": "Ocultar blancas",
+        "blackPieces": "Ocultar negras",
+        "pawns": "Ocultar peones"
+    },
+    "labControl": {
+        "title": "Control de casillas",
+        "white": "Blancas",
+        "black": "Negras"
+    },
+    "labDraw": {
+        "stalemate": "Ahogado",
+        "material": "Material insuficiente",
+        "automatic": "Tablas automáticas",
+        "claim": "Se pueden reclamar tablas",
+        "visits": "Apariciones en esta línea",
+        "hint": "Los recuentos FIDE usan solo el historial cargado y el contador FEN.",
+        "before": "Declara una de estas jugadas para reclamar tablas antes de mover"
+    },
+    "labFind": {
+        "title": "Buscar jugadas",
+        "all": "Todas",
+        "capture": "Capturas",
+        "check": "Jaques",
+        "castle": "Enroque",
+        "promotion": "Promociones",
+        "results": "Resultados",
+        "variation": "Variante"
+    },
+    "labForcing": {
+        "title": "Jugadas forzantes"
+    },
+    "labLine": {
+        "title": "Pegar variante",
+        "hint": "Escribe una línea en SAN o UCI desde la posición actual. Compruébala antes de añadirla.",
+        "check": "Verificar jugadas",
+        "error": "No se añadió nada. Revisa la notación en",
+        "add": "Añadir línea"
+    },
+    "labMate": {
+        "title": "Mate en una"
+    },
+    "labPawns": {
+        "title": "Estructura de peones",
+        "white": "Blancas",
+        "black": "Negras",
+        "islands": "Islas",
+        "isolated": "Aislados",
+        "doubled": "Doblados",
+        "passed": "Pasados",
+        "protected": "Con apoyo de peón",
+        "open": "Columnas abiertas",
+        "hint": "Se muestran ambos peones doblados. Solo el delantero puede contar como pasado."
+    },
+    "labPostcard": {
+        "title": "Postal de posición",
+        "caption": "Añade un título…",
+        "white": "Juegan blancas",
+        "black": "Juegan negras",
+        "save": "Descargar PNG",
+        "error": "No se pudieron cargar las piezas."
+    },
+    "labRays": {
+        "title": "Clavadas y enfiladas",
+        "empty": "No se detectaron clavadas ni enfiladas.",
+        "hint": "Elige un patrón para ver el ataque. Revisa las defensas antes de contar ganancias.",
+        "absolute": "Clavada absoluta",
+        "relative": "Clavada relativa",
+        "skewer": "Enfilada",
+        "absoluteTip": "La pieza delantera no puede salir de la línea sin exponer al rey.",
+        "relativeTip": "La pieza delantera protege a otra de más valor.",
+        "skewerTip": "La pieza de mayor valor está delante. Al moverla se puede exponer la siguiente."
+    },
+    "labRetry": {
+        "title": "Reintentar errores",
+        "empty": "Aún no hay errores con alternativa. Completa el análisis para encontrar ejercicios.",
+        "white": "Juegan blancas",
+        "black": "Juegan negras",
+        "yes": "¡Lo encontraste!",
+        "again": "Prueba otra jugada",
+        "answer": "Opción del motor"
+    },
+    "labSpar": {
+        "title": "Jugar con Stockfish",
+        "w": "Juegan blancas",
+        "b": "Juegan negras",
+        "auto": "Responder después de cada jugada mía",
+        "play": "Jugar un movimiento del motor",
+        "cancel": "Detener cálculo",
+        "wait": "Disponible al finalizar el análisis.",
+        "done": "Partida terminada. Retrocede para probar otra línea."
+    },
+    "labWorksheet": {
+        "title": "Hoja de práctica",
+        "hint": "Añade hasta cuatro posiciones. El jugador que mueve está abajo. Al salir se borra la hoja.",
+        "white": "Juegan blancas",
+        "black": "Juegan negras",
+        "add": "Añadir posición",
+        "remove": "Quitar posición",
+        "print": "Imprimir o guardar PDF"
     }
 }
