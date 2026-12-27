@@ -1,5 +1,6 @@
 /// <reference types="webpack/module" />
 import React, { useState } from "react";
+import i18next from "i18next";
 import { useTranslation } from "react-i18next";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
@@ -21,6 +22,13 @@ const tools = modules.keys().map(path => ({
     Component: (modules(path) as { default: React.ComponentType<ToolProps> }).default
 }));
 
+// Load the small dictionaries with Lab, avoiding a request per tool and language.
+const locales = import.meta.webpackContext("@assets/locales", { regExp: /^\.\/[^/]+\/lab\w+\.json$/ });
+for (const path of locales.keys()) {
+    const [, language, file] = path.split("/");
+    i18next.addResourceBundle(language, file.slice(0, -5), locales(path));
+}
+
 const practice = ["labRetry", "labRecall", "labBlindfold", "labWorksheet"];
 const board = ["labControl", "labForcing", "labDraw", "labTrail", "labLine"];
 
@@ -34,7 +42,7 @@ function jump(target: StateTreeNode) {
 export default function Lab() {
     const root = useAnalysisGameStore(state => state.analysisGame.stateTree);
     const node = useAnalysisBoardStore(state => state.currentStateTreeNode);
-    const { t } = useTranslation(["analysis", ...tools.map(tool => tool.name)]);
+    const { t } = useTranslation("analysis");
     const [selected, setSelected] = useState("");
     const tool = tools.find(item => item.name === selected);
 
