@@ -99,6 +99,11 @@
         },
         "addNodePrompt": "Play some moves..."
     },
+    "jump": {
+        "title": "Go to move",
+        "close": "Close",
+        "missing": "No such move on this line."
+    },
     "stateTreeTraverser": {
         "beginning": "Go to beginning",
         "back": "Last move",

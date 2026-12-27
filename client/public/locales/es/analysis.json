@@ -99,6 +99,11 @@
         },
         "addNodePrompt": "Reproducir algunos movimientos..."
     },
+    "jump": {
+        "title": "Ir a la jugada",
+        "close": "Cerrar",
+        "missing": "Esa jugada no existe en esta línea."
+    },
     "stateTreeTraverser": {
         "beginning": "Ir al inicio",
         "back": "Última jugada",

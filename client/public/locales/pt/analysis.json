@@ -99,6 +99,11 @@
         },
         "addNodePrompt": "Jogue alguns movimentos..."
     },
+    "jump": {
+        "title": "Ir para o lance",
+        "close": "Fechar",
+        "missing": "Esse lance não existe nesta linha."
+    },
     "stateTreeTraverser": {
         "beginning": "Ir para o início",
         "back": "Último movimento",

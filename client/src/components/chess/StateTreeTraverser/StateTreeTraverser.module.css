@@ -29,3 +29,43 @@
 .moveButton:hover {
     background-color: var(--color-surface-hover);
 }
+
+.number {
+    min-width: 52px;
+    cursor: pointer;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    border: none;
+    font: bold 1rem var(--font-score);
+}
+
+.jump {
+    max-width: min(90vw, 300px);
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-sizing: border-box;
+    font-weight: 600;
+}
+
+.jump::backdrop {
+    background: var(--color-overlay-strong);
+}
+
+.jump input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0;
+    background: var(--color-control);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: inherit;
+    padding: 10px;
+    font: 1rem var(--font-score);
+}
+
+.jump button {
+    margin: 4px;
+}
