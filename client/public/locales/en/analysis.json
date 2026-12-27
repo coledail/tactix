@@ -113,6 +113,8 @@
         "completeNotification": "Analysis Complete"
     },
     "labMenu": {
+        "favorites": "Favorites",
+        "favorite": "Favorite tool",
         "practice": "Practice",
         "board": "Explore the board",
         "review": "Review the game",

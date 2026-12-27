@@ -113,6 +113,8 @@
         "completeNotification": "Análise completa"
     },
     "labMenu": {
+        "favorites": "Favoritos",
+        "favorite": "Ferramenta favorita",
         "practice": "Treinar",
         "board": "Explorar o tabuleiro",
         "review": "Rever a partida",

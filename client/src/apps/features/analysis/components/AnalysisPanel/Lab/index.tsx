@@ -6,6 +6,7 @@ import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import type { StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import playBoardSound from "@/lib/boardSounds";
+import { readFavorites, toggleFavorite } from "./favorites";
 import * as styles from "./Lab.module.css";
 
 export type ToolProps = {
@@ -43,12 +44,14 @@ export default function Lab() {
     const root = useAnalysisGameStore(state => state.analysisGame.stateTree);
     const node = useAnalysisBoardStore(state => state.currentStateTreeNode);
     const { t } = useTranslation("analysis");
+    const [favorites, setFavorites] = useState(readFavorites);
     const [selected, setSelected] = useState("");
     const tool = tools.find(item => item.name === selected);
 
     if (!tool) return <section className={styles.lab}>
-        {["practice", "board", "review"].map(group => {
+        {["favorites", "practice", "board", "review"].map(group => {
             const items = tools.filter(item => {
+                if (favorites.includes(item.name)) return group === "favorites";
                 if (practice.includes(item.name)) return group === "practice";
                 if (board.includes(item.name)) return group === "board";
                 return group === "review";
@@ -75,6 +78,14 @@ export default function Lab() {
                     {t("title", { ns: item.name })}
                 </option>)}
             </select>
+            <button aria-pressed={favorites.includes(tool.name)} aria-label={t("labMenu.favorite")}
+                title={t("labMenu.favorite")} onClick={() => setFavorites(toggleFavorite(favorites, tool.name))}>
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"
+                    stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
+                    fill={favorites.includes(tool.name) ? "currentColor" : "none"}>
+                    <path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/>
+                </svg>
+            </button>
         </div>
         <tool.Component root={root} node={node} jump={jump}/>
     </section>;
