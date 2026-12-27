@@ -64,6 +64,18 @@
             "invalidGame": "Error al analizar juego inválido."
         }
     },
+    "editor": {
+        "title": "Configurar tablero",
+        "cancel": "Cancelar",
+        "clear": "Vaciar",
+        "erase": "Borrador",
+        "start": "Inicio",
+        "castle": "Enroque",
+        "w": "Juegan blancas",
+        "b": "Juegan negras",
+        "invalid": "Revisa los reyes, peones y turno.",
+        "apply": "Usar posición"
+    },
     "gameSearchMenu": {
         "title": "Selecciona una partida",
         "loading": "Buscando partidas...",

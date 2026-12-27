@@ -1,0 +1,77 @@
+.editor {
+    box-sizing: border-box;
+    width: min(440px, 96vw);
+    max-height: 94dvh;
+    padding: 14px;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 12px;
+    overscroll-behavior: contain;
+}
+
+.editor::backdrop {
+    background: var(--color-overlay-strong);
+}
+
+.editor .board, .editor .palette {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    margin: 10px 0;
+}
+
+.editor .palette {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+}
+
+.board button, .palette button {
+    position: relative;
+    aspect-ratio: 1;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.board {
+    background: conic-gradient(#b58863 25%, #f0d9b5 0 50%, #b58863 0 75%, #f0d9b5 0) 0 0 / 25% 25%;
+}
+
+.editor button piece {
+    width: 100%;
+    height: 100%;
+}
+
+.palette button {
+    background: var(--color-border-strong);
+    border-radius: 6px;
+}
+
+.editor button[aria-pressed="true"], .board button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.row strong {
+    margin-right: auto;
+}
+
+.row button {
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.apply {
+    width: 100%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
