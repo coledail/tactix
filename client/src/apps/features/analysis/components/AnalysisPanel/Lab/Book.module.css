@@ -1,0 +1,27 @@
+.result {
+    display: flex;
+    justify-content: space-between;
+    font: 0.9rem var(--font-score);
+    flex-wrap: wrap;
+}
+
+.bar {
+    display: flex;
+    height: 8px;
+    margin-top: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--color-border-strong);
+}
+
+.bar span:first-child {
+    background: var(--color-evaluation-light);
+}
+
+.bar span:nth-child(2) {
+    background: var(--color-cinnamon);
+}
+
+.bar span:nth-child(3) {
+    background: var(--color-evaluation-dark);
+}

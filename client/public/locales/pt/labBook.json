@@ -1,0 +1,6 @@
+{
+    "title": "Explorador do arquivo",
+    "hint": "Primeira visita nas linhas principais salvas. Brancas / empates / pretas / desconhecido. Selecione um lance para jogar.",
+    "empty": "Sem lances arquivados aqui. Salve uma partida ou volte um lance.",
+    "refresh": "Atualizar arquivo"
+}

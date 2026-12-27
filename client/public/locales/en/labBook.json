@@ -1,0 +1,6 @@
+{
+    "title": "Archive explorer",
+    "hint": "First visits on saved main lines. White wins / draws / Black wins / unknown. Select a move to play it.",
+    "empty": "No archived moves here. Save a game or go back a move.",
+    "refresh": "Refresh archive"
+}
