@@ -29,3 +29,18 @@
 .moveButton:hover {
     background-color: var(--color-surface-hover);
 }
+
+.number {
+    width: 56px;
+    box-sizing: border-box;
+    text-align: center;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--analysis-row-radius);
+    font: 600 1rem var(--font-score);
+    font-variant-numeric: tabular-nums;
+}
+button.number { cursor: pointer; }
+.number:hover, input.number { background: var(--color-surface-hover); }
+.number[aria-invalid="true"] { color: var(--color-danger); }

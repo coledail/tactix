@@ -48,6 +48,7 @@ function Move({ node, onMoveClick, onMenu }: MoveActions & { node: StateTreeNode
 
         <span
             className={current ? `${styles.wrapper} ${styles.current}` : styles.wrapper}
+            title={node.state.note}
             data-current-move={current}
             onPointerDown={startHold}
             onPointerMove={({ clientX, clientY }) => {
@@ -73,7 +74,7 @@ function Move({ node, onMoveClick, onMenu }: MoveActions & { node: StateTreeNode
                 onMenu(node, event.clientX, event.clientY);
             }}
         >
-            {node.state.move?.san || "?"}
+            {node.state.move?.san || "?"}{node.state.note && " ✎"}
         </span>
     </div>;
 }

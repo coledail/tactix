@@ -4,6 +4,11 @@ import { useTranslation } from "react-i18next";
 import { findNodeRecursively, getNodeChain, StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import ContextMenu from "@/components/common/ContextMenu";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
+import iconCopy from "@assets/img/interface/copy.svg";
+import iconNote from "@assets/img/interface/save.svg";
+import iconPlay from "@assets/img/interface/next.svg";
+import AnalysisTab from "@analysis/constants/AnalysisTab";
+import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import iconInterfaceDelete from "@assets/img/interface/delete.svg";
 import iconInterfaceUp from "@assets/img/interface/up.svg";
 
@@ -12,7 +17,7 @@ import LineGroup from "./components/LineGroup";
 import StateTreeEditorProps from "./StateTreeEditorProps";
 import * as styles from "./StateTreeEditor.module.css";
 
-function StateTreeEditor({ stateTreeRootNode, onMoveClick }: StateTreeEditorProps) {
+function StateTreeEditor({ stateTreeRootNode, onMoveClick, onAction }: StateTreeEditorProps) {
     const { t } = useTranslation("analysis");
     const [menu, setMenu] = useState<{ node: StateTreeNode; x: number; y: number }>();
     const revision = useAnalysisBoardStore(state => state.currentStateTreeNodeUpdate);
@@ -73,6 +78,21 @@ function StateTreeEditor({ stateTreeRootNode, onMoveClick }: StateTreeEditorProp
         {menu && <ContextMenu
             position={menu}
             options={[
+                {
+                    icon: iconNote, label: t("reviewTools.note"),
+                    onSelect: () => onAction("note", menu.node)
+                },
+                {
+                    icon: iconCopy, label: t("labLine.title"),
+                    onSelect: () => onAction("line", menu.node)
+                },
+                {
+                    icon: iconPlay, label: t("reviewTools.play"),
+                    onSelect: () => {
+                        onMoveClick(menu.node);
+                        useAnalysisTabStore.setState({ activeTab: AnalysisTab.LAB, tool: "labSpar" });
+                    }
+                },
                 {
                     icon: iconInterfaceDelete,
                     label: t("stateTreeEditor.moveContextMenu.delete"),

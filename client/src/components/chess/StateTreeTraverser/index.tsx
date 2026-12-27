@@ -7,6 +7,7 @@ import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import playBoardSound from "@/lib/boardSounds";
 
+import MoveJump from "./MoveJump";
 import StateTreeTraverserProps from "./StateTreeTraverserProps";
 import * as styles from "./StateTreeTraverser.module.css";
 
@@ -21,7 +22,7 @@ const hotkeyConfig: HotkeyOptions = { preventDefault: true };
 function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
     const { t } = useTranslation("analysis");
 
-    const { analysisGame } = useAnalysisGameStore();
+    const { analysisGame, gameAnalysisOpen } = useAnalysisGameStore();
 
     const {
         currentStateTreeNode,
@@ -72,18 +73,20 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
             { icon: iconInterfaceBack, label: t("stateTreeTraverser.back"), onClick: traverseBackwards },
             { icon: iconInterfaceNext, label: t("stateTreeTraverser.next"), onClick: traverseForwards },
             { icon: iconInterfaceEnd, label: t("stateTreeTraverser.end"), onClick: traverseToEnd }
-        ].map(({ icon, label, onClick }) => <button
-            key={icon}
-            type="button"
-            className={styles.moveButton}
-            onClick={onClick}
-            aria-label={label}
-            data-tooltip-id="analysis-controls"
-            data-tooltip-content={label}
-            data-tooltip-place="top"
-        >
-            <img src={icon} width={26} alt="" />
-        </button>)}
+        ].map(({ icon, label, onClick }) => <React.Fragment key={icon}>
+            {gameAnalysisOpen && icon === iconInterfaceNext && <MoveJump/>}
+            <button
+                type="button"
+                className={styles.moveButton}
+                onClick={onClick}
+                aria-label={label}
+                data-tooltip-id="analysis-controls"
+                data-tooltip-content={label}
+                data-tooltip-place="top"
+            >
+                <img src={icon} width={26} alt="" />
+            </button>
+        </React.Fragment>)}
     </div>;
 }
 
