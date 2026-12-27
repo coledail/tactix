@@ -1,0 +1,44 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(100%, 360px);
+    justify-self: center;
+}
+
+.grid button[data-dark] {
+    aspect-ratio: 1;
+    padding: 0;
+    background: #f0d9b5;
+    border: none;
+    border-radius: 0;
+    color: var(--color-black);
+    font: bold 0.9rem var(--font-score);
+}
+
+.grid button[data-dark="1"] {
+    background: #b58863;
+}
+
+.grid button[data-dark]:disabled {
+    opacity: 1;
+    font: 1.6rem sans-serif;
+    color: var(--color-black);
+}
+
+.grid button[data-dark]:disabled:not([data-target="true"]):not([data-current="true"]) {
+    font-size: 0.76rem;
+}
+
+.grid button[data-dark][data-target="true"] {
+    background: var(--color-blue);
+    color: white;
+    font-size: 1.45rem;
+}
+
+.grid button[data-hint="true"], .grid button:enabled:hover {
+    box-shadow: inset 0 0 0 4px var(--color-success);
+}
+
+.grid button:focus-visible {
+    z-index: 1;
+}

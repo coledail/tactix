@@ -1,0 +1,9 @@
+{
+    "title": "Rutas del caballo",
+    "goal": "Llega al objetivo azul en el mínimo de saltos. El contador muestra los saltos usados y el mínimo.",
+    "perfect": "¡Ruta mínima!",
+    "done": "Llegaste. Deshaz un salto para probar una ruta más corta.",
+    "hint": "Pista",
+    "undo": "Deshacer",
+    "new": "Nueva ruta"
+}

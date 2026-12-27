@@ -1,0 +1,9 @@
+{
+    "title": "Knight routes",
+    "goal": "Reach the blue target in the fewest jumps. The counter shows jumps used and the shortest route.",
+    "perfect": "Shortest route!",
+    "done": "You made it. Undo a jump to try a shorter route.",
+    "hint": "Hint",
+    "undo": "Undo",
+    "new": "New route"
+}

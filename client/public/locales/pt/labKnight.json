@@ -1,0 +1,9 @@
+{
+    "title": "Rotas do cavalo",
+    "goal": "Alcance o alvo azul com o mínimo de saltos. O contador mostra os saltos usados e o mínimo.",
+    "perfect": "Rota mais curta!",
+    "done": "Chegou. Desfaça um salto para tentar uma rota menor.",
+    "hint": "Dica",
+    "undo": "Desfazer",
+    "new": "Nova rota"
+}
