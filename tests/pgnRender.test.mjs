@@ -16,3 +16,11 @@ test("PGN export numbers a Black start and its variations from the FEN", () => {
     board.loadPgn(pgn);
     assert.equal(board.fen(), end.state.fen);
 });
+
+test("an edited ending updates both the result header and movetext", () => {
+    const root = structuredClone(defaultRootNode);
+    ["f3", "e5", "g4", "Qh4#"].reduce(addChildMove, root);
+    const pgn = renderStateTree(root, { pgn: '[Result "1-0"]\n\n1. f3 1-0' });
+    assert.match(pgn, /\[Result "0-1"\]/);
+    assert.ok(pgn.endsWith("Qh4# 0-1"));
+});

@@ -117,6 +117,7 @@ function renderStateTree(
         headers = { ...headers, ...board.getHeaders() };
     }
 
+    headers.Result = result;
     if (headers.FEN) headers.SetUp = "1";
     return trim(`${renderHeaders(headers)}\n\n${moves} ${result}`);
 }
