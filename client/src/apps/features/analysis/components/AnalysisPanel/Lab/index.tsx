@@ -30,7 +30,7 @@ for (const path of locales.keys()) {
 }
 
 const practice = ["labRetry", "labRecall", "labBlindfold", "labWorksheet"];
-const board = ["labControl", "labForcing", "labDraw", "labTrail", "labLine"];
+const board = ["labCompare", "labPawns", "labControl", "labForcing", "labDraw", "labTrail", "labLine"];
 
 function jump(target: StateTreeNode) {
     const board = useAnalysisBoardStore.getState();

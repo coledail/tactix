@@ -92,3 +92,19 @@
     composes: row;
     font: 0.9rem var(--font-score);
 }
+
+/* The desktop panel scrolls separately from the board. */
+@media (min-width: 901px) {
+    .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--color-surface-raised);
+        padding: 8px 0;
+        margin-block: -8px;
+    }
+
+    .lab :focus {
+        scroll-margin-top: 64px;
+    }
+}
