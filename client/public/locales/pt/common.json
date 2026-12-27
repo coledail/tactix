@@ -35,6 +35,7 @@
         }
     },
     "archive": {
+        "exportError": "Não foi possível exportar as partidas. Refine a busca.",
         "search": "Jogador, abertura ou lances…",
         "noMatches": "Nenhuma partida encontrada.",
         "title": "Arquivo",

@@ -35,6 +35,7 @@
         }
     },
     "archive": {
+        "exportError": "Could not export these games. Try a narrower search.",
         "search": "Player, opening or moves…",
         "noMatches": "No matching games.",
         "title": "Archive",
