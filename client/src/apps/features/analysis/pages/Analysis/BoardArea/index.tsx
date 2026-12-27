@@ -30,13 +30,22 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
         currentStateTreeNode,
         setCurrentStateTreeNode,
         dispatchCurrentNodeUpdate,
-        boardFlipped
+        boardFlipped,
+        practiceNode, labArrows
     } = useAnalysisBoardStore();
 
-    const evaluation = useEvaluation();
+    const activeTab = useAnalysisTabStore(state => state.activeTab);
+    const inLab = gameAnalysisOpen && activeTab === AnalysisTab.LAB;
+    const score = useEvaluation();
+    const tool = useAnalysisTabStore(state => state.tool);
+    const training = inLab && (tool === "labRetry" || tool === "labSpar");
+    const evaluation = training ? undefined : score;
     const suggestionArrows = useSuggestionArrows();
 
     const addMove = useCallback((move: Move) => {
+        const practiceMove = useAnalysisBoardStore.getState().practiceMove;
+        if (inLab && practiceMove) return practiceMove(move) === true;
+
         if (!gameAnalysisOpen) {
             setGameAnalysisOpen(true);
             setActiveTab(AnalysisTab.ANALYSIS);
@@ -50,7 +59,7 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
 
         return true;
     }, [
-        gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
+        inLab, gameAnalysisOpen, setGameAnalysisOpen, setActiveTab,
         currentStateTreeNode, setCurrentStateTreeNode, dispatchCurrentNodeUpdate
     ]);
 
@@ -70,11 +79,11 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
             darkSquareColour: theme.board.darkSquareColour,
             pieceSet: theme.piece
         }}
-        node={currentStateTreeNode}
+        node={inLab && practiceNode || currentStateTreeNode}
         flipped={boardFlipped}
         evaluation={evaluation}
-        arrows={suggestionArrows}
-        enableClassifications={!settings.classifications.hide}
+        arrows={inLab ? labArrows : suggestionArrows}
+        enableClassifications={!training && !settings.classifications.hide}
         onAddMove={addMove}
     />;
 }

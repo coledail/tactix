@@ -5,6 +5,7 @@ import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import Button from "@/components/common/Button";
 
+import labIcon from "@assets/img/interface/lab.svg";
 import reportIcon from "@assets/img/interface/report.svg";
 import engineIcon from "@assets/img/icons/engine.svg";
 import * as styles from "./TabBar.module.css";
@@ -33,6 +34,14 @@ function TabBar() {
             onClick={() => setActiveTab(AnalysisTab.ANALYSIS)}
         >
             {t("analysisTabBar.analysis")}
+        </Button>
+        <Button
+            className={styles.button}
+            icon={labIcon} iconSize="18px"
+            pressed={activeTab === AnalysisTab.LAB}
+            onClick={() => setActiveTab(AnalysisTab.LAB)}
+        >
+            {t("analysisTabBar.lab")}
         </Button>
     </div>;
 }

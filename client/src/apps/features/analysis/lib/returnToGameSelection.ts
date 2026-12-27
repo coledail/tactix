@@ -1,6 +1,8 @@
 import { cloneDeep } from "lodash-es";
 
 import { defaultAnalyzedGame } from "shared/constants/utils";
+import AnalysisTab from "@analysis/constants/AnalysisTab";
+import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import AnalysisStatus from "@analysis/constants/AnalysisStatus";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
@@ -18,6 +20,7 @@ export default function returnToGameSelection() {
         realtimeClassifyError: undefined
     });
 
+    useAnalysisTabStore.getState().setActiveTab(AnalysisTab.REPORT);
     const analysisGame = cloneDeep(defaultAnalyzedGame);
     useAnalysisGameStore.setState({
         archiveId: undefined,

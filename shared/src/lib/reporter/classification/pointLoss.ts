@@ -13,8 +13,8 @@ import { getExpectedPointsLoss } from "../expectedPoints";
  * using expected point losses or mate losses.
  */
 export function pointLossClassify(
-    previous: ExtractedPreviousNode,
-    current: ExtractedCurrentNode
+    previous: Pick<ExtractedPreviousNode, "evaluation">,
+    current: Pick<ExtractedCurrentNode, "playedMove" | "evaluation" | "subjectiveEvaluation">
 ) {
     const previousSubjectiveValue = previous.evaluation.value * (
         (current.playedMove.color == WHITE ? 1 : -1)

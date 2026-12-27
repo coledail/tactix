@@ -1,4 +1,8 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+import Button from "@/components/common/Button";
+import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
+import AnalysisTab from "@analysis/constants/AnalysisTab";
 
 import { getGameAccuracy } from "shared/lib/reporter/accuracy";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
@@ -10,6 +14,7 @@ import Comparison from "@analysis/components/report/Comparison";
 import EvaluationGraphArea from "./EvaluationGraphArea";
 
 function GameReport() {
+    const { t } = useTranslation("analysis");
     const analysisGame = useAnalysisGameStore(state => state.analysisGame);
 
     useAnalysisBoardStore(state => state.currentStateTreeNodeUpdate);
@@ -26,6 +31,9 @@ function GameReport() {
         />
 
         <ClassificationCountCard analysisGame={analysisGame} />
+        <Button onClick={() => useAnalysisTabStore.setState({ activeTab: AnalysisTab.LAB, tool: "labRetry" })}>
+            {t("labRetry.title")}
+        </Button>
         <Comparison key={analysisGame.stateTree.id}/>
     </>;
 }
