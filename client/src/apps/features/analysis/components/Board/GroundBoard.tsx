@@ -14,6 +14,11 @@ import type { Move, Square } from "chess.js";
 import "@lichess-org/chessground/assets/chessground.base.css";
 import "@lichess-org/chessground/assets/chessground.cburnett.css";
 
+import pawn from "@assets/img/icons/chess-pawn.svg";
+import knight from "@assets/img/icons/chess-knight.svg";
+import bishop from "@assets/img/icons/chess-bishop.svg";
+import rook from "@assets/img/icons/chess-rook.svg";
+import queen from "@assets/img/icons/chess-queen.svg";
 import { defaultRootNode } from "shared/constants/utils";
 import { parseUciMove } from "shared/lib/utils/chess";
 import { classificationColours, classificationImages } from "@analysis/constants/classifications";
@@ -27,6 +32,7 @@ import { groundPosition } from "./groundPosition";
 import * as styles from "./Board.module.css";
 import * as ground from "./Ground.module.css";
 
+const pieceIcons = { p: pawn, n: knight, b: bishop, r: rook, q: queen };
 const roles = { q: "queen", r: "rook", b: "bishop", n: "knight" } as const;
 
 function squarePosition(square: Square, flipped: boolean) {
@@ -184,14 +190,20 @@ export default function GroundBoard({
     const clocks = useMemo(() => new Map(clockHistory(game.stateTree, game.pgn)
         .map(row => [row.node.id, row])), [game.stateTree, game.pgn]);
     const drawInfo = useMemo(() => open ? inspectDraw(node) : undefined, [node, open]);
-    const totals = material(fen);
+    const difference = useMemo(() => material(fen), [fen]);
     function details(side: "white" | "black") {
         if (!open) return;
         const last = node.state.moveColour === side ? node : node.parent;
         const clock = last && clocks.get(last.id);
-        const lead = side === "white" ? totals.balance : -totals.balance;
+        const pieces = difference[side];
+        const lead = side === "white" ? difference.balance : -difference.balance;
+        if (!pieces.length && !clock) return null;
         return <span className={styles.details}>
-            <span title={t("reviewTools.material")}><span aria-hidden="true">♟ </span>{totals[side]}{lead > 0 && " (+" + lead + ")"}</span>
+            {pieces.length > 0 && <span className={styles.material} title={t("reviewTools.material")}>
+                {pieces.map((piece, index) => <img key={index} src={pieceIcons[piece]} alt={piece.toUpperCase()}
+                    className={piece === pieces[index - 1] ? styles.repeat : undefined}/>)}
+                {lead > 0 && <strong>+{lead}</strong>}
+            </span>}
             {clock && <strong title={clock.spent === undefined ? undefined : t("reviewTools.spent") + " " + clock.spent + "s"}>
                 ◷ {Math.floor(clock.time / 60)}:{String(Math.floor(clock.time % 60)).padStart(2, "0")}
             </strong>}

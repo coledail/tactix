@@ -31,8 +31,8 @@
 .profile > div { min-width: 0; overflow: hidden; white-space: nowrap; }
 .details {
     margin-left: auto;
-    flex: none;
     display: flex;
+    align-items: center;
     gap: 10px;
     white-space: nowrap;
     font: 0.85rem var(--font-score);
@@ -40,3 +40,19 @@
 }
 .details strong { color: var(--color-text); }
 .draw { max-width: 40%; font-size: 0.75rem; overflow: auto; max-height: 100%; color: var(--color-accent); }
+
+.material {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.material img { width: 19px; height: 19px; }
+.material .repeat { margin-left: -9px; }
+.material strong { margin-left: 4px; }
+
+@media (max-width: 480px) {
+    .material img { width: 16px; height: 16px; }
+    .material .repeat { margin-left: -8px; }
+    .details { gap: 5px; }
+}
