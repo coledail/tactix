@@ -6,7 +6,7 @@ export interface LineGroupProps {
     nodes: StateTreeNode[];
 }
 
-export default function groupMoves(root: StateTreeNode) {
+export default function groupMoves(root: StateTreeNode, editingNote?: string) {
     const groups: LineGroupProps[] = [];
 
     function visit(node: StateTreeNode, indentCount: number, moveNumber: number, group?: LineGroupProps) {
@@ -14,7 +14,9 @@ export default function groupMoves(root: StateTreeNode) {
         if (!first) return;
 
         // A reply with its own alternatives needs a new line if the parent also branches.
-        const splitReply = variations.length && node.parent && node.parent.children.length > 1;
+        // A note belongs immediately below its move, before the opponent's reply.
+        const splitReply = node.state.note || node.id === editingNote
+            || (variations.length && node.parent && node.parent.children.length > 1);
         if (group && first.state.moveColour === "black" && !splitReply) {
             group.nodes.push(first);
         } else {

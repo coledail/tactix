@@ -26,7 +26,7 @@
 }
 
 .actions { display: flex; gap: 4px; }
-.actions button, .note {
+.actions button {
     flex: 1;
     font: inherit;
     font-size: 0.85rem;
@@ -37,7 +37,5 @@
     padding: 7px;
     cursor: pointer;
 }
-.actions button:disabled { opacity: .45; cursor: default; }
 .actions button[aria-pressed=true] { color: var(--color-accent); }
 section.editor { min-height: 0; overflow: auto; flex-shrink: 1; }
-button.note { flex: none; text-align: left; max-height: 5rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }

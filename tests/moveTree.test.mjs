@@ -32,3 +32,18 @@ test("branching replies keep their own line and indentation when alternatives ch
     e4.children.reverse();
     assert.deepEqual(rows(root), [[0, 1, "e4", "c5"], [1, 1, "e5"], [1, 2, "Nf3"]]);
 });
+
+test("editing and saving a white move note put Black's reply after the note without splitting other rows", () => {
+    const root = structuredClone(defaultRootNode);
+    const e4 = addChildMove(root, "e4");
+    const e5 = addChildMove(e4, "e5");
+    const nf3 = addChildMove(e5, "Nf3");
+    const nc6 = addChildMove(nf3, "Nc6");
+    const draft = groupMoves(root, e4.id);
+    assert.deepEqual(draft.map(group => group.nodes), [[e4], [e5], [nf3, nc6]]);
+    e4.state.note = "Centre";
+    e5.state.note = "Reply";
+    assert.deepEqual(rows(root), [[0, 1, "e4"], [0, 1, "e5"], [0, 2, "Nf3", "Nc6"]]);
+    delete e4.state.note;
+    assert.deepEqual(rows(root), [[0, 1, "e4", "e5"], [0, 2, "Nf3", "Nc6"]]);
+});

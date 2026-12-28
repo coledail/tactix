@@ -5,22 +5,29 @@ import { findNodeRecursively, getNodeChain, StateTreeNode } from "shared/types/g
 import ContextMenu from "@/components/common/ContextMenu";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import iconCopy from "@assets/img/interface/copy.svg";
-import iconNote from "@assets/img/interface/save.svg";
+import iconNote from "@assets/img/icons/sticky-note-plus.svg";
 import iconPlay from "@assets/img/interface/next.svg";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
 import useAnalysisTabStore from "@analysis/stores/AnalysisTabStore";
 import iconInterfaceDelete from "@assets/img/interface/delete.svg";
 import iconInterfaceUp from "@assets/img/interface/up.svg";
 
+import NoteEditor from "./NoteEditor";
 import groupMoves from "./treeParser";
 import LineGroup from "./components/LineGroup";
 import StateTreeEditorProps from "./StateTreeEditorProps";
 import * as styles from "./StateTreeEditor.module.css";
 
-function StateTreeEditor({ stateTreeRootNode, onMoveClick, onAction }: StateTreeEditorProps) {
+function StateTreeEditor({ stateTreeRootNode, onMoveClick, onPaste }: StateTreeEditorProps) {
     const { t } = useTranslation("analysis");
     const [menu, setMenu] = useState<{ node: StateTreeNode; x: number; y: number }>();
+    const [editingNote, setEditingNote] = useState<string>();
     const revision = useAnalysisBoardStore(state => state.currentStateTreeNodeUpdate);
+
+    function editNote(node: StateTreeNode) {
+        onMoveClick(node);
+        setEditingNote(node.id);
+    }
 
     // Nodes are mutated in place. Rebuild for tree edits and classification updates.
     const lines = useMemo(() => {
@@ -28,13 +35,17 @@ function StateTreeEditor({ stateTreeRootNode, onMoveClick, onAction }: StateTree
             setMenu({ node, x, y });
         }
 
-        return groupMoves(stateTreeRootNode).map(group => <LineGroup
-            key={group.nodes[0].id}
-            {...group}
-            onMoveClick={onMoveClick}
-            onMenu={onMenu}
-        />);
-    }, [stateTreeRootNode, revision, onMoveClick]);
+        return groupMoves(stateTreeRootNode, editingNote).map(group => {
+            const last = group.nodes.at(-1)!;
+            return <LineGroup key={group.nodes[0].id} {...group} onMoveClick={onMoveClick} onMenu={onMenu}>
+                {last.id === editingNote
+                    ? <NoteEditor key={last.id} node={last} close={() => setEditingNote(undefined)}/>
+                    : last.state.note && <button className={styles.note} onClick={() => editNote(last)}>
+                        {last.state.note}
+                    </button>}
+            </LineGroup>;
+        });
+    }, [stateTreeRootNode, revision, onMoveClick, editingNote]);
 
     useEffect(() => setMenu(undefined), [stateTreeRootNode]);
     useEffect(() => {
@@ -80,11 +91,11 @@ function StateTreeEditor({ stateTreeRootNode, onMoveClick, onAction }: StateTree
             options={[
                 {
                     icon: iconNote, label: t("reviewTools.note"),
-                    onSelect: () => onAction("note", menu.node)
+                    onSelect: () => editNote(menu.node)
                 },
                 {
                     icon: iconCopy, label: t("labLine.title"),
-                    onSelect: () => onAction("line", menu.node)
+                    onSelect: () => onPaste(menu.node)
                 },
                 {
                     icon: iconPlay, label: t("reviewTools.play"),

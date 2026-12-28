@@ -11,3 +11,10 @@
     width: 5ch;
     font-variant-numeric: tabular-nums;
 }
+
+.annotation {
+    flex-basis: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-bottom: 6px;
+}
