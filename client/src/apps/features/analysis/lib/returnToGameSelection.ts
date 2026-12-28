@@ -20,7 +20,7 @@ export default function returnToGameSelection() {
         realtimeClassifyError: undefined
     });
 
-    useAnalysisTabStore.getState().setActiveTab(AnalysisTab.REPORT);
+    useAnalysisTabStore.setState({ activeTab: AnalysisTab.REPORT, tool: undefined });
     const analysisGame = cloneDeep(defaultAnalyzedGame);
     useAnalysisGameStore.setState({
         archiveId: undefined,

@@ -271,7 +271,7 @@
         "pawns": "隐藏兵"
     },
     "labControl": {
-        "title": "格子控制",
+        "title": "可视化",
         "white": "白方",
         "black": "黑方"
     },

@@ -74,7 +74,14 @@
     line-height: 1.15;
 }
 
-.examples span, .examples button:last-child {
+.examplesArrow {
+    flex: 0 0 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: url("@assets/img/icons/arrow-left.svg") center / contain no-repeat;
+}
+
+.examples button:last-child {
     font-size: 1.15rem;
     line-height: 1;
 }

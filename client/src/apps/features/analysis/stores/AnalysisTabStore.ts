@@ -13,7 +13,7 @@ const useAnalysisTabStore = create<AnalysisTabStore>(set => ({
     activeTab: AnalysisTab.REPORT,
 
     setActiveTab(tab) {
-        set({ activeTab: tab, tool: undefined });
+        set({ activeTab: tab });
     }
 }));
 

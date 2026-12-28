@@ -132,7 +132,7 @@ function OptionsToolbar() {
         useAnalysisGameStore.getState().setAnalysisSettings(record.analysisSettings);
         setCurrentStateTreeNode(restored.game.stateTree);
         setDisplayedEngineLines(restored.game.stateTree.state.engineLines);
-        useAnalysisTabStore.getState().setActiveTab(AnalysisTab.REPORT);
+        useAnalysisTabStore.setState({ activeTab: AnalysisTab.REPORT, tool: undefined });
         setGameAnalysisOpen(true);
         setArchiveOpen(false);
         if (record.example) progress.setEvaluationController(await evaluateGame(restored.game));
@@ -182,7 +182,7 @@ function OptionsToolbar() {
 
             {suggestExamples && !gameAnalysisOpen && <div className={styles.examples}>
                 <button disabled={busy} onClick={() => setArchiveOpen(true)}>
-                    <span aria-hidden="true">→</span> {t("reviewTools.examples")}
+                    <span className={styles.examplesArrow} aria-hidden="true"/> {t("reviewTools.examples")}
                 </button>
                 <button aria-label={t("jump.close")} onClick={dismissExamples}>×</button>
             </div>}
