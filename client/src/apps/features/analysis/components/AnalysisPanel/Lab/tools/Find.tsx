@@ -23,7 +23,8 @@ export default function Find({ root, node, jump }: ToolProps) {
                 if (event.key === "Enter" && matches.length) jump(matches[0].node);
             }}
             placeholder="24…, Nf3, e2e4, +, #" onChange={event => setQuery(event.target.value)}/>
-        <select value={grade} onChange={event => setGrade(event.target.value)} aria-label={t("labFind.title")}>
+        <select className={styles.grade} value={grade} onChange={event => setGrade(event.target.value)}
+            aria-label={t("settings.classifications.title")}>
             <option value="">{t("labFind.all")}</option>
             {[...grades].map(key => key && <option key={key} value={key}>{t(classificationNames[key])}</option>)}
         </select>

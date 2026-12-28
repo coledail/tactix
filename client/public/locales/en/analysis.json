@@ -257,7 +257,7 @@
         "branding": "App name",
         "evaluation": "Evaluation",
         "arrow": "Move arrow",
-        "examples": "Try an example game from the archive →",
+        "examples": "Example games",
         "try": "Find a stronger move. Your attempts leave the game unchanged.",
         "material": "Material",
         "attacker": "Attackers",
@@ -348,6 +348,7 @@
         "answer": "Engine choice"
     },
     "labSpar": {
+        "tip": "You can change the depth or set a time limit in Settings.",
         "title": "Play Stockfish",
         "w": "White to move",
         "b": "Black to move",

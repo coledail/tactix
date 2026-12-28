@@ -1,7 +1,6 @@
 import React, { useLayoutEffect, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getNodeChain, type StateTreeNode } from "shared/types/game/position/StateTreeNode";
-import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 import { Classification } from "shared/constants/Classification";
 import { Chess, type Move } from "chess.js";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -28,14 +27,14 @@ function Attempt({ puzzle }: { puzzle: Puzzle }) {
     const exact = !!guess && answers.includes(guess.san);
     const alternative = guess && !exact && puzzle.priority !== 0 ? assessAttempt(position, guess) : false;
     const revealed = hint >= 4 || exact || alternative;
-    const top = getTopEngineLine(position.state.engineLines);
     const forcing = useMemo(() => forcingMoves(position.state.fen), [position]);
     const played = position.children[0];
 
     useLayoutEffect(() => {
+        useAnalysisBoardStore.getState().setBoardFlipped(turn === "b");
         useAnalysisBoardStore.setState({ practiceMove: move => setGuess(move) });
         return () => useAnalysisBoardStore.setState({ practiceMove: undefined });
-    }, []);
+    }, [turn]);
 
     return <>
         <strong>{t("labRetry." + (turn === "w" ? "white" : "black"))}</strong>
@@ -47,10 +46,8 @@ function Attempt({ puzzle }: { puzzle: Puzzle }) {
         {hint >= 2 && <p>{t("reviewTools.from")} {answers.map(answer =>
             new Chess(position.state.fen).move(answer).from).join(", ")}</p>}
         {revealed ? <>
-            <p>{t("reviewTools.played")} {played.state.move?.san} {getTopEngineLine(played.state.engineLines)
-                ?.moves.slice(0, 3).map(move => move.san).join(" ")}</p>
+            <p>{t("reviewTools.played")} {played.state.move?.san}</p>
             <strong>{t("labRetry.answer")} | {answers.join(", ")}</strong>
-            {top && top.moves[0]?.san === answers[0] && <p>{top.moves.slice(0, 5).map(move => move.san).join(" ")}</p>}
         </> : <div className={styles.row}>
             {hint < 3 && <button onClick={() => setHint(hint + 1)}>{t("reviewTools.hint")}</button>}
             <button onClick={() => setHint(4)}>{t("labRetry.answer")}</button>

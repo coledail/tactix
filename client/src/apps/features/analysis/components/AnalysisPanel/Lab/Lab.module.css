@@ -92,3 +92,11 @@
 .lab .toolbar button { width: 40px; height: 40px; padding: 0; }
 .lab textarea { width: 100%; min-height: 6rem; resize: vertical; }
 .lab progress { width: 100%; accent-color: var(--color-accent); }
+
+.lab select.grade {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+    line-height: 1.4;
+    padding-block: 4px;
+}

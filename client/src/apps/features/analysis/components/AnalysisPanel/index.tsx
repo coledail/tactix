@@ -54,7 +54,7 @@ function AnalysisPanel({
             <div className={styles.details}>
                 <AnalysisProgress/>
 
-                {(gameAnalysisOpen && !training && settings.engine.enabled)
+                {(gameAnalysisOpen && !inLab && settings.engine.enabled)
                     && <RealtimeEngineArea/>
                 }
             </div>

@@ -180,6 +180,13 @@ function OptionsToolbar() {
                 tooltipId="analysis-controls" tooltipContent={t("archive.title", { ns: "common" })}
                 disabled={busy || saving} onClick={() => setArchiveOpen(true)}/>
 
+            {suggestExamples && !gameAnalysisOpen && <div className={styles.examples}>
+                <button disabled={busy} onClick={() => setArchiveOpen(true)}>
+                    <span aria-hidden="true">→</span> {t("reviewTools.examples")}
+                </button>
+                <button aria-label={t("jump.close")} onClick={dismissExamples}>×</button>
+            </div>}
+
             {gameAnalysisOpen && <Button
                 className={styles.optionButton}
                 icon={saveResult == "saved" ? iconCheck : iconSave}
@@ -191,10 +198,6 @@ function OptionsToolbar() {
             />}
         </div>
 
-        {suggestExamples && !gameAnalysisOpen && <div className={styles.examples}>
-            <button disabled={busy} onClick={() => setArchiveOpen(true)}>{t("reviewTools.examples")}</button>
-            <button aria-label={t("editor.cancel")} onClick={dismissExamples}>×</button>
-        </div>}
         {saveResult == "failed" && <div role="alert" className={styles.saveError}>
             {t("optionsToolbar.saveError")}
         </div>}

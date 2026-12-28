@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import useSettingsStore from "@/stores/SettingsStore";
 import EngineVersion from "shared/constants/EngineVersion";
 import { addChildMove, getNodeParentChain, type StateTreeNode } from "shared/types/game/position/StateTreeNode";
 import { getTopEngineLine } from "shared/types/game/position/EngineLine";
@@ -29,7 +30,9 @@ function Session({ root, node: start, jump }: ToolProps) {
     const busy = useAnalysisProgressStore(state => state.analysisStatus !== AnalysisStatus.INACTIVE);
     const [pending, setPending] = useState<StateTreeNode>();
     const [automatic, setAutomatic] = useState(false);
-    const [depth, setDepth] = useState(8);
+    const { depth, timeLimitEnabled, timeLimit } = useSettingsStore(state => state.settings.analysis.engine);
+    const limitMs = timeLimitEnabled ? Math.round(timeLimit * 1000) : undefined;
+    const [showTip, setShowTip] = useState(false);
     const [failed, setFailed] = useState(false);
     const { moves, turn, over } = useMemo(() => sparPosition(node), [node]);
 
@@ -60,13 +63,14 @@ function Session({ root, node: start, jump }: ToolProps) {
             return;
         }
 
+        const timer = window.setTimeout(() => setShowTip(true), 3000);
         let cancelled = false;
         let engine: Engine | undefined;
         async function reply() {
             try {
                 engine = new Engine(EngineVersion.STOCKFISH_19_LITE);
                 engine.setPosition(root.state.fen, node.state.fen, moves);
-                const lines = await engine.evaluate({ depth });
+                const lines = await engine.evaluate({ depth, timeLimit: limitMs });
                 if (cancelled || useAnalysisBoardStore.getState().currentStateTreeNode !== start) return;
                 const answer = getTopEngineLine(lines)?.moves[0];
                 if (!answer) throw new Error("No engine reply");
@@ -79,10 +83,12 @@ function Session({ root, node: start, jump }: ToolProps) {
         }
         void reply();
         return () => {
+            window.clearTimeout(timer);
+            setShowTip(false);
             cancelled = true;
             engine?.terminate();
         };
-    }, [pending, node, root, busy, depth, over, moves, start]);
+    }, [pending, node, root, busy, depth, over, moves, start, limitMs]);
 
     return <>
         <strong>Stockfish 19 Lite | {t("labSpar." + turn)}</strong>
@@ -103,11 +109,7 @@ function Session({ root, node: start, jump }: ToolProps) {
                 useAnalysisTabStore.setState({ tool: undefined });
             }}>{t("labLine.add")}</button>
         </div>
-        <div className={styles.row}>
-            {t("analysis:realtimeEngine.depth")}
-            {[4, 8, 12].map(value => <button key={value} disabled={!!pending} aria-pressed={value === depth}
-                onClick={() => setDepth(value)}>{value}</button>)}
-        </div>
+        {pending && showTip && <p role="status">{t("labSpar.tip")}</p>}
         <label>
             <input type="checkbox" checked={automatic} disabled={busy}
                 onChange={event => setAutomatic(event.target.checked)}/> {t("labSpar.auto")}

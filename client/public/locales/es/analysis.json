@@ -257,7 +257,7 @@
         "branding": "Nombre de la app",
         "evaluation": "Evaluación",
         "arrow": "Flecha",
-        "examples": "Prueba una partida de ejemplo en el archivo →",
+        "examples": "Partidas de ejemplo",
         "try": "Busca una jugada mejor. Los intentos no cambian la partida.",
         "material": "Material",
         "attacker": "Atacantes",
@@ -348,6 +348,7 @@
         "answer": "Opción del motor"
     },
     "labSpar": {
+        "tip": "Puedes cambiar la profundidad o fijar un límite de tiempo en Ajustes.",
         "title": "Jugar con Stockfish",
         "w": "Juegan blancas",
         "b": "Juegan negras",

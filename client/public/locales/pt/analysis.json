@@ -257,7 +257,7 @@
         "branding": "Nome do app",
         "evaluation": "Avaliação",
         "arrow": "Seta",
-        "examples": "Veja uma partida de exemplo no arquivo →",
+        "examples": "Partidas de exemplo",
         "try": "Encontre um lance melhor. Suas tentativas não alteram a partida.",
         "material": "Material",
         "attacker": "Atacantes",
@@ -348,6 +348,7 @@
         "answer": "Escolha do motor"
     },
     "labSpar": {
+        "tip": "Você pode mudar a profundidade ou definir um limite de tempo nas configurações.",
         "title": "Jogar com Stockfish",
         "w": "Brancas jogam",
         "b": "Pretas jogam",

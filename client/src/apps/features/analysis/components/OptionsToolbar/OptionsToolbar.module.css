@@ -47,18 +47,40 @@
 
 .examples {
     display: flex;
-    justify-content: space-between;
-    gap: 6px;
+    align-self: center;
+    align-items: center;
+    color: var(--color-accent);
     border: 1px solid var(--color-border);
     border-radius: var(--analysis-row-radius);
+    margin-right: 4px;
+    font-size: 0.875rem;
 }
+
 .examples button {
     background: none;
-    color: var(--color-accent);
+    color: inherit;
     border: 0;
-    padding: 8px 12px;
+    padding: 5px 7px;
+    min-height: 34px;
     cursor: pointer;
-    text-align: start;
     font: inherit;
-    font-size: 0.875rem;
+}
+
+.examples button:first-child {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-align: start;
+    line-height: 1.15;
+}
+
+.examples span, .examples button:last-child {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.examples button:hover { color: var(--color-text); }
+.wrapper:has(.examples) .optionButton {
+    flex: 1 0 34px;
+    max-width: 48px;
 }

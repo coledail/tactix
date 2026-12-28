@@ -1,5 +1,6 @@
 import React, { useCallback } from "react";
 import { Move } from "chess.js";
+import { getTopEngineLine } from "shared/types/game/position/EngineLine";
 
 import { addAnalysisMove } from "@analysis/lib/addAnalysisMove";
 import AnalysisTab from "@analysis/constants/AnalysisTab";
@@ -39,7 +40,9 @@ function BoardArea({ availableHeight }: { availableHeight: number }) {
     const score = useEvaluation();
     const tool = useAnalysisTabStore(state => state.tool);
     const training = inLab && (tool === "labRetry" || tool === "labSpar");
-    const evaluation = training ? undefined : score;
+    // Lab has no live engine. Only display a score belonging to this position.
+    const evaluation = !inLab ? score : training || !settings.engine.enabled ? undefined
+        : getTopEngineLine(currentStateTreeNode.state.engineLines)?.evaluation;
     const suggestionArrows = useSuggestionArrows();
 
     const addMove = useCallback((move: Move) => {
