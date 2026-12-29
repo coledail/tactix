@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "Começar",
         "sourceLabel": "Carregar jogo de",
         "sourcePlaceholders": {
             "pgn": "Colar PGN...",

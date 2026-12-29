@@ -12,6 +12,15 @@
     display: none;
 }
 
+.heading {
+    flex-shrink: 0;
+    margin: 6px 0 0;
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+
 .actionFooter {
     display: flex;
     flex-shrink: 0;

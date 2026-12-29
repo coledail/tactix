@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "Get Started",
         "sourceLabel": "Load game from",
         "sourcePlaceholders": {
             "pgn": "Paste PGN...",

@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "Empezar",
         "sourceLabel": "Cargar partida desde",
         "sourcePlaceholders": {
             "pgn": "Pegar PGN...",

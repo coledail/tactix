@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "开始使用",
         "sourceLabel": "加载棋局自",
         "sourcePlaceholders": {
             "pgn": "粘贴PGN……",

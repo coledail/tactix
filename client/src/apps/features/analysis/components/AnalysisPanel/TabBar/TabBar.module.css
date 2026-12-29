@@ -1,18 +1,23 @@
 .wrapper {
     display: flex;
-    border-bottom: 1px solid var(--color-border);
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--analysis-row-radius);
+    background: var(--color-background);
 }
 
 .wrapper .button {
     flex: 1;
     min-width: 0;
-    gap: 8px;
-    padding: 8px 4px;
-    border: none;
-    border-bottom: 2px solid transparent;
-    border-radius: 8px 8px 0 0;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    border-radius: 7px;
     background: transparent;
     color: var(--color-text-muted);
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
 }
 
@@ -27,8 +32,9 @@
 }
 
 .button[aria-pressed="true"] {
-    border-bottom-color: var(--color-accent);
-    color: var(--color-text);
+    border-color: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+    color: var(--color-accent);
 }
 
 .button:hover img, .button[aria-pressed="true"] img {

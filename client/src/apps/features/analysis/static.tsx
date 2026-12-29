@@ -49,15 +49,13 @@ function App() {
     return <QueryClientProvider client={client}>
         <main className={styles.site}>
             <header className={styles.header}>
-                <div className={styles.brand}>
-                    <button type="button" className={styles.homeButton} onClick={returnToGameSelection}>tactix</button>
-                    <span className={styles.attribution}>
-                        <Trans t={t} i18nKey="site.from" components={{ studio: <a href="../"/> }}/>
-                    </span>
-                </div> 
+                <button type="button" className={styles.homeButton} onClick={returnToGameSelection}>tactix</button>
                 <details className={styles.about}>
                     <summary>{t("site.about")}</summary>
                     <div className={styles.aboutPanel}>
+                        <p className={styles.attribution}>
+                            <Trans t={t} i18nKey="site.from" components={{ studio: <a href="../"/> }}/>
+                        </p>
                         <p>
                             <Trans t={t} i18nKey="site.credits" components={{
                                 project: <a href="https://github.com/WintrCat/wintrchess"/>

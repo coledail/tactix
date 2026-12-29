@@ -83,9 +83,9 @@ function AnalysisPanel({
             }
         </div>
 
-        <div className={styles.traverserContainer}>
+        {gameAnalysisOpen && <div className={styles.traverserContainer}>
             <StateTreeTraverser className={styles.traverser} />
-        </div>
+        </div>}
 
         {createPortal(<Tooltip
             id="analysis-controls"

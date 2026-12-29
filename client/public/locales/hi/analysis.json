@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "शुरू करें",
         "sourceLabel": "गेम लोड करें यहाँ से",
         "sourcePlaceholders": {
             "pgn": "पीजीएन पेस्ट करें...",
