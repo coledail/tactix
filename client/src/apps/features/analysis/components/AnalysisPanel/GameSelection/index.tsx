@@ -90,6 +90,7 @@ function GameSelection({ hidden }: { hidden: boolean }) {
 
     // Preserve the search results, selection and scroll position while analysis is open.
     return <div className={styles.wrapper} hidden={hidden}>
+        <h1 className={styles.heading}>{t("gameSelector.title")}</h1>
         <GameSelector
             gameSource={gameSource}
             currentFieldInput={currentInput}

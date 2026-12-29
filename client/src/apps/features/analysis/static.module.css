@@ -1,8 +1,12 @@
 .site {
+    --workspace-gutter: clamp(10px, 2vw, 28px);
+    --workspace-width: 90rem;
+
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
     color: var(--color-text);
+    background: radial-gradient(ellipse at 30% 0, #25202c, transparent 65%) var(--color-background);
 }
 
 .header {
@@ -10,82 +14,128 @@
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    align-content: center;
-    flex-wrap: wrap;
-    padding: 5px 12px;
-    gap: 8px;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    min-height: 5dvh;
-    padding-left: 2dvh;
     justify-content: space-between;
-    background-color: var(--color-surface);
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 8px max(var(--workspace-gutter), calc((100% - var(--workspace-width)) / 2 + var(--workspace-gutter)));
+    background-color: var(--color-background);
     border-bottom: 1px solid var(--color-border);
 }
 
 .homeButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 0;
     border: 0;
-    background: transparent;
-    color: var(--color-accent);
-    font: 700 1.35rem "Noto Sans", Arial, sans-serif;
+    border-radius: 9px;
+    background: none;
+    color: var(--color-text);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.055em;
     cursor: pointer;
 }
 
 .homeButton:hover {
-    text-decoration: underline;
+    color: var(--color-accent);
 }
 
-.header a, .about summary {
-    color: var(--color-text-muted);
+.brandMark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
 }
 
-.header a:hover, .about summary:hover {
-    color: var(--color-link);
+.brandMark::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    mask: url("@assets/img/icons/chess-knight.svg") center / contain no-repeat;
 }
 
-.brand, .aboutLinks {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.brand {
-    align-items: baseline;
-}
-
-.attribution {
-    color: var(--color-text-muted);
+.about {
+    position: relative;
 }
 
 .about summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
+    list-style: none;
+}
+
+.about summary::-webkit-details-marker {
+    display: none;
+}
+
+.about summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-block-start: -3px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+}
+
+.about summary:hover, .about[open] summary {
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+}
+
+.about[open] summary::after {
+    margin-block-start: 3px;
+    transform: rotate(225deg);
 }
 
 .aboutPanel {
     position: absolute;
     z-index: 10;
-    inset-block-start: 100%;
-    inset-inline-end: 12px;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
     box-sizing: border-box;
-    width: min(25rem, calc(100% - 24px));
-    padding: 14px;
-    color: var(--color-text);
+    width: min(24rem, calc(100vw - 2 * var(--workspace-gutter) - 16px));
+    padding: 16px;
     background: var(--color-surface-raised);
     border: 1px solid var(--color-border);
-    border-radius: 6px;
-    box-shadow: 0 4px 16px var(--color-button-shadow);
-    line-height: 1.5;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px var(--color-shadow);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
 }
 
 .aboutPanel p {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
 }
 
-@media (max-width: 900px) {
-    .site {
-        box-sizing: border-box;
-        padding-bottom: 86px;
-    }
+.aboutPanel .attribution {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.aboutLinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding-block-start: 12px;
+    border-top: 1px solid var(--color-border);
 }

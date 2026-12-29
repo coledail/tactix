@@ -10,9 +10,10 @@
     padding: var(--analysis-panel-inset);
     gap: var(--analysis-panel-inset);
     border-radius: var(--analysis-panel-radius);
-    background-color: var(--color-surface);
-    outline: 1px solid var(--color-border);
+    background: linear-gradient(150deg, var(--color-surface-raised), var(--color-surface));
+    outline: 1px solid var(--color-border-strong);
     outline-offset: -1px;
+    box-shadow: 0 12px 28px var(--color-shadow);
 }
 
 .board .boardProfile {
@@ -22,6 +23,7 @@
     flex-shrink: 0;
     justify-content: flex-start;
     padding-left: 16px;
+    border: 1px solid var(--color-border);
 }
 
 @media (max-width: 900px) {

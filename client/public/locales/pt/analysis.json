@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "Importar uma partida ou posição",
         "sourceLabel": "Carregar jogo de",
         "sourcePlaceholders": {
             "pgn": "Colar PGN...",

@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "导入棋局或局面",
         "sourceLabel": "加载棋局自",
         "sourcePlaceholders": {
             "pgn": "粘贴PGN……",

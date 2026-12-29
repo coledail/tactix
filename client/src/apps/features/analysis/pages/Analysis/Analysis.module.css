@@ -4,21 +4,23 @@
     flex-direction: column;
     min-height: 0;
     width: 100%;
+    max-width: var(--workspace-width);
+    margin-inline: auto;
     box-sizing: border-box;
-    padding: 8px;
+    padding: clamp(10px, 2dvh, 24px) var(--workspace-gutter);
     font-family: "Noto Sans", Arial, sans-serif;
 }
 
 .analysisSection {
-    --analysis-panel-inset: clamp(8px, 1.4dvh, 16px);
-    --analysis-panel-radius: 14px;
+    --analysis-panel-inset: clamp(10px, 1.6dvh, 18px);
+    --analysis-panel-radius: 16px;
     --analysis-row-height: 48px;
     --analysis-row-radius: 10px;
 
     display: flex;
     flex: 1 1 auto;
     justify-content: center;
-    gap: 12px;
+    gap: clamp(12px, 1.75vw, 24px);
     min-height: 0;
     width: 100%;
 }
@@ -43,7 +45,7 @@
 @media (max-width: 900px) {
     .wrapper {
         flex: none;
-        padding: 6px;
+        max-width: 44rem;
     }
 
     .analysisSection {

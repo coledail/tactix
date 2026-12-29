@@ -48,6 +48,7 @@
         }
     },
     "gameSelector": {
+        "title": "Import a game or position",
         "sourceLabel": "Load game from",
         "sourcePlaceholders": {
             "pgn": "Paste PGN...",
